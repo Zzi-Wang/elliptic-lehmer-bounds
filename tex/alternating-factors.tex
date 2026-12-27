@@ -1,0 +1,676 @@
+\documentclass[11pt]{article}
+\usepackage{elliptic}
+\runningtitle{I}{Alternating composition factors}
+\setlength{\parskip}{1pt}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\Oh}{\mathcal O}
+\newcommand{\mc}{m(G_0)}
+\newcommand{\hzero}{\widehat h_{E_0}}
+\begin{document}
+\header{Elliptic Lehmer bounds and alternating composition factors}
+{Elliptic Lehmer bounds and\\alternating composition factors}
+\begin{lead}
+We study lower bounds for the canonical height using the composition
+factors of the normal closure of the point field. The proposed bound
+has a square-root gain in the degree remaining after removal of
+complete division fibres, divided by the square root of the largest
+alternating degree. It implies the inverse-degree bound for solvable
+normal closures of arbitrary derived length. We give a version for
+non-CM elliptic curves using a joint height input over the torsion
+field, and a CM version using an ideal isogeny. The argument for
+solvable groups uses only an affine orbit calculation. The general
+group argument uses the classification of finite simple groups.
+All statements are subject to the inputs below and independent review.
+\end{lead}
+
+\section{Degrees and statements}
+
+Let $E_0/K_0$ be a fixed elliptic curve over a number field, and
+let $P_0$ be a point of infinite order. We use the absolute canonical
+height for the origin divisor. For the base $B$ specified below put
+\[
+ D_0=[B(P_0):B],\qquad \mu_0=D_0\hzero(P_0),\qquad
+ G_0=\Gal(\widetilde{B(P_0)}/B),
+\]
+where the tilde denotes normal closure. For a finite group $J$ write
+\[
+ m(J)=\max\big(\{1\}\cup\{l\ge5:A_l\text{ is a composition factor of }J\}\big).
+\]
+In particular $m(J)=1$ for solvable $J$. A simple section of a subgroup
+need not be a composition factor of the full group. This distinction
+enters Section~\ref{sec:section}.
+
+\begin{theorem}\label{main}
+The following estimates use the arithmetic inputs of
+Section~\ref{sec:inputs}. Let $D$ be the degree \emph{after}
+the reduction in Section~\ref{sec:reduce} and let $L=\log(3D)$.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=3pt]
+\item For a non-CM curve over $\Q$ and any
+$\Q\subseteq B\subseteq\Q^{\ab}$, assuming the joint bound of
+the companion manuscript \cite{Powers},
+\begin{equation}\label{exact}
+                 \mu_0\gg_{E_0}\sqrt{D/\mc}\,\exp(-C_{E_0}L^{12/13}).
+\end{equation}
+For solvable $G_0$ the exponent $12/13$ can be replaced by $8/9$.
+\item For a non-CM curve over $K_0$ with infinitely many places
+of good supersingular reduction, and $K_0\subseteq B\subseteq K_0^{\ab}$,
+the joint estimate of Goel \cite[(2)]{Goel} gives, for every $\epsilon>0$,
+\begin{equation}\label{weak}
+                 \mu_0\gg_{E_0,K_0,\epsilon}
+                    D^{1/2-\epsilon}/\sqrt{\mc}.
+\end{equation}
+This includes the setting of (i) by Elkies's theorem \cite{Elkies}.
+\item For a CM curve over $K_0$ and $B=K_0$,
+using the CM estimate of Carrizosa \cite{Car,CarNote},
+\begin{equation}\label{cm}
+                 \mu_0\gg_{E_0,K_0}\sqrt{D/\mc}\,L^{-C_{E_0,K_0}}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{cor}\label{solv}
+In each setting of Theorem~\ref{main}, for fixed $M$ and $\mc\le M$
+we have $\hzero(P_0)\gg_{E_0,K_0,M}1/D_0$. For solvable normal
+closures neither normality of $B(P_0)/B$ nor a bound on derived
+length is required. For non-CM curves under (ii), if $D_0$ is
+squarefree and $G_0$ is solvable, then
+$\hzero(P_0)\gg_{E_0,K_0,\epsilon}D_0^{-1/2-\epsilon}$.
+\end{cor}
+\begin{proof}
+The lower bounds for $\mu_0$ with $\mc$ bounded have positive
+infima over $D\ge1$, taking for instance $\epsilon=1/4$ in
+\eqref{weak}. For squarefree $D_0$ the reduction in the non-CM
+case has $D=D_0$.
+\end{proof}
+
+\paragraph{What remains.}
+For the natural action of $A_D$ or $S_D$ on a single block, the
+ratio $D/m(G_0)$ can equal one. The error factor in \eqref{exact}
+then tends to zero. Our argument does not prove the unrestricted
+elliptic Lehmer conjecture. Section~\ref{sec:blocks} describes
+the necessary action on lines in a hypothetical counterexample.
+
+\paragraph{Related work.}
+Galateau and Mah\'e \cite{GM} treat the case where the point field
+is Galois over a number field. In this paper the controlling degree is
+the degree of the point, even for a nonnormal extension. The use of
+independent conjugate tuples, a tight frame and large alternating
+blocks is inspired by Wenxuan Chen with OpenAI Codex
+\cite[Prop.~5.1 and (5.1)--(5.4)]{Chen} for the multiplicative group.
+We use fixed tuple lengths and affine samples. On the arithmetic side,
+we must keep track of the actual number of conjugates on a line and
+the cost of removing a division fibre.
+
+\section{The joint height inputs}\label{sec:inputs}
+
+Write $G_J=\Gal(\overline K/J)$ for an intermediate field $J$ in a
+fixed algebraic closure. In the non-CM case take $E=E_0$, $K=K_0$,
+$F=K^{\ab}(E_{\tors})$. Over $\Q$ the Weil pairing and the
+Kronecker--Weber theorem give $F=\Q(E_{\tors})$.
+In the CM case first make a fixed finite Galois extension $K/K_0$
+and a fixed isogeny $\varphi:E_0\to E$ over $K$ so that
+$\End_K(E)=\Oh$, the full ring of integers in the imaginary
+quadratic field $J_E=\End^0(E)$, and $K$ contains $J_E$. This is
+possible by enlarging a complex period lattice $\Lambda$ to
+$\Oh\Lambda$ and defining the resulting finite kernel over a finite
+extension. Use $F=K(E_{\tors})$. In the non-CM case set $J_E=\Q$.
+
+For $k=1,2,8,12$ consider points $Q_1,\ldots,Q_k$ whose images are
+independent over $J_E$ in $E(\overline K)\otimes_\Z\Q$. Put
+$D_k=[F(Q_1,\ldots,Q_k):F]$. Our input takes the form
+\begin{equation}\label{heightinput}
+        \sum_{i=1}^k\htc(Q_i)\gg
+        D_k^{-1/k}\exp\{-C_k f_k(\log(3D_k))\}.
+\end{equation}
+The implicit constants include the fixed arithmetic data.
+For (i) take $f_k(x)=x^{k/(k+1)}$ from \cite{Powers}. For (ii)
+one can take the exponent in braces to be $-\delta x$ for
+any fixed $\delta>0$, by \cite[(2)]{Goel}, with constants depending
+on $\delta$. Thus (ii) is independent of the sharper estimate in (i).
+For (iii) one may take $f_k(x)=\log(2x)$. Indeed, apply
+\cite[Theorem~0.2]{CarNote} to $E^k$ with the full ambient abelian
+subvariety and a sufficiently high fourth power of a product
+polarization. The finite union of the $F$-conjugates has degree $D_k$,
+so the obstruction index is at most $D_k^{1/k}$. The fixed polarization
+can be enlarged to keep the logarithmic argument away from its small
+exceptional range. Independence excludes membership in any proper
+torsion coset by the description of homomorphisms of $E^k$ by rows
+over the endomorphism ring.
+
+\section{Removing division fibres}\label{sec:reduce}
+
+Let $H=G_F$. For $Q$ define
+\[
+  T(Q)=\{\tau\in E_{\tors}: HQ+\tau=HQ\}.
+\]
+This finite group is exactly the set of torsion differences in $HQ$.
+Indeed, a torsion difference can be transported by $H$ from one
+point of the orbit to any other while fixing the difference itself.
+
+\subsection{Non-CM curves}
+Whenever $T(Q)$ contains $E[\ell]$ for a prime $\ell$, replace
+$Q$ by $[\ell]Q$. In $HQ$ and in $G_B Q$ every fibre then has exactly
+$\ell^2$ elements. The degree over either field drops by $\ell^2$
+and height rises by $\ell^2$. Starting with $P_0$ this ends with a
+point $P=[u]P_0$ satisfying
+\begin{equation}\label{primitive}
+      D=[B(P):B]=D_0/u^2,\qquad \mu=D\htc(P)=\mu_0.
+\end{equation}
+The group $T=T(P)$ is cyclic since a noncyclic finite subgroup
+would contain the full $\ell$-torsion at some prime.
+
+Write $d=[F(P):F]$ and $z=D/d$. The stabilizer $G_{B(P)}$
+preserves $T$, since it fixes $P$ and normalizes $H$.
+Its image in the full torsion representation has index at most $z$
+in the image of $G_B$, since $[G_B:HG_{B(P)}]=z$.
+The latter image contains a fixed open subgroup of
+$\SL_2(\widehat{\Z})$. Indeed $G_B$ contains the closed commutator
+subgroup of $G_K$. By Serre's open image theorem \cite{Serre}, the
+adelic image of $G_K$ contains a product of principal congruence
+subgroups, full outside a finite set. Commuting diagonal matrices
+with upper and lower unipotents gives the full elementary groups
+outside that set enlarged by $2,3$, and unipotents of fixed depth
+at the remaining places. Elementary elimination gives an open
+subgroup of the special linear group there.
+
+A cyclic subgroup of order $h$ has $h\prod_{\ell\mid h}(1+1/\ell)$
+images under the full special linear group, by counting primitive
+columns modulo $h$ up to multiplication by units. It follows that
+\begin{equation}\label{ncmT}
+                           |T|\ll_{E,K} z .
+\end{equation}
+
+
+\subsection{CM curves}
+Here use $B=K$ after the fixed change of field, and put
+$P_1=\varphi(P_0)$ and $T_1=T(P_1)$. Let
+$C=\{x\in T_1:\Oh x\subseteq T_1\}$.
+This largest $\Oh$-submodule is $E[\mathfrak a]$ for an integral
+ideal $\mathfrak a$, of norm $|C|$. In the complex uniformization
+the period lattice is homothetic to an invertible ideal, and the
+overlattice defining $C$ is $\mathfrak a^{-1}$ times this lattice.
+By Minkowski in dimension two there is a nonzero
+$\alpha\in\mathfrak a$ with
+\[
+                  |C|\le\deg\alpha\ll_{J_E}|C|.
+\]
+Set $P=\alpha P_1$, $D=[K(P):K]$, $d=[F(P):F]$, $z=D/d$ and
+$\mu=D\htc(P)$. Every conjugate of $P_1$ has at least $|C|$
+partners in its fibre, counting itself, since the ideal kernel is
+$G_K$-stable. Thus $\mu\ll_{E_0,K_0}\mu_0$.
+
+Write $T=T(P)=\alpha T_1$. Equality holds since a difference whose
+image under an isogeny is torsion was already torsion. The largest
+$\Oh$-submodule of $T$ is killed by $e=|\ker\alpha/C|=O_{J_E}(1)$.
+Indeed, if $x\in T_1$ and $\Oh\alpha x\subseteq T$, then
+$\Oh x\subseteq T_1+\ker\alpha$, whence $e\Oh x\subseteq T_1$ and
+$ex\in C$. In particular, if $h$ is the exponent of $T$ then
+$|T|\le eh$, since the smaller invariant factor $h'$ gives
+$E[h']\subseteq T$.
+
+By the CM open image theorem \cite[Theorem~1.5]{Lom} the orbit
+of $T$ under $\widehat{\Oh}^{\,\times}$ has size $O_{E,K}(z)$,
+using the same stabilizer argument as before. Write $\Oh=\Z[\omega]$.
+Among the residues $u_b=1+b\omega$ modulo $h$, at least
+\[
+           \gg h\!\!\prod_{\ell\mid h,\ \ell>2}(1-2/\ell)
+                      \gg h/(\log(3h))^2
+\]
+are units. At most two residues are excluded modulo each prime
+by the norm equation, and zero is allowed for $b$. For the last
+inequality extend the small-prime product to all integers from
+$3$ to $\lfloor\log(3h)\rfloor$ and telescope. The remaining
+$O(\log(3h))$ factors have product bounded below by a positive
+constant for large $h$.
+
+Choose $x\in T$ of order $h$. If $u_bT=u_{b'}T$, their common
+image contains $(b-b')\omega x$ and $(b-b')x$, using the two
+differences $u_b-u_{b'}$ and $bu_{b'}-b'u_b$. Its largest
+$\Oh$-submodule is still killed by $e$, because multiplication
+by a unit commutes with $\Oh$. Thus $h\mid e(b-b')$, so the
+multiplicity of an image is at most $e$. Combining the estimates
+and $h\le d$ gives
+\begin{equation}\label{cmT}
+                        |T|\ll_{E,K} z L^2 .
+\end{equation}
+The argument with the ideal kernel pays the class group cost only
+once. Using the integer exponent of a cyclic subgroup for the initial
+reduction could multiply the height by the square of that exponent.
+
+\subsection{One orbit for all the tuples}
+Let $\Omega$ consist of the distinct $J_E$-lines marked by $S=HP$
+in $E(\overline K)\otimes_\Z\Q$. Put $n=|\Omega|$, $a=d/n$, so
+$D=azn$. Let $G$ be the induced permutation group. Its action
+is transitive and lifts to a finite linear group on the span of
+these lines, since the action permutes the finite set of actual
+vectors. Every composition factor of $G$ occurs in $G_0$.
+Indeed in the CM case the initial base extension is Galois,
+so it replaces the original permutation group by a normal
+subgroup. Passing to isogeny images or multiples takes quotients.
+The image of $H$ in the resulting action is normal, and restriction
+to the indicated $H$-orbit followed by the passage to lines takes
+another quotient.
+
+Two vectors on the same line in $S$ differ by a root of unity
+in $J_E$, because a Galois element carrying one to the other
+acts linearly and some power fixes the vector. For a fixed ratio
+the corresponding actual points differ by torsion. Hence $a\le6|T|$
+and
+\[
+                         a\ll z L^\lambda,\qquad
+       \lambda=0\ \text{without CM},\quad \lambda=2\ \text{with CM}.
+\]
+For an ordered tuple of $k$ independent lines in $\Omega$ take
+one point of $S$ on each. Their joint degree $D_k$ over $F$ lies
+between $|G\boldsymbol\ell|$ and $a^k|G\boldsymbol\ell|$. All
+heights are $\mu/D$. Putting $Y_0=D/\mu^2$ gives the identity
+\[
+             \left(\frac D{a\mu}\right)^2=nY_0\frac za .
+\]
+Use \eqref{heightinput} and $D_k\le D^k$ to obtain
+\begin{equation}\label{orb}
+ |G\boldsymbol\ell|\gg_k(nY_0)^{k/2}\exp(-C'_k f_k(L)).
+\end{equation}
+We absorb the logarithmic CM loss in $C'_k$. In case (ii) the
+exponential factor in \eqref{orb} can be any $D^{-\delta}$,
+by selecting the original epsilon small enough for each fixed $k$.
+All bounds use $n$ and $a$ from the same orbit over $F$.
+In particular $k=1$ gives $n\gg Y_0\exp(-C f_1(L))$, and $k=2$
+bounds every suborbit off its base point from below by
+$Y_0\exp(-C f_2(L))$ up to a fixed positive factor.
+
+\section{Independent tuples in a transitive action}\label{sec:action}
+
+We isolate the group argument. Let $n\to\infty$ along a sequence of
+transitive permutation groups $G$ on distinct lines over a fixed
+number field. We assume that each permutation group is induced by
+a finite linear group. Write $Y=\min_{x\ne y}|G_x y|$.
+All independence conditions concern the original lines.
+
+\begin{prop}\label{groups}
+Assume
+\begin{equation}\label{threshold}
+ \frac{\log Y}{\log\log(3n)}\longrightarrow\infty,\qquad
+ |G\boldsymbol\ell|\ge n^6(\log(3n))^5
+ \quad\text{for every independent ordered $12$-tuple}.
+\end{equation}
+Then $m(G)\gg Y/(\log(3n))^2$ for all sufficiently large $n$.
+If $Y/\sqrt n\to\infty$, the action contains the direct product
+of the alternating groups on a system of blocks of size $b>Y$,
+acting naturally and independently. For the exclusion of solvable
+$G$ it suffices to assume $Y\to\infty$ and
+$|G\boldsymbol\ell|>n^4$ for independent ordered $8$-tuples.
+\end{prop}
+
+\subsection{Sampling independent lines}
+For any subgroup orbit of size $N\to\infty$ its span has dimension
+$s\to\infty$. Otherwise restrict scalars to $\Q$, preserve an
+integral lattice by summing the translates of one lattice, and
+reduce modulo $3$. The congruence kernel is torsion-free, giving a
+uniform bound for the order of the image on the span, a contradiction.
+
+Fix a complex embedding and a group-invariant Hermitian metric on
+this span. Choose unit vectors $v_x$ on the lines. As in
+\cite[(5.3)]{Chen}, set
+\[
+  S_0=\sum_x v_x v_x^*,\qquad w_x=(N/s)^{1/2}S_0^{-1/2}v_x.
+\]
+The frame operator is positive definite and commutes with the
+action. All $w_x$ have equal length and taking traces gives length
+one. Thus
+\[
+ \sum_x w_xw_x^*=(N/s)I,\qquad
+ \mathbb E_{x\ne y}|\langle w_x,w_y\rangle|^2
+                         =(N/s-1)/(N-1)\le1/s .
+\]
+
+Suppose an elementary abelian group $U$ of characteristic $\ell$
+has such an orbit. It is a torsor under $U/U_x$. Fix $k$ distinct
+positions in $\F_\ell^j$ for $j=\lceil\log_\ell k\rceil$. Sample
+an injective affine map into the orbit uniformly. The image of each
+ordered pair is uniform on distinct ordered pairs. The expected
+squared Frobenius norm of the difference between the Gram matrix
+of the selected $w_x$ and the identity is at most $k(k-1)/s$.
+Eventually it is less than one, so one sample is independent.
+The change of frame is invertible, and the selected labels are
+specified by one starting label and at most $\lceil\log_2 k\rceil$
+elements of $U$. The sampling does not require the affine maps
+themselves to be Galois transformations.
+
+\subsection{The solvable case}
+Take a smallest block of size $b>1$, possibly the entire set, and
+let $t=n/b$. Its setwise stabilizer induces a primitive group $J$
+on the block. For two labels in the block, the suborbit length
+within $J$ equals that in $G$. Thus $b>Y$. For tuples inside
+the block the full orbit has exactly $t$ times the size of the
+$J$-orbit. The block spans an unbounded dimension, so the required
+independent tuples exist.
+
+A nontrivial elementary abelian normal subgroup of $J$ acts
+regularly. Indeed it is transitive by primitivity, and an element
+fixing one label fixes all by commutativity. Apply the sampling
+argument to this subgroup. The image of a sampled tuple is determined
+by the image of the starting label and the simultaneous conjugates
+of the chosen translations. This gives at most
+$b^{1+\lceil\log_2 k\rceil}$ images within the block. For $k=8$
+the bound is $b^4$, contradicting the required $J$-orbit size
+$> n^4/t\ge b^4$. Every nontrivial finite solvable group has a
+nontrivial elementary abelian normal subgroup. This proves the last
+assertion of Proposition~\ref{groups}, without classification.
+For $k=12$ the same argument gives at most $b^5$ images, also
+impossible under \eqref{threshold}.
+
+
+\section{The primitive block}\label{sec:primitive}
+
+We prove the general assertion of Proposition~\ref{groups}. We can
+pass to subsequences throughout, seeking a contradiction to failure
+of the asserted uniform bound. In the primitive block,
+\begin{equation}\label{bigJ}
+ |J|\ge |J\boldsymbol\ell|\ge b^6(\log(3n))^5
+\end{equation}
+for every independent $12$-tuple contained in it.
+A minimal nontrivial normal subgroup $N$ of $J$ is a transitive
+direct power $T^j$ of a nonabelian finite simple group. The factors
+are transitively permuted by the point stabilizer $J_x$, since
+$J=NJ_x$ and $N$ acts by inner automorphisms.
+
+If $C_J(N)\ne1$, the two commuting transitive groups are regular,
+so $b=|T|^j$ and $J$ embeds in $N\rtimes\Aut(N)$. Otherwise
+$J\le\Aut(N)$. In the latter case consider $P=N_x$. If its
+projections $P_i$ to the factors are proper, their product is
+normalized by $J_x$, and its product with $J_x$ is a proper
+subgroup of $J$. Maximality of $J_x$ gives $P=\prod_i P_i$ and
+$b=m_0^j$ with $m_0=[T:P_i]$ independent of $i$.
+
+If $P$ projects onto every factor, it is a product of diagonal
+copies of $T$ on disjoint sets of factors. To see this inductively,
+the kernel on projecting off the last factor is normal in that
+factor, hence full or trivial. In the latter case a surjection
+from a product of simple groups to $T$ factors through a single
+coordinate, since the images are commuting normal subgroups.
+Transitivity on the factors rules out singleton parts, since
+otherwise $P=N$. Hence $b\ge |T|^{j/2}$.
+
+A nontrivial orbit of a single factor through $x$ gives
+$Y\le j|T|$, and in the product case $Y\le jm_0$. In all cases
+$j\le 2\log_2 b$ and $j\log(2j)=o(\log b)$ by \eqref{threshold},
+using $\log b\ge (j/2)\log(Y/j)$. In particular $|T|\to\infty$.
+By the bound $|\Out(T)|\ll\log |T|$ of \cite{Kohl}, the regular
+and diagonal cases both give $|J|\le b^{2+o(1)}$, contradicting
+\eqref{bigJ}. We are left with the product case, with
+$m_0\to\infty$ and
+\[
+                    |J|\le|\Aut(T)|^j j!.
+\]
+
+\subsection{Simple groups of Lie type}\label{sec:lie}
+Here we use the classification of finite simple groups. We give
+the estimates to specify the dependence on the natural dimension
+and on the size of the scalar field. Let $m_*(T)$ be the minimal
+faithful permutation degree of $T$, so $m_0\ge m_*(T)$.
+Use the degrees in \cite[Table~4]{GMPS} and the orders tabulated
+in \cite{Grizzard}. We ignore bounded orders. For exceptional groups
+the order is at most $m_0^{5+o(1)}$. For instance the ratios of
+leading exponents in types $E_6,E_7,E_8$ are $78/16,133/27,248/57$.
+For classical groups let $d'$ be the natural dimension and let
+$q$ be the cardinality of the actual scalar field, the square of
+the usual parameter for unitary groups. Up to the small-dimensional
+isomorphisms the tables give
+\[
+ m_0\gg q^{d'/2},\qquad |T|\le q^{(d')^2},
+ \qquad m_0\gg q^{d'-2}\quad\text{when }q\text{ is bounded}.
+\]
+The linear case in dimension two, the symplectic case in dimension
+four and the unitary cases of dimensions three through five also
+satisfy $|T|\le m_0^{5+o(1)}$. For instance in unitary dimension
+four the exponent ratio in the usual parameter is $15/4$.
+In each case with this order bound, $|J|\le b^{5+o(1)}$, a
+contradiction. We treat odd-dimensional orthogonal groups in
+characteristic two as symplectic groups.
+
+In every remaining family we can use $h\ge3$ coordinates in the
+linear case or $h\ge3$ hyperbolic pairs in the form cases. Embed
+$\SL_h(q)$ in the linear group in the usual block form. For a form
+use the natural action on the first isotropic half and the
+contragredient action on the second, conjugate contragredient in
+the unitary case, with trivial action on the remaining coordinates.
+The subgroup is perfect and its nontrivial elementary shears
+survive passage to the projective simple group. Take $h=3$ if
+$q\to\infty$, and otherwise use all coordinates or a full Witt
+decomposition. These choices can be made along subsequences.
+In either case $q^{h-2}\to\infty$.
+
+Use the two elementary abelian groups of matrices
+\[
+  u(x)=1+\sum_{i=3}^h x_i E_{1i},\qquad
+  v(y)=1+\sum_{i=3}^h y_i E_{i2}.
+\]
+Their commutator is $1+(x\cdot y)E_{12}$. Choose a label moved
+by $1+E_{12}$ in the action of one factor. For the two stabilizer
+parameter spaces $X,Y'$ at this label, the prime-field span of
+the scalar products $x\cdot y$ does not contain $1$, since
+otherwise products of commutators would fix that label and give
+$1+E_{12}$. A prime-field functional vanishing on the span and
+nonzero at $1$ makes the scalar product a perfect pairing over
+the prime field. Hence $|X||Y'|\le q^{h-2}$. The product of the
+two orbit sizes is at least $q^{h-2}$. On a growing orbit the
+sampling argument gives an independent $12$-tuple generated using
+at most four shears from one of the two groups.
+
+We count their \emph{simultaneous} conjugates. In the linear case
+the four shears share a vector or a covector, so at most five
+vectors or covectors need be specified. In the form cases the
+shears of the first kind share the vector $e_1$. In a hyperbolic
+basis they change $e_i$ by $x_i e_1$ for $i\ge3$ and $f_1$ by
+$-\sum_{i\ge3}\bar x_i f_i$, with conjugation trivial outside the
+unitary case. Thus $e_1$ and the vector $\sum_{i\ge3}\bar x_i f_i$
+determine the transformation by the form. For the other kind
+the common vector is $f_2$. When $h=3$ the four varying vectors
+are fixed scalar multiples of one vector. Consequently the number
+of simultaneous inner conjugates is bounded by $q^{2d'}$ when
+$q\to\infty$, and by $q^{5d'}$ when $q$ is bounded. These are
+$O(m_0^4)$ and $O(m_0^5)$ respectively. For the second bound
+the factor $q^{10}$ is bounded on the chosen subsequence.
+The choice of a starting label, target factor and outer
+automorphism now gives at most
+\[
+            O\big(bj|\Out(T)|m_0^5\big)
+                   \ll b^6(\log(3n))^3
+\]
+images, because $\log|T|=O((\log m_0)^2)$. This contradicts
+\eqref{bigJ} and excludes the remaining classical families.
+
+\subsection{The alternating case}\label{sec:alternating}
+We have $T=A_l$ with $l\to\infty$. A three-cycle moves some label.
+Taking the suborbit of its image under the stabilizer of that label
+gives $Y\le jl^3$, since $\Aut(A_l)=S_l$ for $l>6$.
+In particular $\log l/\log\log(3n)\to\infty$.
+
+We describe $P_i<A_l$ on the $l$ letters. If all its orbits have
+size at most $l/2$, a union of orbits has size between $l/4$ and
+$l/2$. Its setwise stabilizer has index greater than $n$ eventually,
+which is impossible. Let $B_i$ be its largest orbit and put
+$a'=l-|B_i|$. Then $2^{a'}\le\binom l{a'}\le m_0$, so
+$a'\le\log_2 n$. The transitive image on $B_i$ has index at most
+$2m_0$ in $\Sym(B_i)$. An imprimitive action of degree $h'=|B_i|$
+with $r'$ blocks of size $s'$ has index at least
+$h'!/((s'!)^{r'}r'!)$. This grows at least exponentially in $h'$
+uniformly for $r',s'\ge2$. For bounded $r'$ use Stirling's formula.
+For $r'\to\infty$ use the lower bound
+$(r')^{h'-r'}e^{-h'}$. For a primitive image missing $\Alt(B_i)$,
+Bochert's bound as recalled in \cite{Maroti} gives the same
+contradiction. Hence the image contains $\Alt(B_i)$. Fixing the
+remaining letters costs index at most $a'!$, less than
+$|\Alt(B_i)|$. By simplicity the subgroup acting trivially on
+the remaining letters still contains $\Alt(B_i)$. In particular
+$a'\ne0$.
+
+Choose a three-cycle on one exceptional letter and two letters
+in $B_i$, taking the exceptional letter into $B_i$. It moves the
+label stabilized by $P$. Under conjugation by its stabilizer,
+the target factor, exceptional letter and its image determine
+the image of the label. Indeed two such cycles with the same
+choices differ on the right by an even permutation supported
+on the large orbit. Thus
+\begin{equation}\label{Ybound}
+             Y\le ja'(l-a')\ll l(\log(3n))^2 .
+\end{equation}
+
+\subsection{Sections and composition factors}\label{sec:section}
+A simple section of a subgroup of $G$ is a section of some
+composition factor of $G$. Intersect the subgroup with a composition
+series and pass to the simple quotient. At the first drop its
+image changes from the full group to the identity by normality,
+giving the assertion.
+
+Every nonalternating composition factor of a permutation group
+of degree $n$ has log order $O((\log(3n))^2)$. For completeness,
+reduce to transitive groups by restriction to orbits. In the
+imprimitive case take the action on blocks and the projections of
+its kernel to individual blocks. The kernel embeds subdirectly
+into those projections and its composition factors occur in them,
+by successively projecting and taking normal kernels. These
+degrees are smaller. For primitive groups apply
+\cite[Theorem~1.1]{Maroti}. In its large product-action case there
+is a normal product of alternating groups with quotient of order
+at most $2^{r'}r'!$, where $r'\le\log_2 n$. The bounded exceptions
+are harmless and the remaining groups already have the required
+order bound.
+
+The simple section $A_l$ obtained above has order larger than
+this bound by the growth of $l$. Thus some alternating composition
+factor of $G$ has at least $l$ letters. This and \eqref{Ybound}
+give the first assertion of Proposition~\ref{groups}.
+
+
+\section{Natural blocks and the height bounds}\label{sec:blocks}
+Assume $Y/\sqrt n\to\infty$. Then $j=1$, since for $j\ge2$ we
+would have $Y\le j b^{1/j}$, at most $2\sqrt b$ for $j=2$ and
+$O(b^{1/3}\log b)$ otherwise. If $a'=2$ then $b\ge\binom l2$
+and $Y\le2l$. If $a'\ge3$, then $b\ge\binom l3$ and
+$Y\le l\log_2 b$. Both cases are excluded, so $a'=1$.
+The action on the block has $A_b\le J\le S_b$ in its natural
+permutation representation.
+
+Let $K_*$ be the kernel of the action of $G$ on its $t$ blocks.
+On each block its projection is normal in the block action with
+index at most $t!$. As $t=n/b<Y<b$ eventually, this index is
+less than $|A_b|$ for large $b$ and each projection contains $A_b$.
+Thus $[K_*,K_*]$ is a subdirect product of the block alternating
+groups and is normal in $G$. Its diagonal parts, if any, would
+give a unique equivariant matching between each two blocks in one
+part. Indeed $b>6$, every automorphism of $A_b$ is induced by
+a letter permutation and its centralizer in $S_b$ is trivial.
+For a label in one such block its matches in the other blocks
+of that part would form an invariant set under its stabilizer of
+size between $1$ and $t-1$, contradicting the definition of $Y$.
+Consequently
+\[
+                 [K_*,K_*]=\prod_{\Delta}\Alt(\Delta).
+\]
+This proves Proposition~\ref{groups}. The action here is on lines
+modulo torsion. The argument does not choose signs and torsion
+translates coherently on the original point set.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+In (i) and (iii), suppose the claimed estimate fails for every
+choice of constants. Since $\mu\ll\mu_0$ we can then find a
+sequence on which
+\[
+                  \frac{\log(Y_0/\mc)}{f_{12}(L)}\longrightarrow+\infty.
+\]
+Degrees $D$ must tend to infinity by the one-point estimate.
+The one- and two-point cases of \eqref{orb} give $n\to\infty$
+and $\log Y/\log\log(3n)\to\infty$. The same inequality with
+$k=12$ gives the tuple bound of \eqref{threshold}, since
+$\log Y_0$ dominates every fixed multiple of $f_{12}(L)$.
+Consequently
+\[
+ \mc\ge m(G)\gg
+              Y_0\exp(-C f_2(L))/(\log(3n))^2.
+\]
+This contradicts the choice of sequence. In the solvable case
+of (i), use $f_8$ in the denominator and apply only the part
+of Proposition~\ref{groups} for $k=8$. For (ii), failure for some
+$0<\epsilon<1/2$ gives a sequence with $Y_0/\mc\ge D^{2\epsilon}$
+and $D\to\infty$. In \eqref{orb} use the losses $D^{-\delta}$
+with $0<\delta<\epsilon$. The same argument forces
+$\mc\gg Y_0 D^{-\delta}/(\log(3n))^2$, again impossible. Larger
+values of $\epsilon$ follow by weakening this estimate.
+\end{proof}
+
+\paragraph{The scale of a counterexample.}
+If $\mu_0\to0$, then \eqref{orb} gives $Y\ge D^{1-o(1)}$ in
+each case, since $Y_0=D/\mu^2$ and eventually $\mu\le1$.
+Thus Proposition~\ref{groups} supplies independent natural blocks.
+In case (i) their size is at least
+$D\exp(-C L^{2/3})$ up to a fixed positive factor, using $k=2$.
+This is a necessary condition on such a sequence, with $D$
+measured after the reduction.
+
+\paragraph{Two boundary cases.}
+For a complete $[u]$-fibre in the non-CM case, the degree and
+height factors in \eqref{primitive} exactly cancel. The resulting
+bound for the original point contains $\sqrt D/D_0$, so replacing
+$D$ by $D_0$ in the numerator would be unjustified.
+At the other extreme, the $n$ lines through the vertices of the
+centred regular simplex in the rational augmentation representation
+of $S_n$ have a single natural block. For fixed $k\le n-2$ each
+ordered tuple of distinct labels has $(n)_k$ images under $A_n$.
+The tuple count by itself cannot rule out this representation.
+
+\begin{thebibliography}{99}\small
+\bibitem{CarNote} M.~Carrizosa,
+\href{https://www.numdam.org/item/CRMATH_2008__346_23-24_1219_0.pdf}
+{Probl\`eme de Lehmer et vari\'et\'es ab\'eliennes CM},
+\emph{C. R. Math. Acad. Sci. Paris} \textbf{346} (2008), 1219--1224.
+\bibitem{Car} M.~Carrizosa, \href{https://doi.org/10.1093/imrn/rnp042}
+{Petits points et multiplication complexe},
+\emph{Int. Math. Res. Not.} (2009), no.~16.
+\bibitem{Chen} W.~Chen with OpenAI Codex,
+\href{https://projectdiderot.com/papers/a91cd6cf-94bc-4ede-8a1f-ac6012a50b3d}
+{Lehmer bounds in composita of normal closures and the Bogomolov property},
+research preprint, 15 December 2026, \S5.
+\bibitem{Elkies} N.~D. Elkies, The existence of infinitely many
+supersingular primes for every elliptic curve over $\Q$,
+\emph{Invent. Math.} \textbf{89} (1987), 561--568.
+\bibitem{GM} A.~Galateau and V.~Mah\'e,
+\href{https://doi.org/10.1007/s00209-016-1728-4}
+{Some consequences of Masser's counting theorem on elliptic curves},
+\emph{Math. Z.} \textbf{285} (2017), 613--629.
+\bibitem{Goel} D.~Goel,
+\href{https://hexagonmath.org/pdf/2612.04114v2}
+{Supersingular places give David's relative Lehmer bound in every
+dimension, up to epsilon}, Hexagon 2612.04114v2 (2026), preprint.
+\bibitem{Grizzard} R.~Grizzard,
+\href{https://sites.lafayette.edu/grizzarr/files/2017/10/table.pdf}
+{Minimal degrees of finite simple groups of Lie type}, Tables 1a, 1b and 2.
+\bibitem{GMPS} S.~Guest, J.~Morris, C.~E. Praeger and P.~Spiga,
+\href{https://arxiv.org/abs/1301.5166}
+{On the maximum orders of elements of finite almost simple groups
+and primitive permutation groups}, Table~4.
+\bibitem{Kohl} S.~Kohl, \href{https://stefan-kohl.github.io/preprints/outbound.pdf}
+{A bound on the order of the outer automorphism group of a finite
+simple group of given order}, Theorem~1.
+\bibitem{Lom} D.~Lombardo, \href{https://arxiv.org/abs/1506.04734}
+{Galois representations attached to abelian varieties of CM type},
+Theorem~1.5.
+\bibitem{Maroti} A.~Mar\'oti,
+\href{https://doi.org/10.1016/S0021-8693(02)00646-4}
+{On the orders of primitive groups},
+\emph{J. Algebra} \textbf{258} (2002), 631--640.
+\bibitem{Serre} J.-P.~Serre,
+\href{https://doi.org/10.1007/BF01405086}
+{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques},
+\emph{Invent. Math.} \textbf{15}, 259--331.
+\bibitem{Powers} \emph{A relative height bound on powers of a non-CM elliptic curve},
+companion manuscript, Theorem~1, \paperlink{elliptic-powers}.
+\end{thebibliography}
+\end{document}

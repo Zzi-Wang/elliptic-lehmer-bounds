@@ -1,0 +1,8 @@
+* text=auto
+*.tex text eol=lf
+*.sty text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.pdf binary
+/.gitignore text eol=lf
+/.gitattributes text eol=lf

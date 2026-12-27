@@ -1,0 +1,1076 @@
+\documentclass[11pt]{article}
+\usepackage{elliptic}
+\setlength{\parskip}{.85pt}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\slm}{\mathfrak{sl}_2}
+\newcommand{\oK}{\mathcal O}
+\newcommand{\Ew}{\mathbf E_{w\mid v}}
+\newcommand{\Zset}{\mathcal Z}
+\newcommand{\Xset}{\mathcal X}
+\newcommand{\dd}{\mathrm{d}}
+\runningtitle{II}{Affine inertia}
+\begin{document}
+\header{Affine inertia and a relative height bound for elliptic curves}
+{Affine inertia and a relative height bound\\for elliptic curves}
+\begin{lead}
+We study points of infinite order over the compositum of the maximal
+abelian extension and the full torsion field of an elliptic curve.
+Under the single-place hypotheses of Goel's Theorem B we obtain
+$\htc(P)\gg D^{-1}\exp(-C\sqrt{\log(3D)})$ with $D$ the degree over
+that compositum. The constants have no dependence on the $p$-part
+of $D$. Our main local estimate compares the integral coordinates of
+an affine inertia orbit with the conjugates of a uniformizer of its
+label field. Fourier projection after taking a cyclic quotient costs
+less than $1/4$ in valuation, even after deleting an arbitrary set
+of partners. This gives a row estimate after actual multiplication
+and all resulting identifications. A second bound uses the quadratic
+transport cost of the original orbit. Both bounds leave open a uniform
+positive lower bound for $D\htc(P)$.
+\end{lead}
+
+\section{One place and one relative degree}
+
+Let $E$ be an elliptic curve without complex multiplication over a
+number field $K$. Fix an algebraic closure $\overline K$ and write
+$G_L=\Gal(\overline K/L)$ for intermediate fields. Our hypotheses at
+a single finite place $v$ of $K$ are
+\begin{equation}\label{eq:hyp}
+ \begin{gathered}
+ v\mid p,\qquad p\ge5,\qquad K_v/\Q_p\ \text{unramified},\\
+ E\ \text{has good supersingular reduction at }v,\qquad
+                    \rho_{E,p}(G_K)\bmod p=\GL_2(\F_p).
+ \end{gathered}
+\end{equation}
+Write
+\[
+ \calF=K^{\ab}(E_{\tors}),\quad H=G_{\calF},\quad
+ \Gamma=G_K/H,\quad S=HP,\quad D=[\calF(P):\calF],\quad
+                    \mu=D\htc(P).
+\]
+The height is the absolute canonical height of the origin divisor.
+All logarithms are natural. For positive $u$ put
+$\log^+ u=\max(0,\log u)$.
+
+\begin{theorem}\label{thm:height}
+Assume \eqref{eq:hyp}. For all $P\in E(\overline K)$ of infinite order,
+\[
+ \boxed{\qquad
+  \log^+(1/\mu)\ll_{E,K,v}\sqrt{\log(3D)} .
+ \qquad}
+\]
+No normality of $\calF(P)/\calF$ is required.
+\end{theorem}
+
+\noindent
+For a second statement, pass to a finite Galois extension containing
+$S$ and giving split semistable reduction. At archimedean places use
+the unit-area flat torus. At split multiplicative places retract to the
+circle of length $\log|j_E|_w$. At each of these places let $\nu_{S,w}$
+be the empirical probability of the indicated images and let $\omega_w$
+be Haar probability. Use the squared geodesic distance as transport
+cost, and write
+\begin{equation}\label{eq:transport}
+       K_H=D\sum_w n_w\,W_2^2(\nu_{S,w},\omega_w),
+       \qquad n_w=[L_w:\Q_{w|_{\Q}}]/[L:\Q].
+\end{equation}
+Here $L$ is the chosen finite field. The value is independent of
+enlargement of $L$. It is unchanged by a common torsion translation or
+a common $G_K$-conjugation, since all prolongations are used.
+
+\begin{theorem}\label{thm:trans}
+With the hypotheses of Theorem~\ref{thm:height},
+\[
+                       \log^+(1/\mu)\ll_{E,K,v}1+K_H.
+\]
+Thus on any family with bounded $K_H$ one has the exact inverse-degree
+bound, with a constant depending also on the bound for $K_H$.
+\end{theorem}
+
+\paragraph{Comparison and dependencies.}
+The field in both statements is the field of
+\cite[Theorem~B]{Goel}. For $K=\Q$ it equals $\Q(E_{\tors})$ by the
+Weil pairing and Kronecker--Weber. In general the extra abelian
+directions can act trivially on the Tate module. They are retained
+throughout. Theorem~\ref{thm:height} removes the factors
+$p^{8v_p(D)}$ in the denominator and $\log\log(9D)$ in the exponent
+from the elliptic estimate in \cite[(11)]{Goel}. We make no assertion
+here about its multiplicative counterpart. Our argument uses the
+ramification calculation and the joint group filtration of
+\cite[\S\S2--3]{Goel}, and the discrepancy inequality of
+\cite[Theorem~8]{BP}. We include the group and orbit arguments to
+specify the inputs. The local estimate of Section~\ref{sec:affine}
+replaces the choice of a local origin, which can also be made by
+a perfect pairing in the Cartan case \cite{Cartan}.
+Theorem~\ref{thm:trans} uses in addition the completed-fibre estimate
+of \cite[Propositions~2 and~5]{Blocks}. The proof of the first theorem
+is independent of that comparison.
+
+The shallow case uses several levels of a scalar Frobenius power, as
+in \cite{Yap,Goel}. The logarithmic error there accounts for the
+square root in Theorem~\ref{thm:height}. Neither theorem assumes
+an estimate for the density of supersingular primes.
+
+\section{Local conventions and ordinary displacements}
+\label{sec:ordinary}
+
+Let $k/\Q_p$ be finite unramified. Normalize the valuation by
+$v(p)=1$. In the local sections the symbol $v$ denotes this valuation.
+Use the upper groups $I^t$ of absolute inertia, with the left value
+at a break and $I^{t+}$ the closed group generated by $I^u$ for $u>t$.
+All actions on finite sets are continuous.
+For good reduction, set $i(x,y)=0$ if the reductions differ. Otherwise
+put $i(x,y)=v(z(x-y))$ for an integral formal parameter at the origin,
+with $i(x,x)=+\infty$. This omits the factor $\log p$.
+
+\begin{lemma}[Ordinary coordinates]\label{lem:ordinary}
+Let $a$ be an algebraic integer over $\oK_k$, $0\le u<t$ and
+$\sigma\in I^t$. Then
+\begin{equation}\label{eq:herbrand}
+       v(\sigma a-a)\ \ge\ \int_u^t \frac{\dd s}{|I^s a|}.
+\end{equation}
+The same bound holds with $a$ replaced by a point $x$ of an elliptic
+curve of good reduction and the left hand side by $i(\sigma x,x)$.
+\end{lemma}
+
+\begin{proof}
+This is a consequence of \cite[Lemma~2.1]{Goel}. For clarity, work
+in a finite Galois extension containing the data, over its maximal
+unramified subextension. Write $G$ for the resulting totally ramified
+group, $e_0=|G|$, $\pi$ for a uniformizer, and $U$ for the stabilizer
+of $a$. The product $\pi_U$ of the $U$-conjugates of $\pi$ is a
+uniformizer of the fixed field. Let
+$i_G(g)=e_0 v(g\pi-\pi)$. For $\sigma\notin U$ the usual coset
+formula gives
+\[
+ v(\sigma\pi_U-\pi_U)=
+            e_0^{-1}\sum_{\gamma\in U} i_G(\gamma^{-1}\sigma).
+\]
+Indeed, evaluate $\prod_{\gamma\in U}(X-\gamma\pi)$ at $\sigma\pi$
+and subtract its $\sigma$-conjugate there. Each coefficient is an
+integral polynomial in $\pi_U$ over the unramified field. Hence its
+displacement has valuation at least that of the constant term's
+displacement, with strict inequality for the evaluated positive
+powers after multiplication by those powers. The same integral
+generation bounds $v(\sigma a-a)$ from below by the displayed sum.
+In lower numbering, $g\in G_b$ means $i_G(g)\ge 1+b$ for $b\ge0$.
+When $G_b=I^s$ in the finite quotient and $u<s<t$, the coset in
+the sum meets $G_b$ in $|U\cap G_b|$ elements. Integration with
+$\dd s=|G_b|\dd b/e_0$ gives \eqref{eq:herbrand} by Herbrand's
+theorem \cite[Ch.~IV]{Serre}. For $x$, subtract an unramified lift of
+the reduction and take a formal parameter. Ordinary subtraction
+of two parameters has the same valuation as formal subtraction.
+The parameter orbit has size at most $|I^s x|$.
+\end{proof}
+
+We recall the further supersingular facts of \cite[Lemma~2.2]{Goel}
+in some detail. Put $Q=p^2$. At positive depth $d$, multiplication
+by $p$ gives depth at least $\min(Qd,1+d)$, with equality if the
+two entries differ. In particular, if the resulting depth is $<1$
+it is exactly $Qd$. These assertions follow from the linear term
+$pX$ and the first term of degree $Q$ in the reduction, since the
+field is unramified. Nonzero torsion of exact order $p^j$ has depth
+\begin{equation}\label{eq:depth}
+                          d_j=\frac{1}{(Q-1)Q^{j-1}}.
+\end{equation}
+All such torsion reduces to zero. The case $j=1$ follows by
+cancellation and the other cases by induction.
+
+For $N\ge1$, a primitive point of order $p^N$ has parameter of
+valuation $d_N$. Its inertia orbit thus has size at least
+$1/d_N$, already the number of primitive points. This parameter
+is a uniformizer in its totally ramified field over the unramified
+base. For a different conjugate let $b$ be the last upper index
+where it belongs to the orbit, and $d$ its displacement depth.
+Applying the coset formula in the proof of Lemma~\ref{lem:ordinary}
+to this uniformizer gives
+\[
+                  d=d_N+\int_0^b \frac{\dd s}{|I^s x|}.
+\]
+Here the initial contribution $|U|/e_0$ is $d_N$. The two
+uniformizers have identical displacement depth by integral
+generation in both directions. Thus $b$ is ordered by $d$.
+Summing the truncated formula over all primitive conjugates $y$,
+including $x$, gives $1+b=\sum_y\min(d,i(x,y))$. At $d=d_N$ the
+sum is one. Increasing the cutoff from $d_{j+1}$ to $d_j$ adds
+$Q^j(d_j-d_{j+1})=1$, since exactly the translates by $E[p^j]$
+enter this increment. Hence the last upper index for a difference
+of order $p^j$ is $N-j$. In particular
+\begin{equation}\label{eq:inert}
+  I^{(m-1)+}\ \text{fixes }E[p^m],\qquad
+  I^m x=x+E[p]\quad (\ord x=p^{m+1},\ m\ge1).
+\end{equation}
+The second equality implies that some leading matrix at level $m$
+of $I^m$ is nonscalar. No abelianity of the local division field
+was used.
+
+\section{An integral estimate for affine inertia}
+\label{sec:affine}
+
+Let $m\ge1$, $I=I^{(m-1)+}$ and $0\le e\le m$. Fix a cyclic
+subgroup $T\subset E[p^e]$ of order $p^e$, including the trivial
+case. By \eqref{eq:inert}, $I$ fixes this entire torsion level.
+Put $C=E[p^e]/T$. A continuous homomorphism $f:I\to C$ defines
+an action on $E(\bar k)/T$ by
+\begin{equation}\label{eq:twist}
+                   \sigma*(x+T)=\sigma x-f(\sigma)+T.
+\end{equation}
+Choose representatives of a single orbit $x_j+T$, $j\in J$.
+All have the same reduction. Fix a label $i$ and let $J_t$ be
+its orbit under $I^t$ on the labels for $m-1<t\le m$.
+
+\begin{theorem}[Deleting arbitrary partners]\label{thm:delete}
+For every subset $B\subseteq J$ containing $i$,
+\begin{equation}\label{eq:delete}
+ \sum_{j\notin B}\sum_{\tau\in T} i(x_i,x_j+\tau)
+  \ \ge\
+  \int_{m-1}^m \left(1-\frac{|B\cap J_t|}{|J_t|}\right)\dd t-c_T,
+ \qquad
+              c_T=\frac{p(1-p^{-e})}{p^2-1}<\frac14.
+\end{equation}
+\end{theorem}
+
+\noindent
+The cost $c_T$ occurs once, irrespective of the size of $J$ and $B$.
+A bound for the total without deletions would allow a few very close
+pairs to account for the entire gain. Such pairs may disappear under
+multiplication.
+
+\subsection{A coordinate for the cyclic quotient}
+
+Work in a finite Galois extension $L_0/k$ containing all the points
+and the full torsion level, large enough that the action on labels
+and the map $f$ both factor through the image $G$ of $I$.
+This is possible by continuity and the induced profinite topology
+on $I$. Write $k_*=L_0^G$. Then $L_0/k_*$ is totally ramified and
+$k_*$ contains $E[p^e]$ and $\mu_{p^e}$, the latter by the Weil
+pairing. Subtract a common unramified lift of the reduction, enlarging
+$L_0$ if necessary. The $x_j$ are now formal points and the action
+is still \eqref{eq:twist}. Use a parameter $z$ and write $\oplus$
+for the integral formal group law. Set
+\[
+                  q(X)=\prod_{\tau\in T}(X\oplus z(\tau)).
+\]
+It is invariant under $T$ and reduces to $X^{p^e}$, with constant
+coefficient zero. Put $R_*=\oK_{k_*}$. The invariant ring in
+$R_*[[X]]$ is precisely $R_*[[q(X)]]$. Indeed, Weierstrass
+division applied to $q(X)-Y$ over $R_*[[Y]]$ gives an expansion
+\[
+               h(X)=\sum_{j=0}^{p^e-1}h_j(q(X)) X^j .
+\]
+If $h$ is invariant, substituting $X\oplus z(\tau)$ gives $p^e$
+distinct arguments with the same value, so interpolation over the
+fraction field forces $h_j=0$ for $j>0$. Applying this argument
+in the two variables separately gives an integral formal group
+law $B(U,V)$ satisfying $q(X\oplus Y)=B(q(X),q(Y))$. The group
+identities descend by injectivity of substitution.
+
+Write $u(x)=q(z(x))$. Since formal and ordinary coordinate
+differences agree up to a unit,
+\begin{equation}\label{eq:qcoordinate}
+           v(u(x)-u(y))=\sum_{\tau\in T} i(x,y+\tau).
+\end{equation}
+For $s\in C$, write $u_s$ for this coordinate of a lift to $E[p^e]$.
+The $u_s$ are distinct. Equation~\eqref{eq:depth} yields
+\[
+ v(q'(0))=\sum_{\tau\in T\setminus\{0\}} i(0,\tau)
+       =\sum_{j=1}^e\frac{p^j-p^{j-1}}{(p^2-1)p^{2j-2}}=c_T.
+\]
+The same sum over all nonzero points of $E[p^e]$ is $e$.
+Consequently, for $P_C(U)=\prod_{s\in C}(U-u_s)$,
+\begin{equation}\label{eq:der}
+                       v(P_C'(u_s))=e-c_T\qquad(s\in C).
+\end{equation}
+
+\subsection{Characters and integral traces}
+
+Let $A=R_*[U]/(P_C)$. Evaluation identifies $A$ with a lattice
+of functions on $C$. Integral power series can be evaluated since
+$U$ is topologically nilpotent. The law $B$ defines a finite free
+Hopf algebra structure on $A$. The relations and group identities
+can be checked on the generic fibre since the tensor powers are
+torsion free.
+
+\begin{lemma}\label{lem:characters}
+Every character $\chi:C\to\mu_{p^e}$ is represented by an element
+of $A$. For all $h\in A$ one has
+\begin{equation}\label{eq:trace}
+                          v\left(\sum_{s\in C}h(u_s)\right)\ge e-c_T.
+\end{equation}
+The same estimate holds after extending scalars to the integer ring
+of any finite extension.
+\end{lemma}
+
+\begin{proof}
+Give $A^\vee=\operatorname{Hom}_{R_*}(A,R_*)$ the multiplication
+dual to the coproduct. On the generic fibre the character is a
+homomorphism from this algebra to $k_*$, since
+$\chi(s+t)=\chi(s)\chi(t)$. Its values on $A^\vee$ belong to
+$R_*$ by integrality. The double dual gives the stated element of
+$A$. This is the elementary Cartier duality argument.
+
+For the trace, put
+\[
+                D(U,Y,V)=\frac{B(U,Y)-B(U,V)}{Y-V}.
+\]
+It is an integral unit series. Translating all the roots gives
+\[
+       P_C(B(u_s,Y))=P_C(Y)\prod_{t\in C}D(u_s,Y,u_t).
+\]
+Differentiate at $Y=0$. The ratios $P_C'(u_s)/P_C'(0)$ are
+the values of the single integral unit
+\[
+             W(U)=\frac{\prod_{t\in C}D(U,0,u_t)}{\partial_2 B(U,0)}.
+\]
+Thus
+\[
+           \frac{\sum_{s\in C}h(u_s)}{P_C'(0)}
+               =\sum_{s\in C}\frac{h(u_s)W(u_s)}{P_C'(u_s)}
+\]
+is the coefficient of $U^{p^e-1}$ in the remainder of $hW$ modulo
+$P_C$, by Lagrange interpolation. It is integral. Apply
+\eqref{eq:der}. This proves the assertion also after base change.
+\end{proof}
+
+\subsection{The label field and the cost of changing lattices}
+
+Put $z_j=u(x_j)$ and let $U_i\subseteq G$ be the stabilizer of the
+label $i$ for the affine action. Write $M=L_0^{U_i}$. Take a uniformizer
+of $M$ and index its conjugates $\pi_j$ over $k_*$ by the same set
+$G/U_i=J$. The lattice
+\[
+                  \mathcal L=\oK_{L_0}[(\pi_j)_{j\in J}]
+                                       \ \subseteq\ \oK_{L_0}^J
+\]
+contains every integral vector $(b_j)$ with
+$\sigma b_j=b_{\sigma*j}$. Indeed, $b_i$ belongs to
+$\oK_M=\oK_{k_*}[\pi_i]$ by total ramification. The same polynomial
+works for each label. Normality of $M/k_*$ plays no role here.
+
+For every $n\ge0$ and every character of $C$ put
+\[
+              a_{\chi,j}=\frac1{p^e}\sum_{s\in C}
+                       \chi(s)^{-1}B(z_j,u_s)^n.
+\]
+The summand is an integral function on the finite flat group,
+by Lemma~\ref{lem:characters}. Using the trace estimate, the
+affine action and Fourier inversion gives respectively
+\begin{equation}\label{eq:fourier}
+   v(a_{\chi,j})\ge-c_T,\qquad
+   \sigma a_{\chi,j}=\chi(f(\sigma))\,a_{\chi,\sigma*j},\qquad
+                       z_j^n=\sum_\chi a_{\chi,j}.
+\end{equation}
+The character in the middle has positive exponent since
+$\sigma z_j=B(z_{\sigma*j},u_{f(\sigma)})$.
+
+Take $b_T=q'(0)$. For each $\chi$, Hilbert's Theorem~90 gives
+$d_\chi\in L_0^\times$ with
+\[
+    \sigma d_\chi/d_\chi=\chi(f(\sigma)),\qquad
+         -\eps_*<v(d_\chi)\le0,\qquad
+                   \eps_*=1/e(k_*/\Q_p).
+\]
+For the second condition multiply by a power of a uniformizer
+$\pi_*$ of $k_*$. By \eqref{eq:fourier} the vector
+$(b_T a_{\chi,j}/d_\chi)_j$ is integral and equivariant, hence
+belongs to $\mathcal L$. Multiplying by $\pi_* d_\chi$ and
+summing over the characters yields the lattice inclusion
+\begin{equation}\label{eq:lattices}
+          \boxed{\quad
+          \pi_* b_T\,\oK_{L_0}[(z_j)_j]\ \subseteq\
+                                 \oK_{L_0}[(\pi_j)_j].\quad}
+\end{equation}
+We have used the same denominator for every monomial, and can now
+take arbitrary $\oK_{L_0}$-linear combinations. Taking powers of
+a single scaled vector would instead incur a loss growing with $n$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:delete}]
+Take $P(U)=\prod_{j\notin B}(U-z_j)$. By \eqref{eq:lattices} there
+is a polynomial $Q_0\in\oK_{L_0}[U]$ such that
+$Q_0(\pi_j)=\pi_* b_T P(z_j)$ for every $j$. The $\pi_j$ are distinct,
+so $Q_0$ is divisible over $\oK_{L_0}$ by
+$\prod_{j\notin B}(U-\pi_j)$, by successive monic division.
+Evaluation at $\pi_i$ gives
+\begin{equation}\label{eq:external}
+   \sum_{j\notin B}v(z_i-z_j)\ge
+             \sum_{j\notin B}v(\pi_i-\pi_j)-c_T-\eps_* .
+\end{equation}
+For $j\in J_t$, some element of $I^t$ sends $\pi_i$ to $\pi_j$.
+Lemma~\ref{lem:ordinary} and nesting give
+\[
+        v(\pi_i-\pi_j)\ge
+           \int_{m-1}^{m}\frac{\mathbf1_{\{j\in J_t\}}}{|J_t|}\dd t,
+\]
+by going to the last time of membership. On this interval the
+orbit size of the uniformizer is exactly $|J_t|$ since $I^t\subseteq I$.
+Sum this inequality in \eqref{eq:external} and use
+\eqref{eq:qcoordinate}. Finally, $L_0$ can be enlarged by a finite
+Galois tame extension of arbitrarily large ramification index prime
+to $p$. Its compositum with $k_*$ is fixed by $I$, and the label
+orbits do not change. The uniformizers may vary, but the integral
+lower bound is unchanged and $\eps_*$ tends to zero.
+\end{proof}
+
+\subsection{After actual identifications}
+
+\begin{prop}[Capped contacts]\label{prop:cap}
+Let $\Zset$ be a finite nonempty set invariant under translation
+by $T$, with $\Zset/T$ stable under \eqref{eq:twist}.
+Write $\Xset=[p^L]\Zset$, $L\ge0$, and let $b_L$ bound the
+cardinalities of the nonempty fibres on $\Zset$. Suppose $R\ge2$,
+$p^{2L}/b_L\ge R$, and for each $x_i\in\Zset$ the orbit of its
+class under $I^m$ has image of size at least $R$ in
+$\Xset/[p^L]T$. Then for every $x\in\Xset$,
+\[
+                   \sum_{y\in\Xset\setminus\{x\}}
+                                  \min(1,i(x,y))\ge R/4.
+\]
+\end{prop}
+
+\begin{proof}
+Choose $x_i$ over $x$ and use its class orbit as in
+Theorem~\ref{thm:delete}. Let $D_j=[p^L]x_j+[p^L]T$, and take
+$B$ to be the labels for which $D_j$ contains a point $y$ with
+$i(x,y)\ge1$. If more than $R/2$ distinct such $D_j$ occur, one
+point per class already suffices after discarding $x$ itself.
+For $2\le R<4$ use that there are then at least two such classes.
+
+Otherwise, for every $m-1<t\le m$ the map from $J_t$ onto its
+final classes is equivariant and has constant fibre size by
+transitivity. Its image has size at least $R$, so
+$|B\cap J_t|\le |J_t|/2$. By \eqref{eq:delete}, the sum over all
+initial points of the remaining classes is at least $1/2-c_T>1/4$.
+Each of their final points has depth $<1$ from $x$. Its depth
+has therefore increased by the exact factor $p^{2L}$, by
+Section~\ref{sec:ordinary}. Each such final point occurs at most
+$b_L$ times. The desired lower bound follows.
+\end{proof}
+
+\section{The joint group and its last active level}
+\label{sec:levels}
+
+We return to \eqref{eq:hyp}. The expectations $\Ew$ use the
+probability measure on prolongations of $v$ induced by Haar measure
+on $G_K$. On finite Galois levels these are the local degree weights,
+normalized over $v$.
+
+\subsection{The filtration}
+
+We give the verification from \cite[\S3]{Goel} in the notation used
+below. The three coordinates of $\Gamma$ are the actions on
+prime-to-$p$ torsion, the $p$-adic Tate module and $K^{\ab}$.
+The determinant of the matrix coordinate is the cyclotomic character
+$\chi$ of the last coordinate. Write $\Lambda_j$ for the image of
+$I_w^j$ in the abelian coordinate. This image is independent of $w$.
+Local reciprocity \cite[Ch.~XV]{Serre} identifies $\Lambda_j$,
+$j\ge1$, with an image of $1+p^j\oK_{K_v}$. Thus in additive notation
+$\Lambda_j=p^{j-1}\Lambda_1$. Its cyclotomic image is $1+p^j\Z_p$
+by the norm, since the trace on the unramified integer ring is
+surjective. Choose $s$ large enough that $\Lambda_s$ is a free
+$\Z_p$-module. Write $b=3+\operatorname{rank}_{\Z_p}\Lambda_s$.
+For $j\ge s$, let $\Gamma_j\subseteq\Gamma$ be the subgroup where
+the first coordinate is trivial, the matrix is $1$ modulo $p^j$
+and the last coordinate is in $\Lambda_j$. Its preimage in $G_K$
+is denoted by $G_j$. All these subgroups are normal.
+
+In fact the full set of possible triples is given by
+\begin{equation}\label{eq:joint}
+      \Gamma_j=\{(1,A,\lambda):A\in1+p^j M_2(\Z_p),\
+                   \lambda\in\Lambda_j,\quad \det A=\chi(\lambda)\}.
+\end{equation}
+To see this, note that $I_w^{(j-1)+}\subseteq G_j$ by
+\eqref{eq:inert}, good reduction on prime-to-$p$ torsion and the
+abelian unit filtration. There is a nonscalar leading matrix of
+$I_w^j$ by \eqref{eq:inert}. Its commutators with global elements
+have both other coordinates trivial. Their leading matrices span
+$\slm(\F_p)$, since the differences of the conjugates span a
+nonzero invariant subspace. Indeed invariance under both root
+groups implies stability under their brackets by extracting the
+linear terms of conjugation polynomials of degree at most two.
+Such a subspace is an ideal and $\slm(\F_p)$ is simple.
+Taking successive $p$th powers preserves the leading matrix one
+level down. Lifting at each level and using closedness gives the
+whole principal special linear group at level $j$ with the two
+other coordinates trivial. A local lift of any required
+$\lambda$ and this special linear group give \eqref{eq:joint}.
+
+The central section $(1,\sqrt{\chi(\lambda)}\,1,\lambda)$, with
+square root congruent to $1$, identifies \eqref{eq:joint} with a
+direct product. By the logarithm and exponential,
+\[
+ [\Gamma_j:\Gamma_{j+d}]=p^{bd},\qquad
+                    \{g^{p^d}:g\in\Gamma_j\}=\Gamma_{j+d}.
+\]
+For $0\le d\le j$, additive coordinates on $\Gamma_j/\Gamma_{j+d}$
+are
+\begin{equation}\label{eq:additive}
+       \big(\slm(\Z_p)\oplus\Lambda_s\big)/p^d .
+\end{equation}
+Use the special linear matrix minus the identity divided by $p^j$,
+and the abelian variable divided by $p^{j-s}$. There is no quadratic
+term modulo $p^{j+d}$. All pairs occur, by exponentiating a
+traceless lift for the first coordinate. Evaluating these coordinates
+on an element from $J$ levels deeper multiplies its coordinates by
+$p^J$ modulo $p^d$.
+
+Write $W_j=\Gamma_j/\Gamma_{j+1}$ and $V_p=E[p]$. The leading
+matrix map on $W_j$ has the form
+\[
+                 A_j(X,\lambda)=X+\kappa_j(\lambda)1 .
+\]
+Conjugation acts by the residual matrix on the traceless factor
+and trivially on the other factor. The images of all $I_w^j$
+span $W_j$ by the commutator argument and surjectivity onto the
+abelian coordinate. For every proper linear subspace of $W_j$,
+a proportion at least $\beta=1/|\GL_2(\F_p)|$ of prolongations have
+image not contained in that subspace. One prolongation works, and
+the same residual conjugator still works.
+
+Suppose $n=m+J$, $J\ge1$, $m\ge\max(J,s)$, and a finite subset of
+a discrete $G_K$-set is preserved by $G_n$ but moved by $G_{n-1}$.
+At a proportion at least $\beta$ of the prolongations there is
+$\tau\in I_w^m$ such that $\tau^{p^{J-1}}$ moves the subset and
+every $G_m$-translate of it. Indeed, the stabilizer at the last
+level cuts out a proper subspace. Taking powers transports leading
+coordinates from level $m$ to $n-1$, and $G_m/G_n$ is abelian.
+The subset and each translate therefore have orbit size $p^J$
+under this $\tau$.
+
+Finally, put $U$ equal to the compositum of the prime-to-$p$
+torsion field and the maximal subextension of $K^{\ab}$ unramified
+at $v$. Then $U/K$ is Galois and unramified at $v$, and
+\begin{equation}\label{eq:U}
+                 [G_U:G_j]\ll_{K,v}p^{bj}.
+\end{equation}
+The conditions at $s$ already have finite index since on $K^{\ab}$
+the coordinate lies in the image of the local unit group.
+A fixed positive power $\phi$ of arithmetic Frobenius acts centrally
+on $U/K$ and on the special fibre as $[p^\ell]$, $\ell\ge1$.
+Indeed over the residue field of size $p^f$, the square of Frobenius
+and $[p^f]$ are purely inseparable of the same degree and differ
+by an automorphism. This automorphism is defined over the residue
+field and has finite order. A power gives the assertion on the
+special fibre, hence on prime-to-$p$ torsion by reduction. The
+other coordinate is abelian.
+
+\subsection{Removing full fibres only}
+
+The internal $p$-primary translations
+$T=\{\tau\in E[p^\infty]:P+\tau\in S\}$ form a finite subgroup
+preserving $S$, since $H$ fixes torsion and acts transitively.
+Suppose its invariant factors have orders $p^{e_1},p^{e_2}$,
+$e_1\ge e_2$. It contains all of $E[p^{e_2}]$. Replacing $P$ by
+$[p^{e_2}]P$ divides the degree by $p^{2e_2}$ and leaves $\mu$
+unchanged. It also preserves $K_H$. One inequality follows from the
+Lipschitz constant of multiplication. For the reverse inequality
+lift a shortest displacement in an optimal coupling uniformly over
+the complete fibre, dividing lengths by $p^{e_2}$. This gives Haar
+measure on the starting side and uniform fibre measure on the other
+side, also on a multiplicative circle where all lifts have equal
+multiplicity. With updated notation, $T$ is cyclic of order $p^e$,
+$e=e_1-e_2$. Indeed every $p$-primary difference in the image lifts
+to such a difference in the original orbit.
+
+Let $\pi$ denote reduction modulo all torsion, and $n\ge s$ be the
+least level such that $G_n$ preserves $\pi S$ as a set. Such a level
+exists by compactness, since $\bigcap_{j\ge s}\Gamma_j=1$.
+Matching one point modulo torsion and taking $H$-orbits shows that
+$gS$ is a torsion translate of $S$ for $g\in G_n$. In particular
+$G_n$ preserves $T$ and $e\le n$, since the full matrix level $n$
+in \eqref{eq:joint} cannot preserve any longer primitive cyclic
+direction. The prime-to-$p$ displacement modulo the internal
+prime-to-$p$ translations is a homomorphism from a pro-$p$ group
+into prime-to-$p$ torsion, hence vanishes.
+
+After a common torsion translation, write $O$ for this orbit and
+$Y=[p^e]O$. We may and do arrange
+\begin{equation}\label{eq:orbit}
+ \begin{aligned}
+  gO&=O+u_g,\qquad u_g\in E[p^\infty]/T,\\
+  gY&=Y+\varphi(g),\qquad
+      \varphi(g)=[p^e]u_g,\qquad
+      \varphi:\Gamma_n\longrightarrow E[p^n],\quad
+                                \varphi(\zeta)=0 .
+ \end{aligned}
+\end{equation}
+Here $\zeta$ is a central element with matrix $(1+p^n)1$.
+To obtain this normalization, $Y$ has no nonzero internal
+$p$-primary differences, so its displacement is a genuine cocycle.
+Translate $Y$ by a torsion point whose $p^n$-multiple is minus the
+displacement of $\zeta$. Centrality gives that every remaining
+displacement is killed by $p^n$, and the cocycle is a homomorphism
+since that level is fixed. Lift the translation back to $O$.
+If the exponent of $\varphi(\Gamma_n)$ is $p^a$, then
+\begin{equation}\label{eq:image}
+              0\le a\le n,\qquad
+      \varphi(\Gamma_{n+k})=[p^k]\varphi(\Gamma_n)\quad(k\ge0).
+\end{equation}
+
+\subsection{Detecting translations of the entire orbit}
+
+\begin{lemma}\label{lem:large}
+For $0\le k<a$, at a proportion at least $\beta/(2b)$ of the
+prolongations, every $y\in Y$ has an orbit of size at least
+$p^{a-k}$ under the action of $I_w^{(n+k-1)+}$ given by
+$\sigma*y=\sigma y-\varphi(\sigma)$.
+\end{lemma}
+
+\begin{proof}
+Put $l=n+k$, $h=a-k$. By \eqref{eq:image} the map
+$F=[p^{h-1}]\varphi|_{\Gamma_l}$ gives a nonzero linear map from
+$W_l$ to $V_p$. It is not of the form $A_l(\cdot)v_0$, since
+$\zeta^{p^k}$ has leading matrix the identity and $F$ vanishes
+there. We claim that the linear span of all its conjugates and
+all $A_l(\cdot)v_0$ contains a nonzero rank-one map.
+
+Indeed, the action on maps is
+$(gF)(X,\lambda)=g F(g^{-1}Xg,\lambda)$ with residual matrices.
+For $g=1+tE_{12}$ the coefficient of $t^3$ is
+$-X_{21} F(E_{12},0)_2 e_1$. It lies in the span by interpolation
+as $p\ge5$. If there were no rank-one map, this coefficient and
+the corresponding coefficients after conjugation would vanish.
+Thus $F(X,0)\in\operatorname{im}X$ for every nonzero nilpotent
+$X$. Put $F(E_{12},0)=(u,0)$ and $F(E_{21},0)=(0,v)$.
+Substitution of $\left(\begin{smallmatrix}z&1\\-z^2&-z\end{smallmatrix}\right)$
+then gives $F(\operatorname{diag}(1,-1),0)=(v,-u)$.
+Subtracting $A_l(\cdot)(v,u)^{\rm t}$ leaves a nonzero map on the
+abelian coordinate alone. Its difference under one of the two
+elementary unipotents is nonzero of rank one, proving the claim.
+
+Fix a rank-one map $R_1$ as above. Since the space of maps has
+dimension $2b$, there are $g_i\in G_K$ and integers $c_i$ such that
+\[
+             R_1=\sum_{i=1}^r c_i(g_iF)+A_l(\cdot)v_0,
+                             \qquad 1\le r\le 2b .
+\]
+A single nonzero map of the last type already has rank two on
+$\slm$, so $r>0$.
+
+Call a prolongation bad if at least one affine orbit under
+$I_w^{(l-1)+}$ has size less than $p^h$. Its size divides $p^{h-1}$
+since this is a pro-$p$ group. Multiply the sum of the points in
+that orbit by $p^{h-1}$ divided by its size, obtaining an actual
+point $Z_w$ with
+$\sigma Z_w-Z_w=F(\sigma)$ on $I_w^{(l-1)+}$. If all $g_i^{-1}w$
+are bad, choose $U_0\in E[p^{l+1}]$ with $[p^l]U_0=v_0$. The point
+\[
+                 U_0+\sum_{i=1}^r[c_i]g_i Z_{g_i^{-1}w}
+\]
+has displacement $R_1$ throughout $I_w^{(l-1)+}$ at the one place
+$w$. Its ordinary orbit has size at most $p$. If $R_1$ is nonzero
+on $I_w^l$, Lemma~\ref{lem:ordinary} gives depth at least $1/p$
+for a nonzero $p$-torsion displacement, contradicting
+\eqref{eq:depth}. Such detecting places have proportion at least
+$\beta$. They belong to the union of $r$ translates of the good
+set. Haar invariance proves the lemma.
+\end{proof}
+
+\section{Construction in the two deep cases}
+\label{sec:deep}
+
+Take $R$ sufficiently large and put
+\[
+             J=\lceil\log_p R\rceil,\qquad j=J+1,\qquad J\ge s.
+\]
+We construct one finite global set $\Zset$, a union of disjoint
+complete $H$-orbits of the form $[p^l]\sigma S+T_0$ with a common
+$l$, $\sigma\in G_K$ and $T_0$ torsion. Write $N_0=|\Zset|$ and
+$\Theta_0=N_0p^{2l}/D$. The nonempty fibres of $[p^L]$ on $\Zset$
+will have common size $b_L$ for every $L$. Take $L$ least with
+$p^{2L}/b_L\ge R$. This exists since $b_L\le N_0$, and $b_L$
+is nondecreasing with $b_0=1$. Put $\Xset=[p^L]\Zset$ and
+$N=|\Xset|=N_0/b_L$. Then
+\begin{equation}\label{eq:theta}
+          R\le\frac{p^{2L}}{b_L}<p^2R,\qquad
+          \Theta=\frac{Np^{2(l+L)}}D
+                       =\Theta_0\frac{p^{2L}}{b_L}<p^2R\Theta_0 .
+\end{equation}
+The resulting points all have height $\Theta\mu/N$.
+
+\subsection{Large translation exponent}
+
+Suppose $a\ge j$ and set $m=n+a-j$. Take
+\[
+          \Zset=[p^j]O+T,\qquad
+          N_0=D,\quad l=j,\quad b_L=p^{\min(e,L)},\quad
+                              \Theta_0=p^{2j}\ll_p R^2 .
+\]
+Here and below adding a subgroup means taking every translate by
+it. Each class modulo $E[p^\infty]$ is one complete $T$-fibre
+before and after this operation. The map $f(g)=[p^j]u_g\bmod T$
+on $G_m$ takes values in $E[p^e]/T$, since
+$[p^j]\varphi(\Gamma_m)=0$. It is a homomorphism, as $m\ge e$, and
+$g\Zset=\Zset+f(g)$. Thus \eqref{eq:twist} applies to $\Zset/T$.
+
+In Lemma~\ref{lem:large} choose $k=a-j+1$. On the stated positive
+proportion of prolongations all $I_w^{m+}$-orbits for the affine
+action on $Y$ have cardinality at least $p^{j-1}\ge R$.
+On $[p^{j+L}]Y$ this becomes the ordinary action, with the same
+orbit sizes, since $[p^j]\varphi$ vanishes on $\Gamma_m$ and
+$Y$ has no $p$-primary differences. The map $[p^e]$ from
+$\Xset/[p^L]T$ to $[p^{j+L}]Y$ is equivariant from the final
+affine action to this ordinary action. Consequently every final
+class orbit under $I_w^m$ has at least $R$ elements, as required
+in Proposition~\ref{prop:cap}.
+
+\subsection{The translation has smaller exponent and the level is deep}
+
+Suppose $a\le J$, $n\ge2J$. Put
+\[
+    m=n-J,\quad h=(e-m)_+,\quad
+    O_1=[p^h]O,\quad T_1=[p^h]T,\quad e'=e-h\le m .
+\]
+Then $h\le J$, $|O_1|=D/p^h$ and $[p^{e'}]O_1=Y$.
+The map $F(g)=[p^{a+h}]u_g\bmod T_1$ is a homomorphism on
+$\Gamma_n$ into $E[p^{e'}]/T_1$. It factors through
+$\Gamma_n/\Gamma_{n+e'}$ by the power property. Apply its
+additive functional in \eqref{eq:additive} at level $m$ instead.
+The result is a homomorphism
+\[
+     F_*:\Gamma_m\longrightarrow E[p^{e'}]/T_1,\qquad
+                      F_*|_{\Gamma_n}=[p^J]F.
+\]
+Both additive coordinates are valid because $e'\le m$. This
+includes $e'=0$, with zero target.
+
+Take the fixed global sets
+\[
+               V=[p^{a+J}]O_1+T_1,\qquad
+               \Zset=\bigcup_{g\in G_m}(gV-F_*(g)).
+\]
+Representatives may be chosen arbitrarily since each set is
+$T_1$-invariant. The action modulo $T_1$ is an affine group action
+and $G_n$ preserves $V/T_1$ for that action. Also $|V|=D/p^h$,
+by its complete $T_1$-fibres. It follows that
+\begin{equation}\label{eq:small}
+    N_0\le Dp^{bJ-h},\qquad l=a+h+J,\qquad
+         \Theta_0\le p^{bJ+h+2a+2J}\ll_{K,v}R^{b+5}.
+\end{equation}
+The affine permutations together with translations by $T_1$
+generate a transitive group on $\Zset$, since $H$ acts transitively
+on $O_1$. Every permutation so obtained respects equality of images
+under $[p^L]$, proving constancy of $b_L$. Normality of $H$ and its
+trivial action on torsion give the required form of every orbit.
+
+By the detection assertion of Section~\ref{sec:levels} applied to
+$\pi S$, at a proportion at least $\beta$ of prolongations a single
+element of $I_w^m$ produces $p^J$ different translates of each
+$G_m$-translate of $\pi S$. These are disjoint since they are
+orbits under $H$. Projection modulo torsion removes all the added
+translations, and nonzero multiplication is injective after that
+projection. It follows that every class orbit in $\Xset/[p^L]T_1$
+under $I_w^m$ has size at least $p^J\ge R$. Apply
+Proposition~\ref{prop:cap} with $T_1$ and $F_*$.
+
+\subsection{The two global comparisons}
+
+In both cases we have proved, for the same $\Xset$ at every place,
+\begin{equation}\label{eq:gain}
+        \frac{1}{N}\Ew
+       \sum_{\substack{x,y\in\Xset\\x\ne y}}\min(1,i_w(x,y))
+                                   \gg_{E,K,v} R .
+\end{equation}
+Here $i_w$ uses the positive local valuation normalized by $v_w(p)=1$.
+All pairs in the sum are ordered.
+The discrepancy bound \cite[Theorem~8 and (32)]{BP} yields
+\begin{equation}\label{eq:bp}
+                      R\ll_{E,K,v} \log(2N_0)+\Theta\mu .
+\end{equation}
+Indeed at a good place the intersection term for a pair is precisely
+$(\log p)i_w(x,y)$. The other local discrepancies are nonnegative.
+The total weight over $v$ is fixed and positive. The bound applies
+to a set of distinct points with no invariance requirement.
+See also \cite[(8)]{Goel}.
+
+For Theorem~\ref{thm:trans}, apply \cite[Proposition~5, (22)]{Blocks}
+at common multiplier $p^{l+L}$ to all the distinct $H$-orbits of
+$\Xset$. Its assumptions hold since $H$ is normal and fixes torsion,
+the initial internal group is cyclic and $l+L\ge1$. Dropping a
+nonnegative term gives
+\begin{equation}\label{eq:kh}
+                R\ll_{E,K,v} K_H(1+\log(2\Theta))+\Theta\mu .
+\end{equation}
+In particular this step includes contacts within one $H$-orbit.
+The reason for truncation is worth specifying. Complete the
+initial orbit to the full fibres of the multiplier. In a coset
+of $E[p]$ at most $p$ of the $p^2$ points can be retained by the
+initial orbit. If the closest one to a given point has depth
+$>1/(p^2-1)$, every other point of the coset has depth exactly
+$1/(p^2-1)$. Otherwise all depths there are equal. Summing over the
+omitted points gives at least $1-1/p$ times the final depth capped
+at one, by the full distribution identity on the good model.
+These are the complementary terms kept in \cite[(20)--(22)]{Blocks}.
+
+Write $X=\log(3D)$. For \eqref{eq:bp} use $R=C_1 X$ and for
+\eqref{eq:kh} use
+\begin{equation}\label{eq:r2}
+                   R=C_2(1+K_H)\log(2+K_H).
+\end{equation}
+Use these choices separately, with their own $J$ and case split.
+In both constructions $N_0\le Dp^{bJ}$ and
+$\Theta\ll_{K,v} R^{b+6}$. Hence for sufficiently large fixed
+$C_1,C_2$ the first terms on the right are absorbed. By
+\eqref{eq:theta} we have $\mu\gg R^{-2}$ in the first deep case
+and $\mu\gg R^{-(b+5)}$ in the second.
+
+\section{The shallow case and the remaining loss}
+
+We now have $a\le J$ and $n<2J$. The set $O'=[p^a]Y$ is actually
+preserved by $G_n$ and has no nonzero $p$-primary differences. Put
+\[
+    W=[p^n]G_U O',\qquad d_0=|W|,\qquad
+                         \Theta_W=d_0p^{2(e+a+n)}/D .
+\]
+Each translate of $O'$ is preserved by $G_n$ by normality.
+If two translates contain a pair with $p$-primary difference, the
+two $H$-orbits differ by that common translation, uniquely. It is
+fixed by $G_n$ and so killed by $p^n$, by the central scalar.
+It follows that every subsequent $p$-power acts injectively on $W$.
+Before taking its image, each original orbit had $D/p^e$ points.
+Thus \eqref{eq:U} yields
+\begin{equation}\label{eq:shallow}
+ d_0\ll_{K,v}Dp^{bn-e},\qquad
+     1\le\Theta_W\ll_{K,v}p^{(b+2)n+e+2a}\ll_{K,v}R^{2b+8}.
+\end{equation}
+The lower bound follows already from one orbit and the degree
+of multiplication.
+
+Use a fixed lift of $\phi$ and the $t$ sets
+\[
+                 W_j=[p^{\ell j}]\phi^{-j}W,\qquad 0\le j<t .
+\]
+All have $d_0$ points and are disjoint by their different positive
+heights. At each prolongation $w$ one can use the corresponding local
+Frobenius power $\phi_w$ to enumerate these sets, by centrality on
+$U$ and $G_U$-stability of $W$. A residue disc containing $s'$ points
+of $W$ contains the inertia orbit of each. Each of its points
+therefore lies at depth at least $1/s'$ from an unramified lift
+of the reduction, by the ramification index of its point field.
+For $i<j$ and two points $x,y$ of that disc, the point
+$[p^{\ell(j-i)}]\phi_w^{-(j-i)}y$ has the same reduction and also
+inertia orbit of size at most $s'$. Apply $\phi_w^{-i}$ to both
+and then $[p^{\ell i}]$. Their resulting depth is at least
+$(i+1)/s'$, by the depth iteration of Section~\ref{sec:ordinary}.
+All $s'^2$ pairs count without repetitions. Thus the sum from
+$W_i$ to $W_j$ is at least $(i+1)d_0$ at $w$, for each $w$.
+Summing and dividing by $td_0$ gives a lower bound of order $t^2$.
+
+For the discrepancy estimate use the maximum height among the layers.
+For the transport estimate use \cite[Proposition~2]{Blocks} on the
+complete $H$-orbits in these layers, with unit weights, ambient degree
+$2td_0$ in the limiting normalization and multipliers
+$p^{e+a+n+\ell i}$. All the pairs just used are between different
+$H$-orbits, so here no cap is needed. The logarithm in that proposition
+has argument $2t\Theta_W p^{2\ell i}$ within layer $i$.
+The two resulting inequalities are
+\begin{align}
+  t^2&\ll_{E,K,v}\log(2td_0)+t\Theta_W\mu p^{2\ell t},\label{eq:smallordinary}\\
+  t^2&\ll_{E,K,v} K_H(1+\log(2t\Theta_W)+2\ell t\log p)
+                        +t\Theta_W\mu p^{2\ell t}.\label{eq:smalltransport}
+\end{align}
+With $R=C_1X$ use $t=\lceil C_3\sqrt X\rceil$ in
+\eqref{eq:smallordinary}. With \eqref{eq:r2} use
+$t=\lceil C_4(1+K_H)\rceil$ in \eqref{eq:smalltransport}.
+By \eqref{eq:shallow} sufficiently large fixed $C_3,C_4$ absorb
+the first term in the corresponding inequality. The remaining
+power of $R$ contributes only $O_{K,v}(1+\log R)$ after taking
+logarithms. Combining this with the two deep cases proves both
+theorems, since removing complete fibres preserved $\mu,K_H$ and
+could only decrease $D$.
+
+\begin{remark}
+For the absolute degree $D_{\rm abs}=[K(P):K]$, a hypothetical
+sequence with $D_{\rm abs}\htc(P)\to0$ must therefore satisfy
+\[
+ \log(D_{\rm abs}/D)+\log(1/(D_{\rm abs}\htc(P)))
+           \ll_{E,K,v} \min\{\sqrt{\log(3D)},\,1+K_H\}.
+\]
+When changing the base does not reduce the degree, the first term
+on the left vanishes. One still needs to control the distribution
+of that orbit or find further arithmetic constraints.
+\end{remark}
+
+
+\section{An explicit constant in the square root}
+\label{sec:explicit}
+
+There is a way to remove the polynomial in $\log(3D)$ from the
+prefactor that would result from direct substitution of
+\eqref{eq:shallow}. The last active level supplies additional
+partners in the very case where the prefactor could be large.
+Put $n_v=[K_v:\Q_p]/[K:\Q]$. Allow a signed scalar
+$[\pm p^\ell]$ for the chosen Frobenius power, using the same sign
+in the multiplication layers. Put
+\[
+           l=\ell\log p,\quad Q=p^{2\ell},\qquad
+           T_D=\frac{\pi}{\sqrt{8}}\sqrt{\frac{\log D}{n_v l}}.
+\]
+\begin{cor}\label{cor:constant}
+Under \eqref{eq:hyp}, uniformly in $P$,
+\[
+  \mu\gg_{E,K,v} (1+T_D)Q^{-T_D}
+      =(1+T_D)\exp\!\left(-\frac{\pi}{\sqrt2}
+                                 \sqrt{\frac{l\log D}{n_v}}\right).
+\]
+If both $D$ and $n$ tend to infinity along a sequence, then
+$\log^+(1/\mu)=o(\sqrt{\log(3D)})$ there. For $K=\Q$ one can
+take $\ell=1$ and the negative sign.
+\end{cor}
+\begin{proof}
+Removing complete fibres reduces $D$ and preserves $\mu$.
+The displayed lower bound is decreasing in $D$ for $p\ge5$,
+and the assertion for $D,n\to\infty$ follows for unbounded reduced
+degrees by taking subsequences, and directly from Theorem~\ref{thm:height}
+when the reduced degrees stay bounded.
+Use $R=C_1\log(3D)$ as above. In the deep cases we already have
+lower bounds by negative powers of $\log(3D)$.
+
+Suppose first that $n$ is bounded by a fixed constant. In the shallow
+case $d_0\ll D$, $\Theta_W\ll1$. The contact between $W_i$ and
+$W_j$, $i<j$, in the normalization including the factor $n_v\log p$,
+is at least $d_0 n_v l\, i$ by the proof of \eqref{eq:smallordinary},
+using all $\ell i$ steps. Give each point of $W_i$ the weight
+\[
+       \alpha_i=\frac2{\sqrt{2t+1}}\sin\frac{(i+1)\pi}{2t+1}.
+\]
+This is the positive unit eigenvector of
+$K_{ij}=1+\min(i,j)$, $0\le i,j<t$, with eigenvalue
+$(4\sin^2(\pi/(4t+2)))^{-1}\ge(2t+1)^2/\pi^2$, as one sees by
+applying its tridiagonal inverse. Hence
+\[
+                \sum_{i<j} i\alpha_i\alpha_j
+                      \ge\frac12\left(\frac{(2t+1)^2}{\pi^2}-2t\right).
+\]
+The diagonal of $K$ costs at most $t$ and the constant matrix
+of ones costs at most $t$ in the Rayleigh quotient.
+
+Use the weighted version of the heat estimate
+\cite[Lemmas~23 and~25]{BP}, as in \cite[Lemma~2]{Weights}.
+For nonnegative weights of mass $M$ and square mass $V$, smoothing at
+$V/M^2$ gives an unordered-pair error
+$V(\tfrac14\log(M^2/V)+O_E(1))$. The archimedean coefficients are
+nonnegative after smoothing, as are the nonconstant Fourier
+coefficients of the circle kernels. Here $V=d_0$,
+$M^2/V\le td_0$ and
+$(\sum\alpha_i)(\sum\alpha_i Q^i)\le 2Q^t/(Q-1)$. The squared
+norm of the weighted point sum can be dropped. Dividing by $d_0$
+yields
+\[
+  \frac{2\Theta_W\mu Q^t}{Q-1}
+      \ge \frac{n_v l}{2}\left(\frac{(2t+1)^2}{\pi^2}-2t\right)
+                                  -\frac14\log(td_0)-O_E(1).
+\]
+Taking $t=\lceil T_D\rceil+5$ gives a lower bound of order $T_D$
+on the right for large $D$. Bounded $D$ is covered by
+Theorem~\ref{thm:height}.
+
+Now fix an integer $J_0\ge s$. Whenever $n\ge2J_0$, apply
+Section~\ref{sec:levels} at $m=n-J_0$ to $\pi S$. For each $x\in W$
+at least a proportion $\beta$ of prolongations have at least
+$B=p^{J_0}$ elements of $W$ in its residue disc. Indeed $x$ comes
+from a $G_U$-translate of $O'$ by multiplication. Conjugate the
+detecting places by that translator. Inertia is contained in $G_U$
+and the detected translates are disjoint modulo torsion, even after
+all the multiplications. This argument gives a proportion for each
+point and does not require one event common to all of them.
+
+If a disc has $s'\ge B$ points, after
+$a_0=\lceil J_0/2\rceil$ common multiplications by $p$ the
+depth is at least $B/s'$ by the same iteration starting at $1/s'$.
+After $\ell i\ge a_0$ steps the bound is at least
+$(1+\ell i-a_0) B/s'$. Counting by the first point and averaging
+over prolongations therefore replaces $i$ in the contact lower
+bound above by $\beta B(i-a_0)_+$. This gives
+\[
+ \frac{2\Theta_W\mu Q^t}{Q-1}\ge
+       \frac{n_v l\beta B}{2}
+              \left(\frac{(2t+1)^2}{\pi^2}-(2+a_0)t\right)
+                          -\frac14\log(td_0)-O_E(1).
+\]
+For any fixed $\eta>0$, choose $J_0$ so that
+$\beta B\eta^2>2$, and take $t=\lceil\eta T_D\rceil$.
+The right side is then $\gg\log D$ for large $D$, since
+$\log d_0\le\log D+O_{K,v}(\log\log(3D))$. As
+$\log\Theta_W=O_{K,v}(1+\log\log(3D))$, the choice $\eta=1/2$
+yields the stated uniform bound, treating $n<2J_0$ by the first
+argument. Arbitrary fixed $\eta$ gives the second assertion.
+Over $\Q$, the square of Frobenius is $[-p]$ on the special fibre.
+\end{proof}
+
+
+\subsection{A quantitative dependence on the active level}
+
+The residue disc gain just used admits a stronger form.
+Let $n$ be the level in \eqref{eq:orbit} after removal of the
+complete fibres. For all $P$ as in \eqref{eq:hyp} we have
+\begin{equation}\label{eq:active}
+ \boxed{\begin{aligned}
+  \log^+(1/\mu)&\ll_{E,K,v}
+       1+\log\log(3D)+p^{-n/2}\sqrt{\log(3D)},\\
+  \log^+(1/\mu)&\ll_{E,K,v}
+       1+\log(2+K_H)+p^{-n}K_H .
+ \end{aligned}}
+\end{equation}
+For the deep branches these estimates follow directly from the
+negative powers of $R$. In the shallow branch set $B=p^{n-s}$.
+For $n>s$ take $\tau\in I_w^s$ so that
+$\tau^{p^{n-s-1}}$ moves $\pi S$. Such an element exists at a
+proportion at least $\beta$ of the prolongations by the leading
+matrix argument. Its $p^{n-s}$th power preserves $\pi S$.
+The $B$ resulting translates are disjoint modulo torsion as
+sets of classes, since they are $H$-orbits. This time we need to
+move just one set, so commutativity of the entire quotient
+$G_s/G_n$ is unnecessary. For each point of $W$ conjugate its
+detecting places as above. Thus a proportion at least $\beta$
+gives a disc of size at least $B$. For $n=s$ the conclusion
+holds with $B=1$.
+
+Start the $t$ consecutive layers at index
+$u=\lceil(n-s)/(2\ell)\rceil$. The same depth iteration now
+replaces the left sides of \eqref{eq:smallordinary} and
+\eqref{eq:smalltransport} by $Bt^2$, up to a fixed constant.
+The point term becomes $t\Theta_W\mu Q^{u+t}$. In the second
+comparison the logarithm gains $u\log Q=O_v(n)$. Choose $t$ to
+be a sufficiently large fixed multiple, rounded up, of
+\[
+    1+\sqrt{X/B}\quad\text{or}\quad
+     1+K_H/B+\sqrt{(1+n)K_H/B},
+\]
+respectively. The log errors are absorbed since
+$\log(2d_0)\ll X$ and $\log(2\Theta_W)\ll 1+n$. The resulting
+bound is $\log^+(1/\mu)\ll 1+n+t$. In the shallow case
+$n<2J=O_v(1+\log R)$. Substitution gives \eqref{eq:active}.
+In particular, the possible square-root exponential loss is
+concentrated at small active levels. A uniform estimate in those
+levels is still needed to prove the conjecture.
+
+\begin{thebibliography}{9}\small
+\bibitem{BP}
+M. Baker and C. Petsche,
+\href{https://arxiv.org/abs/math/0507228}{Global discrepancy and small
+points on elliptic curves}, \emph{Int. Math. Res. Not.} 2005 (61),
+3791--3834.
+\bibitem{Goel}
+D. Goel,
+\href{https://hexagonmath.org/pdf/2612.04115v2}{David's relative
+Lehmer conjecture holds up to epsilon for elliptic curves over the
+rationals}, Hexagon 2612.04115v2 (2026), preprint.
+\bibitem{Serre}
+J.-P. Serre, \emph{Local Fields}, Graduate Texts in Mathematics 67,
+Springer, 1979.
+\bibitem{Yap}
+\href{https://hexagonmath.org/pdf/2611.00887v1}{Elliptic Lehmer bounds
+over global fields}, Hexagon 2611.00887v1 (2026), research draft,
+Jit Wu Yap listed as contributor.
+\bibitem{Cartan}
+\emph{A relative height bound at a single supersingular place},
+companion note, \paperlink{cartan-orbits}.
+\bibitem{Weights}
+\emph{Weighted Frobenius levels and the elliptic Lehmer problem},
+companion note, \paperlink{weighted-levels}.
+\bibitem{Blocks}
+\emph{Quadratic transport over a torsion field}, companion note,
+\paperlink{relative-transport}.
+\end{thebibliography}
+\end{document}

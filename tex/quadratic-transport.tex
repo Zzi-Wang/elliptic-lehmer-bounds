@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+\usepackage{elliptic}
+\newcommand{\En}{\mathcal I}
+\newcommand{\Ms}{\mathcal M}
+\newcommand{\avg}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\runningtitle{D}{Quadratic transport}
+\begin{document}
+\header{Quadratic transport and a criterion for the elliptic Lehmer bound}
+{Quadratic transport and a criterion for\\the elliptic Lehmer bound}
+\begin{lead}
+For the conjugates of a point on a fixed elliptic curve over $\Q$, let
+$K$ be their degree times the sum of the squared Wasserstein distances
+to Haar probability at infinity and on the circles of multiplicative
+reduction, with absolute local weights. We prove
+$\log^+(1/(D\htc(P)))\ll_{E,p}1+K$ using one fixed prime $p$ of good
+supersingular reduction. The transport plan is taken only on the original
+orbit. The argument allows ramification and arbitrary degree drops under
+multiplication by $p$. Bounded $K$ gives the inverse-degree lower bound.
+We do not establish that $K$ stays bounded on a hypothetical sequence
+with $D\htc(P)\to0$.
+\end{lead}
+
+\section{The criterion}
+
+Fix an elliptic curve $E/\Q$ and a prime $p\ge5$ of good supersingular
+reduction. Put $Q=p^2$. Let $P$ have infinite order, let $S$ be its
+set of conjugates, and put
+\[
+        D=|S|=[\Q(P):\Q],\qquad \mu=D\htc(P).
+\]
+We use the absolute canonical height for the origin divisor and natural
+logarithms. Take a number field $L$ containing the points under
+consideration, over which $E$ has good or split multiplicative reduction
+at every finite place. Use weights $n_v=[L_v:\Q_{v|_{\Q}}]/[L:\Q]$.
+Write $\mathcal V$ for the set of infinite and multiplicative places.
+
+For $v\mid\infty$ take the complex torus $X_v=E(\C)$ with its flat
+metric of area one. At a multiplicative place take $X_v=\R/\Z$ with
+circumference one and map a point to its Tate coordinate on the circle.
+Write $\omega_v$ for Haar probability and $\nu_{S,v}$ for the image of
+the uniform probability on $S$, retaining multiplicities. Set
+\begin{equation}\label{Kdef}
+ K=K(S)=D\sum_{v\in\mathcal V} n_v W_2^2(\nu_{S,v},\omega_v),
+ \qquad
+ W_2^2(\nu,\omega)=\inf_\gamma\int d(x,y)^2\dd\gamma(x,y).
+\end{equation}
+The infimum runs over couplings with the prescribed marginals. The
+quantity $K$ is unchanged by enlarging $L$. Reversing the orientation
+of a circle also preserves it.
+
+\begin{theorem}\label{main}
+For all $P$ as above,
+\begin{equation}\label{result}
+               \log^+(1/\mu)\ll_{E,p}1+K(S).
+\end{equation}
+In particular for each fixed $K_0$, the points with $K(S)\le K_0$
+satisfy $\htc(P)\ge c(E,p,K_0)/D$ with $c(E,p,K_0)>0$.
+\end{theorem}
+
+The condition concerns the original orbit alone. For instance, a
+complete geometric fibre of $[q]$ has $q^2$ points and bounded $K$ with
+this cardinality in \eqref{Kdef}. Fundamental cells on the torus have
+diameter $O_E(1/q)$, and the $q$ circle images have equal weights.
+The theorem applies with this degree if the fibre is a single orbit.
+
+Our use of Frobenius follows the level comparison in
+\cite[\S\S4--6]{Yap}. The issue is the cost of the diagonal in the
+archimedean energy. We smooth each part of a transport plan on a disk
+whose radius depends on its displacement. We then average over a full
+torsion subgroup before passing to a level where degrees stabilize.
+The proof uses the local height formulas in \cite{BP}.
+
+\section{The local norms}
+
+Use the mean-zero Green kernel $g_v=\lambda_v$ at infinity. At a
+multiplicative place put
+\[
+       g_v(t)=\tfrac12\ell_v B_2(\{t\}),\qquad
+       \ell_v=\log^+|j_E|_v,\qquad B_2(u)=u^2-u+\tfrac16.
+\]
+For $z\ne O$ the local height at a finite place is
+$\lambda_v(z)=\iota_v(z)+g_v(z_v)$, with the second term understood as
+zero at good reduction. Here $\iota_v$ is the nonnegative intersection
+term, including the logarithmic weight of the underlying prime. At
+good reduction over $p$ it is $\log p$ times the depth at the origin,
+with $v(p)=1$, and is zero off the origin disk. For $z,[m]z\ne O$,
+\begin{equation}\label{nondecrease}
+                 \iota_v([m]z)\ge\iota_v(z).
+\end{equation}
+Indeed positive depth is preserved or increased by the integral formal
+group law. At multiplicative reduction one can also use the divisibility
+of $u^m-1$ by $u-1$ for a Tate unit near one.
+
+For families of measures on the $X_v$ write
+\[
+ I_v(\xi,\eta)=\iint g_v(x-y)\dd\xi(x)\dd\eta(y),\qquad
+ \En(\xi,\eta)=\sum_{v\in\mathcal V}n_v I_v(\xi_v,\eta_v).
+\]
+Use one argument for the quadratic form. With respect to the indicated
+metrics,
+$-\Delta g_v=c_v(\delta_0-\omega_v)$, where $c_v=2\pi$ on a torus and
+$c_v=\ell_v$ on a circle. Thus the nonconstant Fourier coefficients
+are $c_v$ divided by the corresponding eigenvalues of $-\Delta$.
+In particular the forms are positive semidefinite on measures of finite
+energy. For a positive measure $\xi$ of mass $a$, Fourier duality gives
+\begin{equation}\label{duality}
+  I_v(\xi)=c_v\sup_{\|\nabla f\|_2\le1}
+                \left|\int f\dd(\xi-a\omega_v)\right|^2 ,
+\end{equation}
+with smooth real test functions. The Fourier identity follows first
+for heat regularizations and then by passage to the limit. For a finite
+energy measure one can use the lower bound for $g_v$ and the upper
+estimate $\lambda_s\le\lambda+O(s)$ for the regularized torus kernel
+\cite[Lemma 23]{BP}. Mixed integrals with an atomic measure will only be
+used when the indicated integrals are finite.
+
+On the torus let $\sigma_{x,r}$ denote the image of the uniform
+probability on the Euclidean disk of radius $r$ centred at a lift of $x$.
+This convention will allow large radii later. For $r$ smaller than the
+injectivity radius one has
+\begin{equation}\label{disk}
+ \begin{aligned}
+ g*\sigma_{0,r}(z)&=g(z)+\pi r^2/4-h_r(d(z,0)),\\
+ h_r(u)&=
+ \begin{cases}
+ \log(r/u)-\tfrac12(1-u^2/r^2),&0<u<r,\\
+ 0,&u\ge r .
+ \end{cases}
+ \end{aligned}
+\end{equation}
+At the origin the right hand side is interpreted by continuity. This
+follows by comparing distributional Laplacians and observing that the
+integral of $h_r$ is $\pi r^2/4$. For every radius we have
+\begin{equation}\label{diskup}
+                  g*\sigma_{0,r}(z)\le g(z)+\pi r^2/4 .
+\end{equation}
+In fact $w\mapsto g(z+w)-\pi|w|^2/2$ is superharmonic in the plane.
+
+\section{Smoothing the original transport plan}
+
+At a fixed place write $\nu=D^{-1}\sum_i\delta_{x_i}$ and
+$W=W_2(\nu,\omega)$. Represent an optimal coupling by a probability
+$\Gamma$ on labels and starting points $a=(i,y)$, with label marginal
+$1/D$ and $y$ marginal $\omega$. Such a coupling exists by compactness.
+Write $x_a=x_i$ and $d_a=d(x_i,y)$, so $\int d_a^2\dd\Gamma(a)=W^2$.
+At infinity choose $\delta_0>0$ less than one and small enough that
+$8\delta_0\operatorname{diam}(X)$ is below the injectivity radius.
+For $0<\delta\le\delta_0$ set
+\[
+           \zeta_\delta=\int\sigma_{x_a,\delta d_a}\dd\Gamma(a).
+\]
+The radius is positive almost everywhere. At circle places use
+$\zeta_\delta=\nu$. Below $\nu_S$ denotes the family of original
+probabilities, and $\zeta_\delta$ the family obtained in this way.
+
+\begin{lemma}\label{smoothing}
+Uniformly in $\delta$,
+\begin{equation}\label{twoenergies}
+ \En(\zeta_\delta),\ \En(\zeta_\delta,\nu_S)
+     \ \le\ C_E\frac KD\big(1+\log(\delta_0/\delta)\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First consider the torus with $\delta=\delta_0$. Let $\Ms$ be the
+centred maximal operator for ball averages. For smooth $f$ one has
+\[
+  \left|\int f\dd\sigma_{x_a,\delta_0 d_a}-f(y)\right|
+           \le C_E d_a\,\Ms(|\nabla f|)(y).
+\]
+Choose a nearest lift of $x_a$ to $y$ and integrate the gradient along
+the segments from $y$ to the disk. At parameter $s$ the dilated disk
+has radius $s\delta_0d_a$ and lies in the disk of radius
+$s(1+\delta_0)d_a$ about $y$. Their area ratio is fixed. The radii of
+the larger disks are bounded, so passage to the torus costs a bounded
+factor. Integration and Cauchy--Schwarz give
+\[
+       \left|\int f\dd(\zeta_{\delta_0}-\omega)\right|
+            \le C_E W\|\nabla f\|_2 .
+\]
+Here the $L^2$ maximal inequality follows from the weak $(1,1)$ bound
+by the disjoint-ball covering argument, applied at level $t/2$ to
+$|h|\mathbf 1_{\{|h|>t/2\}}$ and integrated against $2t\dd t$.
+This proves the first estimate at $\delta_0$ by \eqref{duality}.
+On a circle, integrating along a shortest arc gives
+$|f(x)-f(y)|\le2d(x,y)\Ms(|f'|)(y)$ directly. Hence
+$I_v(\nu)\ll\ell_v W^2$ there.
+
+Write $r_a=\delta_0d_a$, $m=\delta_0/\delta$, and
+$\eta_a=\sigma_{x_a,r_a/m}-\sigma_{x_a,r_a}$. Up to a constant the
+potential of $\eta_a$ is $h_{r_a}-h_{r_a/m}$ centred at $x_a$.
+It is supported on the larger disk and takes values in $[0,\log m]$.
+Thus $|I_v(\eta_a,\eta_b)|$ is at most $2\log m$ and is zero for
+disjoint larger disks. For fixed $a$, if $r_b\le r_a$ and the disks
+meet, the starting point of $b$ is within $(1+2\delta_0)d_a$ of $x_a$.
+Its marginal is $\omega$, so the mass of such $b$ is $O_E(d_a^2)$.
+Exchanging the two orders and integrating gives
+$I_v(\zeta_\delta-\zeta_{\delta_0})\ll_E W^2\log m$.
+The energy seminorm proves the first estimate for all $\delta$.
+All disk integrals here are finite. The conditional density of $y$
+given a label is bounded by $D$, so $|\log d_a|$ is integrable.
+
+It remains to remove the smoothing on the second argument. By
+\eqref{disk}, $I_v(\zeta_\delta,\nu)-I_v(\zeta_\delta)$ is bounded
+above by the integral over $a,b$ of
+\[
+    \int h_s(d(z,x_b))\dd\sigma_{x_a,r}(z),\qquad
+          r=\delta d_a,\quad s=\delta d_b .
+\]
+For $r\ge s$ this is at most $s^2/(4r^2)$ and vanishes unless the
+disks meet. Its integral is $O_E(W^2)$ by the same counting argument.
+For $r<s$ put $u=d(x_a,x_b)$. The integrand is at most
+\[
+              C\mathbf 1_{\{u\le2s\}}+\log^+\frac{s}{\max(r,u)}.
+\]
+For $u\ge2r$ use the distance lower bound $u/2$. For $u<2r$ the
+average of $\log^+(s/d)$ over a disk of radius $r$ is largest when
+centred at the singularity, where it equals $\log(s/r)+1/2$.
+The indicator is handled by counting again. For fixed $b$ the event
+$\max(r,u)<e^{-t}s$ puts the starting point of $a$ within
+$(1+\delta)e^{-t}d_b$ of $x_b$. It has mass $O_E(e^{-2t}d_b^2)$.
+Integrating in $t>0$ and then in $b$ proves the remaining estimate.
+Summing with the local weights proves \eqref{twoenergies}.
+\end{proof}
+
+\section{Removing all degree drops}
+
+Let $n$ be the greatest integer for which some difference of two
+points of $S$ has exact order $p^n$, allowing a point to be paired
+with itself. Define
+\[
+  q=p^n,\qquad S'=[q]S,\qquad D'=|S'|,\qquad r=D/D',
+  \qquad \alpha=r/q^2 .
+\]
+The fibres have common size $r$ by transitivity. Multiplication by
+every power of $p$ is injective on $S'$, since a new identification
+would give a difference of larger $p$-power order in $S$. Put
+$\mu'=D'\htc([q]P)=\mu/\alpha$. Write $\Pi$ for averaging translations
+by all of $E[q]$ on each $X_v$. On a Tate circle this projects onto
+the characters divisible by $q$, since each element of
+$q^{-1}\Z/\Z$ occurs with the same multiplicity. On the complex torus
+it projects onto $q$ times the character lattice.
+
+\begin{lemma}\label{drops}
+Suppose $4\mu\le(\log p)/4$. Then
+\begin{equation}\label{alpharate}
+                 \alpha^{-1}\ll_{E,p}1+K\log(2+K).
+\end{equation}
+For every integer $i\ge0$ put
+$\delta_i=\delta_0\sqrt\alpha\,p^{-i}$ and
+$\zeta'_i=[q]_*\zeta_{\delta_i}$. Then
+\begin{equation}\label{newenergy}
+    \En(\zeta'_i)\le C_E\frac{K}{D'}
+                 \big(1+\log(1/\alpha)+i\log p\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The full fibre $F=[q]^{-1}S'$ satisfies $\Pi\nu_S=\nu_F$.
+If $\alpha<1$ put $Y=F\setminus S$, so
+$\nu_F=\alpha\nu_S+(1-\alpha)\nu_Y$ and $n\ge1$.
+We claim
+\begin{equation}\label{mixcompl}
+          \En(\nu_S,\nu_Y)\le (4\mu-\log p)/D .
+\end{equation}
+Every point of $F$ has height $\mu/D$. The two sets are disjoint.
+It thus suffices to verify a mean intersection of at least
+$(\log p)/D$ above $p$.
+
+At a place above $p$, all $p$-primary torsion reduces to the origin.
+A point of exact order $p^j$, $j\ge1$, has depth
+\[
+                    \frac1{(Q-1)Q^{j-1}} .
+\]
+Indeed the coefficient of degree one in the formal multiplication by
+$p$ is $p$, all terms of degrees $2$ through $Q-1$ are divisible by
+$p$, and the coefficient of degree $Q$ is a unit, by height two
+\cite[Chapters IV and V]{Sil}. For order $p$ the linear and degree
+$Q$ terms must tie. For higher order the input depth must be below
+$1/(Q-1)$, and multiplication then multiplies the depth by $Q$.
+
+In a residue class $B$ of $S$ let $s_B=|B|$. Each local ramification
+index there is at most $s_B$, since the inertia orbit is in the class.
+Lifting the common reduction over an unramified extension shows that
+any two members have depth of difference at least $1/s_B$. This uses
+the individual indices before taking a compositum. By Galois
+transitivity every member has a partner with difference of exact
+order $p^n$. Hence $s_B\ge (Q-1)Q^{n-1}$. Any point of $Y$ in this
+class is a translate of a member by $q$-torsion, and so has contact
+at least $(\log p)/s_B$ with each of the $s_B$ members. This proves
+\eqref{mixcompl} by summing first over $S$ and then averaging over $Y$.
+
+The operator $\Pi$ is a self-adjoint projection for the energy form.
+By \eqref{diskup} we can undo the smoothing in its second argument,
+then in the first argument of the term involving $Y$. Lemma~\ref{smoothing}
+and \eqref{mixcompl} give
+\begin{equation}\label{projection}
+\begin{aligned}
+ 0\le D\En(\Pi\zeta_\delta)
+   &=D\En(\zeta_\delta,\Pi\zeta_\delta)\\
+   &\le D\En(\zeta_\delta,\nu_F)+C_E\delta^2 K\\
+   &\le C_E\alpha K(1+\log(\delta_0/\delta))
+       +(1-\alpha)(4\mu-\log p)+C_E\delta^2K .
+\end{aligned}
+\end{equation}
+This also holds for $\alpha=1$ with the complementary term omitted.
+Removing the second smoothing before splitting $\nu_F$ avoids any
+requirement that the original radii agree within a fibre.
+
+If $\alpha<1/2$, choose
+$\delta=\min(\delta_0,\sqrt{\log p/(8C_E(1+K))})$ with $C_E$ the last
+constant in \eqref{projection}. The negative term has size at least
+$3(\log p)/8$. Absorbing the last error proves \eqref{alpharate}.
+For $\alpha\ge1/2$ that estimate is immediate. Finally Fourier
+coefficients give
+\[
+        \En([q]_*\zeta_{\delta_i})=q^2\En(\Pi\zeta_{\delta_i}).
+\]
+Indeed the pushforward reads the coefficients at $q$ times each
+frequency, and the kernel coefficients scale by $q^{-2}$ there.
+Use \eqref{projection} at $\delta_i$ and $q^2\alpha/D=1/D'$ to obtain
+\eqref{newenergy}.
+\end{proof}
+
+\section{A common comparison of all later levels}
+
+Put $m_i=(-p)^i$. At every infinite place, $\zeta'_0$ is a disk
+smoothing of the uniform probability on $S'$. The conditional radius
+at a point is the mixture over its $r$ original labels. In the notation
+of Section~3 the radius is $R=q\delta_0\sqrt{\alpha}\,d_a$, and
+\begin{equation}\label{radii}
+       B=\sum_{v\mid\infty}n_v\avg_v R^2
+                      \le\delta_0^2 K/D' .
+\end{equation}
+The measure $\zeta'_i$ uses the same centres with radii divided by
+$p^i$. Let $\beta_i$ use instead centres $[m_i]x$, $x\in S'$, with
+the original conditional radii $R$. At multiplicative places use the
+actual circle images without smoothing. In particular
+$\beta_0=\zeta'_0$. In a double integral all radii are sampled
+independently conditional on their labels.
+
+\begin{lemma}\label{levels}
+The same-level and mixed energies satisfy
+\begin{align}
+ \En(\beta_i)&\le \En(\zeta'_i)+\tfrac\pi2 B+
+               \frac{2(Q^i-1)\mu'-i\log p}{D'},\label{same}\\
+ \En(\beta_i,\beta_j)&\le\tfrac\pi2 B+
+       \frac{2(Q^i+Q^j)\mu'-(i+1)\log p}{D'}
+                                      \qquad (i<j).\label{mixed}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+At an infinite place write $g_{a,b}=g*\sigma_{0,a}*\sigma_{0,b}$.
+The distribution identity $g([m]z)=\sum_{T\in E[m]}g(z-T)$ follows
+by Fourier expansion and the mean-zero normalization. With $h=|m|$,
+for $z,[m]z\ne O$ it gives
+\begin{equation}\label{distribution}
+\begin{aligned}
+ g_{a,b}([m]z)
+   &=\sum_{T\in E[m]}g_{a/h,b/h}(z-T)\\
+   &\le g_{a/h,b/h}(z)+g([m]z)-g(z)
+                    +\tfrac\pi4(1-h^{-2})(a^2+b^2).
+\end{aligned}
+\end{equation}
+We used \eqref{diskup} only for $T\ne O$. At the origin we have
+\begin{equation}\label{self}
+ g_{a,b}(0)\le g_{a/h,b/h}(0)-\log h
+                    +\tfrac\pi4(1-h^{-2})(a^2+b^2).
+\end{equation}
+To check this even for radii exceeding the injectivity radius, lift to
+the plane. The function $g(w)+\log|w|-\pi|w|^2/2$, extended at zero,
+is superharmonic with negative Laplacian supported on nonzero lattice
+points. Its circular means are nonincreasing. The difference of two
+independent uniform disks is rotation invariant and has second moment
+$(a^2+b^2)/2$. Comparing this law with its contraction by $h$ proves
+\eqref{self}.
+
+Apply \eqref{distribution} to distinct labels in $S'$ and $m=m_i$.
+There are no identifications at any later level. The coincident labels
+have probability $1/D'$ and use \eqref{self}. At multiplicative places
+the diagonal is unchanged. By \eqref{nondecrease} the change of the
+circle term for distinct labels is at most the full change of the local
+height, and all changes at good finite places are nonnegative.
+The mean global change on the distinct labels, with denominator $(D')^2$,
+is
+\[
+ \frac{2(Q^i-1)}{(D')^2}
+       \left(D'\mu'-\htc\left(\sum_{x\in S'}x\right)\right).
+\]
+This is the quadratic height identity for ordered pairs. The total
+disk error is at most $\pi B/2$, proving \eqref{same}.
+
+For $i<j$ the two sets are disjoint by their different positive heights.
+Use \eqref{diskup} twice and the upper bound
+$\htc([m_i]x-[m_j]y)\le 2(Q^i+Q^j)\mu'/D'$.
+It remains to count the contribution above $p$. At each such place
+choose a lift $\phi$ of arithmetic Frobenius in a normal closure and
+enumerate level $k$ by $[m_k]\phi^{-2k}x$ for $x\in S'$.
+On the special fibre $\Fr_p^2=[-p]$, since the trace is zero.
+For $x,y$ in a common residue class of size $s$ in $S'$, the points
+$x$ and $[m_{j-i}]\phi^{-2(j-i)}y$ reduce to the same point.
+Their ramification indices are at most $s$, as in Lemma~\ref{drops}.
+Their difference therefore has depth at least $1/s$. Multiplication
+by $p$ raises positive depth $u$ to at least $\min(Qu,1+u)$.
+After the common automorphism and $i$ multiplications the depth is at
+least $(i+1)/s$. All $s^2$ pairs contribute. Summing over the classes
+and dividing by $(D')^2$ gives the term $(i+1)\log p/D'$ in
+\eqref{mixed}. The relabelling was used only for this local count.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We may assume $4\mu\le(\log p)/4$. For an integer $t\ge2$ set
+$A_t=\sum_{i<t}Q^i$. Apply positivity to $\sum_{0\le i<t}\beta_i$.
+Use \eqref{newenergy}, \eqref{radii} and Lemma~\ref{levels}, dropping
+the negative diagonal terms. Since
+$\sum_{0\le i<j<t}(i+1)=t(t^2-1)/6$, we get
+\[
+ \frac{t(t^2-1)}3\log p
+ \le C_E K\left[t^2(1+\log p)+t\log(1/\alpha)\right]+4t\mu' A_t .
+\]
+By \eqref{alpharate}, $\log(1/\alpha)\ll_{E,p}\log(2+K)$.
+It occurs only in the sum of the diagonal estimates. We may take
+$t=\lceil C_{E,p}(1+K)\rceil+2$ with a sufficiently large fixed
+constant, giving $\mu'\ge1/(4A_t)$. Since $\mu=\alpha\mu'$,
+this proves \eqref{result}.
+\end{proof}
+
+For a full $p^n$-division fibre of a single rational point of infinite
+order, the reduction step has $\alpha=1$ and $\mu'=\mu$.
+More generally the factor $\alpha$ cannot simply be discarded.
+The projection estimate controls its effect on both the height and
+the energy. The bound leaves open the case of sequences with
+unbounded normalized transport cost.
+
+\begin{thebibliography}{9}\small
+\bibitem{BP} M. Baker and C. Petsche,
+\href{https://arxiv.org/abs/math/0507228}{Global discrepancy and small points on elliptic curves},
+\emph{Int. Math. Res. Not.} 2005 (61), 3791--3834.
+\bibitem{Sil} J. H. Silverman,
+\emph{The Arithmetic of Elliptic Curves}, second edition, GTM 106,
+Springer, 2009.
+\bibitem{Yap} \href{https://hexagonmath.org/pdf/2611.00887v1}{Elliptic Lehmer bounds over global fields},
+Hexagon 2611.00887v1 (2026), research draft.
+J. W. Yap is listed as a contributor.
+\end{thebibliography}
+\end{document}

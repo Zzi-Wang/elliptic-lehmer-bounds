@@ -1,0 +1,936 @@
+\documentclass[11pt]{article}
+\usepackage{elliptic}
+\linespread{.97}
+\setlength{\parskip}{.35pt}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\G}{G_K}
+\newcommand{\EE}{\mathbf E}
+\newcommand{\Oo}{\mathcal O}
+\newcommand{\ZZz}{\mathcal Z}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ptbar}[1]{\overline{#1}}
+\runningtitle{B}{Cartan orbits}
+\begin{document}
+\header{A relative height bound at a single supersingular place}
+{A relative height bound at a single\\supersingular place}
+\begin{lead}
+For an elliptic curve with a suitable supersingular place we obtain
+a lower bound for the canonical height of the form
+\(D^{-1}\exp(-C\sqrt{\log(3D)})\), up to a positive constant.
+Here \(D\) is the degree over the full torsion field. The result
+holds in particular for curves over number fields with infinitely
+many supersingular places. Under an additional local condition one
+can include the maximal abelian extension of the ground field.
+There is no restriction on the \(p\)-part of \(D\) at the chosen
+place. The argument distinguishes translations inside the relative
+orbit from translations of the entire orbit. In the presence of
+a long cyclic group of internal translations, a perfect pairing
+on the local Cartan algebra supplies a change of origin for
+comparing actual point differences.
+\end{lead}
+
+\section{Degrees and local hypotheses}
+
+Let \(E/K\) be an elliptic curve over a number field. Fix an
+algebraic closure \(\overline K\), write \(G_L=\Gal(\overline K/L)\)
+for \(K\subseteq L\subseteq\overline K\), and set
+\[
+       F=K(E_{\tors}),\qquad F^+=K^{\ab}(E_{\tors}).
+\]
+We take \(\calF=F\) or \(F^+\) as specified below. Put
+\[
+ H=G_{\calF},\quad \Gamma=\G/H,\quad
+ D=[\calF(P):\calF]=|HP|,\qquad \mu=D\htc(P),\quad X=\log(3D).
+\]
+The height is the absolute N\'eron--Tate height for the origin
+divisor. We consider points \(P\in E(\overline K)\) of infinite
+order. No normality condition is imposed on \(\calF(P)/\calF\).
+
+Let \(v\mid p\), \(p\ge5\), be a place of good supersingular
+reduction with \(K_v/\Q_p\) unramified. For a prolongation \(w\)
+of \(v\), use upper numbering \(I_w^t\) for inertia, with the
+value on the left at a break. Write \(\rho_p\) for the representation
+on the Tate module, of rank two over \(\Z_p\).
+We use the following local condition.
+
+\paragraph{Cartan condition.}
+For all sufficiently large integers \(m\), the image \(D_w(m)\)
+of \(I_w^t\) in \(\Gamma\) is the same for \(m-1<t\le m\), and
+the matrix projection is an isomorphism
+\begin{equation}\label{eq:cartan}
+          D_w(m)\ \xrightarrow{\ \sim\ }\ 1+p^m\Oo_w .
+\end{equation}
+Here \(\Oo_w\subset M_2(\Z_p)\) is the integer ring of the
+unramified quadratic extension acting by multiplication on a free
+module of rank one over that ring. The assertion for one \(w\)
+implies the assertions for all \(w\) by conjugation. In the case
+\(\calF=F^+\), injectivity in \eqref{eq:cartan} includes the
+action on \(K^{\ab}\).
+
+\begin{theorem}\label{thm:main}
+Assume \eqref{eq:cartan} and one of the following hypotheses.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \(E\) has no complex multiplication, the global image on
+\(E[p]\) is \(\GL_2(\F_p)\), and \(\calF=F\) or \(F^+\).
+\item \(E\) has complex multiplication, \(\calF=F\), and the
+endomorphisms are defined over a finite extension of \(K\)
+unramified at \(v\). The prime \(p\) is prime to the discriminant
+of the endomorphism order.
+\end{enumerate}
+There are positive constants \(c_v,C_v\), depending only on
+\(E,K,v\), such that
+\begin{equation}\label{eq:main}
+                     \htc(P)\ge\frac{c_v}{D}
+                                 \exp(-C_v\sqrt{\log(3D)}).
+\end{equation}
+In case \textup{(i)}, if \(K_v=\Q_p\), the Cartan condition
+holds for both fields.
+\end{theorem}
+
+\begin{cor}\label{cor:pure}
+Suppose \(E/K\) has infinitely many places of good supersingular
+reduction. Then \eqref{eq:main} holds for \(\calF=F\), with
+constants depending on \(E,K\). This includes curves with complex
+multiplication. In particular it applies when the invariant
+\(j(E)\) has a real conjugate.
+\end{cor}
+
+For the final assertion use Elkies's theorem \cite{Elkies} over
+\(\Q(j(E))\) and pass to \(K\). For a general number field the
+degree over \(F^+\) may be smaller than that over \(F\).
+The proof of the corollary will use the actual \(G_F\)-orbit
+from the outset.
+
+\paragraph{Relation to earlier estimates.}
+The method of using scalar Frobenius and higher ramification at a
+supersingular place goes back to Habegger \cite{H}. We follow
+Goel \cite{Goel} in working with a whole orbit modulo torsion.
+In the non-CM case, under the reduction, unramifiedness and
+residual image assumptions above, Goel's Theorem~B gives
+\[
+       \htc(P)\gg_v D^{-1}p^{-8v_p(D)}
+          \exp\bigl(-C_v\sqrt{\log(3D)}\log\log(9D)\bigr)
+                       \qquad(\calF=F^+).
+\]
+It allows more general local images. With infinitely many
+supersingular places his Theorem~A gives the exponent \(1+\eps\)
+over \(F^+\). We address the dependence on \(v_p(D)\) and the
+length of the Frobenius window under \eqref{eq:cartan}.
+In the CM case the relative estimates of Ratazzi \cite{R}
+already give stronger logarithmic losses by passing to a fixed
+field of definition of the endomorphisms and its abelian closure.
+
+We use the relative displacement estimate of \cite[Lemma~2.1]{Goel}
+and recall its proof in Section~3. The group calculations of
+Section~2 follow \cite[\S3]{Goel}. We give the details for our
+two choices of \(\calF\). The normalization by a central element,
+the extension of a translation cocycle, and the use of a small
+affine inertia orbit originate in \cite[\S\S4--5]{Goel}.
+Here a large translation forces \emph{every} affine orbit to be
+large at a positive proportion of places. We use this fact
+together with integration of the reciprocal of an orbit size.
+The comparison in the shallow case uses the layers of
+\cite[\S6]{Goel}, after removing all future collisions by a
+single multiplication. We do not use a global height theorem
+from that preprint. The estimate \eqref{eq:main} still loses
+the factor involving \(\sqrt{\log(3D)}\).
+
+\section{The filtration}
+
+Let \(E[p']\) denote the subgroup of points of order prime to
+\(p\). For \(\calF=F\), define \(\Gamma_m\) by trivial action
+on \(E[p']\) and on \(E[p^m]\). For \(\calF=F^+\), impose also
+that the restriction to \(K^{\ab}\) belongs to \(\Lambda_m\),
+the image of \(I_w^m\) on \(K^{\ab}\). This image is independent
+of \(w\). Let \(G_m\) denote the preimage of \(\Gamma_m\) in
+\(\G\). In the case of \(F^+\) take \(U\) to be the compositum
+of \(K(E[p'])\) with the largest subextension of \(K^{\ab}\)
+unramified at \(v\). For \(F\) take \(U=K(E[p'])\).
+
+\begin{prop}\label{prop:levels}
+In the setting of Theorem~\ref{thm:main} there are integers
+\(s\ge1,\ b\ge2\) with the following properties for \(m\ge s\).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item The groups \(\Gamma_m\) are normal in \(\Gamma\),
+decrease to the identity and contain \(D_w(m)\) for all \(w\).
+The \(p^j\)-power map from \(\Gamma_m\) onto \(\Gamma_{m+j}\)
+is surjective for every \(j\ge0\), and
+\([\Gamma_m:\Gamma_{m+j}]=p^{bj}\). For \(0\le u\le m\)
+there are additive coordinates
+\[
+    \Gamma_m/\Gamma_{m+u}\simeq(\Z/p^u)^b .
+\]
+The coordinates at level \(m\) of an element of level \(m+J\)
+are \(p^J\) times its coordinates at level \(m+J\), modulo \(p^u\).
+\item There is a common central element \(\zeta_m\) in all
+\(D_w(m)\) acting as \((1+p^m)I\) on the Tate module.
+Every scalar in \(D_w(l)\) for \(l\ge m\) belongs to the closed
+subgroup generated by \(\zeta_m\).
+\item In \(\Gamma_m/\Gamma_{m+1}\) the images of all \(D_w(m)\)
+span the entire space. Each proper subspace fails to contain
+these images at a proportion at least
+\(\beta=1/|\GL_2(\F_p)|\) of the prolongations.
+\item \(U/K\) is Galois and unramified at \(v\), with
+\(G_m\subseteq G_U\) and \([G_U:G_m]\ll_v p^{bm}\).
+Some positive power of local arithmetic Frobenius acts centrally
+on \(U\) and acts as \([p^\ell]\) on the special fibre, for a
+fixed positive integer \(\ell\).
+\end{enumerate}
+For the pure torsion field \(b=4\) in case \textup{(i)} and
+\(b=2\) in case \textup{(ii)}. The hypotheses on the pure torsion
+field in Theorem~\ref{thm:main} hold at all sufficiently large
+supersingular places of a fixed curve.
+\end{prop}
+
+\begin{proof}
+Good reduction makes inertia trivial on \(E[p']\). In the case
+of \(F^+\), local reciprocity gives \(\Lambda_m\) as the image of
+\(1+p^m\mathcal O_{K_v}\), with cyclotomic character \(\chi\)
+of image \(1+p^m\Z_p\) by the norm on unramified units
+\cite[Ch.~XV, \S2]{Serre}. The logarithm identifies the source
+with \(p^m\mathcal O_{K_v}\). Increase \(s\) so that
+\(\Lambda_s\) is free over \(\Z_p\), and use additive notation
+for this group. Thus \(\Lambda_m=p^{m-s}\Lambda_s\).
+Take \(s\) large enough also for \eqref{eq:cartan}.
+
+\paragraph{Non-CM image.}
+In the case of \(F^+\) the exact description is
+\begin{equation}\label{eq:joint}
+ \Gamma_m=\{(1,A,\lambda):A\in1+p^m M_2(\Z_p),\
+                  \lambda\in\Lambda_m,\ \det A=\chi(\lambda)\}.
+\end{equation}
+The three entries describe the actions on \(E[p']\), the Tate
+module and \(K^{\ab}\). The determinant relation follows from
+the Weil pairing. For \(F\) the matrix projection is the whole
+\(1+p^mM_2(\Z_p)\).
+To see the reverse inclusions, choose a nonscalar leading matrix
+\(X_0\) of a local element at level \(m\), using
+\eqref{eq:cartan}. Commutators with elements of \(\G\) have
+trivial prime-to-\(p\) and abelian coordinates, with leading
+matrices \(gX_0g^{-1}-X_0\) for all \(g\in\GL_2(\F_p)\).
+These span \(\mathfrak{sl}_2(\F_p)\). Indeed their span is a
+nonzero invariant subspace of the traceless matrices.
+Conjugating by both root subgroups and extracting the linear
+coefficient in their parameter gives invariance under brackets
+with the two root vectors. The polynomials have degree at most
+two and \(p\ge5\). This gives an ideal, and
+\(\mathfrak{sl}_2(\F_p)\) is simple. Taking \(p\)-th powers
+preserves each leading matrix one level deeper, so successive
+approximation gives the entire principal subgroup of
+\(\SL_2(\Z_p)\) at level \(m\) with other coordinates trivial.
+The local image supplies all \(\lambda\) in \eqref{eq:joint},
+or all required determinants for \(F\). Multiplication by this
+special linear group then gives the assertion.
+
+The central section with matrix \(\sqrt{\chi(\lambda)}I\),
+using the square root congruent to one, identifies
+\eqref{eq:joint} with a direct product of the special linear
+factor and \(\Lambda_m\). Thus \(b=3+\operatorname{rank}_{\Z_p}\Lambda_s\)
+for \(F^+\), where the rank is at most two by
+\eqref{eq:cartan}. The coordinates use the special linear
+matrix minus the identity divided by \(p^m\), and the abelian
+coordinate divided by \(p^{m-s}\), reduced modulo \(p^u\).
+The matrix coordinate is traceless and every such residue
+class occurs, by exponentiating a traceless lift times \(p^m\).
+For \(F\) use the matrix minus the identity divided by \(p^m\).
+The power and compatibility assertions follow from the logarithm
+and exponential on these levels. For the special linear factor
+one uses \(\det(\exp A)=\exp(\operatorname{tr} A)\).
+
+\paragraph{CM image.}
+In case (ii) inertia commutes with the endomorphisms by the
+unramifiedness assumption. Over \(\Q_p\) the CM algebra acts on
+the Tate space as a two-dimensional commutative algebra, with
+the Tate space free of rank one over it. Since the centralizer of
+a nonscalar element of \(D_w(m)\) is the nonsplit quadratic
+algebra, these two algebras coincide. Both integral orders are
+maximal by hypothesis. Every global element normalizes the
+Cartan ring, since it permutes the endomorphisms. Its nontrivial
+outer action on that ring would induce the nontrivial field
+automorphism modulo \(p\), so cannot come from a matrix
+congruent to the identity. Thus
+\(\Gamma_m=1+p^m\Oo_w=D_w(m)\), by the local inclusion.
+The additive coordinates are those of \(\Oo_w/p^u\) and the
+power assertion follows from the local logarithm.
+
+\paragraph{Common scalar and detection.}
+Choose the unique element of \(D_w(m)\) with matrix
+\((1+p^m)I\). It is central in \(\Gamma\), including on the
+abelian coordinate, so all conjugate local groups give the
+same element. The matrix projection on \(D_w(m)\) is injective,
+and \(1+p^m\) topologically generates \(1+p^m\Z_p\). This proves
+(ii). For (iii) use the commutator span above and the full
+projection to the abelian coordinate, or the determinant when
+\(\calF=F\). In the CM case the local group already fills the
+level. Conjugation on the first graded piece in the non-CM case
+depends only on the matrix modulo \(p\). A coset of conjugators
+with the same residue has Haar measure \(\beta\). We use Haar
+probability on \(\G\) to sample prolongations, equivalently
+normalized local degree weights over \(v\) on finite Galois
+levels. Normality and the intersection assertion follow directly
+from the defining coordinates.
+
+The index in (iv) follows from finite index at level \(s\) and
+the formula in (i). Indeed, in the case of \(F^+\) the action of
+\(G_U\) on \(K^{\ab}\) lies in \(\Lambda_0\), and
+\(\Lambda_s\) has finite index there. To obtain the Frobenius
+power, let \(f\) denote the residue degree. On the special fibre,
+\([p^f]\) and the square of residue Frobenius are both purely
+inseparable of degree \(p^{2f}\). They differ by an automorphism
+defined over the residue field, since they both factor through
+the relative \(p^{2f}\)-Frobenius. This automorphism commutes
+with residue Frobenius and has finite order. Taking a common
+power gives \([p^\ell]\) as asserted, with corresponding power
+\(p^{2\ell}\) on the residue algebraic closure. On \(E[p']\)
+the action is the same scalar by injectivity of reduction, and
+the remaining coordinate for \(U\) is abelian.
+
+\paragraph{The local condition for the pure torsion field.}
+Let \(k_0=\Q(j(E))\) and fix a model \(E_0/k_0\) which becomes
+isomorphic to \(E\) over a fixed finite extension of \(K\).
+When \(j(E)=0,1728\) use a rational model. Exclude the primes of
+ramification in the fixed fields, bad reduction of either model,
+and, in the nonexceptional case, reduction of \(j(E)\) to \(0\)
+or \(1728\). Exclude also the finitely many primes where the
+reduction of \(j(E)\) need not generate the residue field of
+\(k_0\). For the latter exclusion, multiply \(j(E)\) by a fixed
+integer to obtain an integral generator and avoid the prime
+divisors of the multiplier and of the index of the resulting
+order.
+
+At supersingular reduction, \([p]\) factors through relative
+\(p^2\)-Frobenius with remaining degree one. Consequently the
+reduced invariant satisfies \(j^{p^2}=j\), and the completion of
+\(k_0\) is \(\Q_p\) or its unramified quadratic extension. In the
+first case the trace is zero by supersingularity and the Hasse
+bound, so \(\Fr_p^2=[-p]\). In the second case the automorphism
+relating \(\Fr_{p^2}\) and \([p]\) must be \(1\) or \(-1\) by
+the exclusion on \(j\). These facts on the special fibre use
+\cite[Chapters III and V]{Silverman}.
+
+Thus over the unramified quadratic extension the formal group of
+\(E_0\) has an endomorphism \([\pm p]\) with linear term
+\(\pm pT\) and reduction \(T^{p^2}\). It is the Lubin--Tate group
+for this power series by uniqueness. All \(p\)-power torsion
+reduces to the origin. Lubin--Tate reciprocity and the unit
+filtration give exactly \(1+p^m\Oo_w\) on the interval
+\(m-1<t\le m\) \cite[Ch.~XV]{Serre}
+\cite[\S\S9.6--9.7]{Sharifi}. Unramified base change leaves
+positive upper numbering unchanged, including when passing to
+the common field of isomorphism. This proves
+\eqref{eq:cartan} for \(F\). In the non-CM case the global
+residual representation is surjective for all sufficiently
+large \(p\) by the open image theorem
+\cite[Corollary 9.3]{Lombardo}. The extra exclusions in the CM
+case concern only a fixed finite extension and a fixed order.
+
+If \(K_v=\Q_p\), apply the same formal group argument directly
+to \(E\), using \([-p]\) over the unramified quadratic extension.
+The image \(\Lambda_m\) is a quotient of \(1+p^m\Z_p\) on which
+the cyclotomic character is an isomorphism onto \(1+p^m\Z_p\),
+since the composite is the original local character up to
+inversion. Hence this further coordinate is determined by the
+matrix, proving \eqref{eq:cartan} also for \(F^+\).
+\end{proof}
+
+\begin{remark}
+The same joint assertion holds when \(K_v\) is unramified
+quadratic and the special fibre has
+\(\Fr_{p^2}=[p]\) or \([-p]\). Indeed, over \(K_v\) itself the
+Lubin--Tate character identifies the local abelian inertia with
+the full unit group, so its restriction to each unit level
+already determines the additional abelian coordinate.
+For larger \(K_v\), the image on \(K^{\ab}\) can contain
+directions invisible on the Tate module. The proof for \(F\)
+therefore gives no automatic passage to \(F^+\).
+\end{remark}
+
+\section{Translation groups and large affine orbits}
+
+We first make explicit the local estimate needed here and in the
+next section. For a prolongation \(w\) of \(v\), normalize
+\(v_w(p)=1\). Write \(i_w(x,y)\) for the valuation of a formal
+parameter of \(x-y\) if the reductions agree, and zero otherwise.
+At equality set it equal to \(+\infty\). If \(0<u<t\) and
+\(\sigma\in I_w^t\), then
+\begin{equation}\label{eq:integral}
+                i_w(x,\sigma x)\ge\int_u^t\frac{\dd z}{|I_w^z x|}.
+\end{equation}
+
+\paragraph{Justification of \eqref{eq:integral}.}
+This is the integral-coordinate consequence of
+\cite[Lemma~2.1]{Goel}. Subtract an unramified lift of the
+reduction of \(x\) and take the formal parameter \(a\).
+Its orbit has size at most that of \(x\), and its displacement
+has valuation equal to the contact by the integral formal group
+law. For an algebraic integer \(a\) work in a finite local
+Galois extension, passing to the maximal unramified subfield in
+the base. Write \(G\) for its totally ramified group,
+\(e_0=|G|\), \(U_0\) for the stabilizer of \(a\), and \(\pi_0\)
+for a uniformizer. The product of the \(U_0\)-conjugates of
+\(\pi_0\) is a uniformizer \(\pi_1\) of the fixed field, whose
+integer ring it generates. For \(\sigma a\ne a\),
+\[
+ v_w(\sigma a-a)\ge v_w(\sigma\pi_1-\pi_1)
+           =e_0^{-1}\sum_{h\in U_0} i_G(h^{-1}\sigma),
+ \qquad i_G(g)=e_0 v_w(g\pi_0-\pi_0).
+\]
+For the equality evaluate \(f(T)=\prod_{h\in U_0}(T-h\pi_0)\)
+at \(\sigma\pi_0\). The constant term of
+\((f-\sigma f)(\sigma\pi_0)\) has strictly smaller valuation than
+the other terms, by the bound on displacements of integers in
+the fixed field. Factoring \(f\) proves the formula.
+With \(G_y=G_{\lceil y\rceil}\) for lower numbering, the sum
+divided by \(e_0\) is at least the integral of
+\(|U_0\sigma\cap G_y|/e_0\) over the range corresponding to upper
+indices between \(u\) and \(t\). There \(\sigma\in G_y\).
+Changing variables by \(\dd z=|G_y|\dd y/e_0\) and using
+Herbrand's quotient theorem gives the reciprocal orbit size
+\cite[Ch.~IV]{Serre}. The case of a fixed coordinate is immediate.
+We can let \(u\) decrease to zero when needed.
+
+\paragraph{Internal translations.}
+The group
+\[
+      T_{\rm old}=\{t\in E[p^\infty]:P+t\in HP\}
+           \simeq\Z/p^{e_1}\oplus\Z/p^{e_2},\qquad e_1\ge e_2,
+\]
+is the full group of \(p\)-primary translations preserving \(HP\).
+This follows from transitivity and the fact that \(H\) fixes
+torsion pointwise. It contains \(E[p^{e_2}]\). Multiplication by
+\(p^{e_2}\) divides the orbit size by exactly \(p^{2e_2}\) and
+multiplies the height by the same factor, leaving \(\mu\)
+unchanged. A bound \eqref{eq:main} for the new point implies
+the assertion for the original one.
+
+Update \(P,D,X\) accordingly and put \(O=HP\). The remaining
+translation group \(T\) is cyclic of order \(p^e\), where
+\(e=e_1-e_2\), because it is the image of \(T_{\rm old}\).
+Here and below we use
+\([p^j]^{-1}E[p^\infty]=E[p^\infty]\). Each fibre of \(O\)
+modulo \(E[p^\infty]\) is a full coset of \(T\).
+
+Let \(\pi\) denote passage modulo \emph{all} torsion.
+Choose \(n\ge s\) least such that \(G_n\) stabilizes \(\pi O\)
+as a set. The set stabilizer is open and contains \(H\), so such
+a level exists. For any \(g\in G_n\), matching one point modulo
+torsion and taking its \(H\)-orbit gives \(gO=O+u_g\) for a
+torsion point \(u_g\), since \(H\) is normal. In particular
+\(gT=T\). It follows that
+\begin{equation}\label{eq:e}
+                                   e\le n .
+\end{equation}
+Indeed, in the non-CM case \(1+p^n M_2(\Z_p)\) does not preserve
+a primitive cyclic subgroup of order \(p^e\) when \(e>n\).
+In the CM case the same holds for \(1+p^n\Oo_w\), since
+multiplication by elements of \(\F_{p^2}\) moves any nonzero
+vector outside its \(\F_p\)-line.
+
+We may take \(u_g\) to be \(p\)-primary, unique modulo \(T\).
+The prime-to-\(p\) part modulo the group of internal prime-to-\(p\)
+translations gives a finite-image homomorphism on the
+pro-\(p\) group \(\Gamma_n\), since \(G_n\) fixes all such
+torsion. It must vanish. We have thus obtained a cocycle with
+values in \(E[p^\infty]/T\). We do not choose a lift of this
+cocycle to a cocycle with values in \(E[p^\infty]\).
+
+\paragraph{An ordinary cocycle on the quotient orbit.}
+Put \(Y=[p^e]O\), so \(|Y|=D/p^e\). Distinct points of \(Y\)
+never differ by a \(p\)-primary torsion point, and all further
+\(p\)-power multiplications are injective there. The actual
+displacement \(\varphi(g)=[p^e]u_g\) of \(Y\) is uniquely
+defined and factors through \(\Gamma_n\). Following
+\cite[\S4.2]{Goel}, subtract a \(p\)-primary torsion point
+\(T_1\) from \(Y\) with \([p^n]T_1=\varphi(\zeta_n)\), using
+the \emph{common local scalar} of Proposition~\ref{prop:levels}.
+Translate \(O\) by the negative of a \(p^e\)-division point of
+\(T_1\) in \(E[p^\infty]\), and update the displacements.
+This preserves all orbit sizes, heights and the level \(n\).
+Now \(\varphi(\zeta_n)=0\), so comparison of the cocycle at
+\(\zeta_n g\) and \(g\zeta_n\) gives \([p^n]\varphi(g)=0\).
+The cocycle has become a homomorphism
+\begin{equation}\label{eq:phi}
+   \varphi:\Gamma_n\longrightarrow E[p^n],\qquad
+   gY=Y+\varphi(g),\qquad
+   \varphi(\Gamma_{n+i})=[p^i]\varphi(\Gamma_n)\quad(i\ge0).
+\end{equation}
+Let \(p^a\) be the exponent of the image, so \(0\le a\le n\).
+This exponent will be used to detect local motion.
+It need not be bounded in terms of the chosen place.
+
+Use the affine action \(g*y=gy-\varphi(g)\) of \(G_n\) on \(Y\),
+reading \(\varphi\) by projection. Write \(I_w^{u+}\) for the
+closure of the union of \(I_w^t\) over \(t>u\).
+
+\begin{lemma}\label{lem:large}
+Let \(0\le i<a\) and \(l=n+i\). At a proportion at least \(\beta\)
+of the prolongations, every orbit of \(I_w^{(l-1)+}\) on \(Y\)
+in the affine action has size at least \(p^{a-i}\).
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:phi},
+\([p^{a-i-1}]\varphi\) induces a nonzero map on
+\(\Gamma_l/\Gamma_{l+1}\). Proposition~\ref{prop:levels}(iii)
+shows that it is nonzero on the image of \(I_w^l\) at a proportion
+at least \(\beta\) of the places. At each such place the image
+of \(I_w^{(l-1)+}\) under \(\varphi\) is cyclic. Indeed, by
+\eqref{eq:cartan} this local group projects onto a rank two
+unit group, and \(\varphi\) kills its entire scalar subgroup by
+Proposition~\ref{prop:levels}(ii). The local logarithm identifies
+the quotient by the scalars with a free \(\Z_p\)-module of rank one.
+
+Suppose a local affine orbit \(A\subseteq Y\) has size
+\(r<p^{a-i}\). It is a power of \(p\) because the acting inertia
+is pro-\(p\). Form the actual point
+\[
+                      Z=[p^{a-i-1}/r]\sum_{y\in A}y .
+\]
+For \(\sigma\in I_w^{(l-1)+}\) we have
+\[
+          \sigma Z-Z=[p^{a-i-1}]\varphi(\sigma)
+\]
+by summing the affine permutation of \(A\). This is cyclic of
+order at most \(p\) as \(\sigma\) varies, and is nonzero for some
+\(\sigma\in I_w^l\). Thus \eqref{eq:integral}, with lower endpoint
+tending to \(l-1\), gives \(i_w(\sigma Z,Z)\ge1/p\).
+A nonzero \(p\)-torsion point has depth exactly \(1/(p^2-1)\), since
+in the formal \([p]\)-series the terms of degrees one and \(p^2\)
+must tie, and the intermediate coefficients are divisible by \(p\)
+by supersingularity and unramifiedness. This is a contradiction.
+The auxiliary point \(Z\) is used only at this place.
+\end{proof}
+
+\section{A local change of origin and integration of contacts}
+
+For \(0\le h\le e\) put
+\[
+              T_h=T+E[p^h],\qquad
+              C_h=E[p^e]/T_h\simeq\Z/p^{e-h}.
+\]
+A Tate module basis may be chosen so that \(T\) is the first
+coordinate direction in \(E[p^e]\). Then the quotient map to
+\(C_h\) is given by the second coordinate modulo \(p^{e-h}\).
+Whenever \(m\ge\max(s,e-h)\), \(G_m\) preserves \(T_h\) and
+acts trivially on \(C_h\).
+
+\begin{lemma}\label{lem:origin}
+Let \(F_1:\Gamma_m\to C_h\) be a continuous homomorphism, with
+\(m\ge\max(s,e-h)\). For every \(w\) there is a point
+\(V_w\in E[p^{m+e}]\) such that
+\begin{equation}\label{eq:origin}
+       F_1(g)=(g-1)V_w\bmod T_h
+                               \qquad(g\in D_w(m)).
+\end{equation}
+In particular \([p^e]V_w\) is fixed by \(I_w^{(m-1)+}\).
+\end{lemma}
+
+\begin{proof}
+Write \(u=e-h\). The case \(u=0\) is immediate. By
+\eqref{eq:cartan}, the local homomorphism factors through
+\[
+          (1+p^m\Oo_w)/(1+p^{m+u}\Oo_w)
+                            \simeq\Oo_w/p^u\Oo_w
+\]
+with additive coordinate \(g=1+p^m A\mapsto A\bmod p^u\).
+Indeed the denominator is the group of \(p^u\)-th powers and
+\(u\le m\). Consider the pairing
+\[
+   (\Oo_w/p^u\Oo_w)\times(\Z/p^u)^2\longrightarrow\Z/p^u,\qquad
+                            (A,v_0)\longmapsto (Av_0)_2 .
+\]
+It is perfect. Modulo \(p\) every nonzero \(A\) is invertible,
+so the left kernel is zero. Both modules are free of rank two,
+hence the determinant is a unit. Choose \(v_0\) representing the
+given linear functional and lift its coordinates to
+\(E[p^{m+e}]\) to obtain \(V_w\). Then \((g-1)V_w\) belongs to
+\(E[p^e]\) and has the required second coordinate modulo \(p^u\).
+The last assertion follows from \([p^e]V_w\in E[p^m]\).
+\end{proof}
+
+The following estimate allows collisions within and between
+\(H\)-orbits under multiplication. Its local origins are used
+only for evaluating differences.
+
+\begin{lemma}\label{lem:contact}
+Let \(\ZZz\) be a finite set of \(N_0\) points of height at most
+\(h_0\). For each \(L\ge0\) suppose the map from \(\ZZz\) onto
+\([p^L]\ZZz\) has constant fibre size \(b_L\). Let \(R\ge2\)
+and \(m\ge1\). At a proportion at least \(\alpha>0\) of the
+prolongations suppose there is a local point \(V_w\) such that
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \(\ZZz-V_w\) is stable under the ordinary action of
+\(I_w^{(m-1)+}\),
+\item \(|I_w^m [p^L](z-V_w)|\ge R\) for every \(z\in\ZZz\)
+and every \(L\ge0\).
+\end{enumerate}
+Then
+\begin{equation}\label{eq:cost}
+                  R-1\ll_{E,K,v,\alpha}
+                          \log(2N_0)+R N_0h_0 .
+\end{equation}
+It is enough in \textup{(ii)} to test the least \(L\) such that
+\(p^{2L}\ge R b_L\).
+\end{lemma}
+
+\begin{proof}
+Such an \(L\) exists since \(b_L\le N_0\). The fibre sizes
+are nondecreasing, and \(L>0\), so
+\begin{equation}\label{eq:amplify}
+                R\le p^{2L}/b_L<p^2R,\qquad
+                    |[p^L]\ZZz|=N_0/b_L=:N .
+\end{equation}
+At a place as in the lemma fix \(x\in\ZZz-V_w\). Put
+\(r_t=|I_w^t x|\), \(r'_t=|I_w^t[p^L]x|\) for \(m-1<t\le m\).
+We have \(r'_t\ge R\), \(r_t\le b_L r'_t\). Every partner
+\(x'\in\ZZz-V_w\) satisfies
+\begin{equation}\label{eq:row}
+           i_w(x,x')\ge
+                \int_{m-1}^{m}\frac{\mathbf 1_{\{x'\in I_w^t x\}}}
+                                          {r_t}\,\dd t .
+\end{equation}
+Indeed if \(x'\in I_w^t x\), apply \eqref{eq:integral} to a
+lift realizing this image, then take the supremum over such
+\(t\), using nestedness of the orbits.
+
+For each final partner distinct from \([p^L]x\), choose one
+preimage for which the indicator in \eqref{eq:row} is supported
+on an interval of maximal length. Since the fibres are finite and
+the intervals nested, this preimage accounts for almost every
+time at which the final partner occurs. The formal \([p]\)-series
+sends depth \(z\) to at least \(\min(p^2z,1+z)\). Thus
+\(F_L(z)=\min(1,p^{2L}z)\) is a lower bound after \(L\) steps.
+Use concavity of \(F_L\) on each integral of length one, then
+sum over the distinct final partners. This gives for every row
+\[
+ \begin{aligned}
+ \sum_{\substack{y\in[p^L](\ZZz-V_w)\\ y\ne[p^L]x}}
+                 i_w([p^L]x,y)
+     &\ge\int_{m-1}^{m}
+                 (r'_t-1)\min(1,p^{2L}/r_t)\,\dd t\\
+     &\ge\int_{m-1}^{m}(r'_t-1)R/r'_t\,\dd t
+       \ge R-1 .
+ \end{aligned}
+\]
+Translation preserves differences, so this is the actual row
+sum on the same global set \(Z_*=[p^L]\ZZz\) at every such place.
+
+The discrepancy inequality of Baker and Petsche
+\cite[Theorem~8 and (32)]{BP}, in the form of \cite[(8)]{Goel},
+gives
+\[
+     N^{-1}\EE_{w\mid v}\sum_{\substack{x,y\in Z_*\\x\ne y}}
+                  i_w(x,y)
+       \ll_{E,K,v}\log(2N)+N p^{2L} h_0 .
+\]
+The expectation uses normalized local degree weights over \(v\).
+The good-place discrepancy is the ordered contact sum times
+\((\log p)/N^2\), and the other local discrepancies are
+nonnegative. The factor \([K_v:\Q_p]/[K:\Q]\) is fixed.
+Use the row bound and \eqref{eq:amplify} to obtain
+\eqref{eq:cost}.
+\end{proof}
+
+\section{Large external translation order}
+
+We now prove Theorem~\ref{thm:main}. Take
+\[
+                R=A_0 X\ge2,\qquad J=\lceil\log_p R\rceil,
+                              \qquad j=J+1,
+\]
+where \(A_0\) will be a sufficiently large fixed constant.
+In this section assume \(a\ge j\) and put
+\[
+                        m=n+a-j,\qquad
+                             \ZZz=[p^j]O+T .
+\]
+Here addition of a subgroup means the union of all its translates
+of the first set. Within each original fibre modulo \(E[p^\infty]\),
+multiplication followed by addition of \(T\) again gives a full
+coset of \(T\). Distinct fibres stay distinct. Consequently
+\[
+                N_0=D,\quad b_L=p^{\min(L,e)},\quad
+                   N_0\htc(\ZZz)=p^{2j}\mu .
+\]
+For sets of equal-height points we write \(\htc(\ZZz)\)
+for their common height.
+
+By \eqref{eq:phi}, every \(g\in G_m\) satisfies
+\([p^e][p^j]u_g=[p^j]\varphi(g)=0\).
+Consequently
+\[
+             g\ZZz=\ZZz+F_1(g),\qquad
+             F_1(g)=[p^j]u_g\bmod T\in E[p^e]/T .
+\]
+The map \(F_1\) is a homomorphism on \(\Gamma_m\), since
+\(m\ge n\ge e\). By Lemma~\ref{lem:origin} with \(h=0\),
+\(\ZZz-V_w\) is stable under \(I_w^{(m-1)+}\), and
+\[
+               [p^e](\ZZz-V_w)=[p^j]Y-[p^e]V_w
+\]
+with the last term fixed by this inertia group.
+
+Apply Lemma~\ref{lem:large} to \(Y\) with \(i=a-j+1\).
+Thus \(l=m+1\), and at a proportion at least \(\beta\) of the
+places every affine \(I_w^{m+}\)-orbit has length at least
+\(p^{j-1}\ge R\). The extra level in the choice \(j=J+1\)
+puts this lower bound at the right endpoint of the required
+integration interval. Multiplication by \(p^j\) carries the
+affine action on \(Y\) to the ordinary one on \([p^j]Y\)
+since \([p^j]\varphi\) vanishes on \(\Gamma_m\).
+This map and every subsequent multiplication by \(p\) are
+injective on \(Y\). The same orbit bound therefore holds on
+\([p^L](\ZZz-V_w)\) for every \(L\ge0\), by projecting once
+more by \([p^e]\) and using \(I_w^{m+}\subseteq I_w^m\).
+
+Lemma~\ref{lem:contact} now yields
+\[
+                        R-1\ll_v X+R p^{2j}\mu .
+\]
+Choosing \(A_0\) large enough to absorb the first term and using
+\(p^j<p^2 R\), we get
+\begin{equation}\label{eq:large}
+                                 \mu\gg_v X^{-2}.
+\end{equation}
+The passage to \(Y\) was used only to detect many distinct
+images of the actual points of \(\ZZz-V_w\).
+
+\section{Small translation order at a deep level}
+
+Assume \(a<j\) and \(n\ge J+\max(J,s)\). Set
+\[
+            m=n-J,\qquad h=\min(e,J),\qquad u=e-h .
+\]
+Then \(m\ge u\) by \eqref{eq:e}. Recall that \(G_m\) preserves
+\(T_h\) and fixes \(C_h=E[p^e]/T_h\) pointwise.
+By \eqref{eq:phi} we have \([p^a]u_g\in E[p^e]\) for \(g\in G_n\).
+Its reduction modulo \(T_h\) gives a homomorphism
+\[
+                        F_1:\Gamma_n\longrightarrow C_h .
+\]
+
+\paragraph{Extension through \(J\) levels.}
+There exists a homomorphism \(F_*:\Gamma_m\to C_h\) whose
+restriction to \(\Gamma_n\) equals \([p^J]F_1\).
+When \(u=0\) take the zero map. Otherwise \(F_1\) factors through
+\(\Gamma_n/\Gamma_{n+u}\), since the \(p^u\)-th powers fill
+\(\Gamma_{n+u}\). By Proposition~\ref{prop:levels}(i) the same
+additive coordinates modulo \(p^u\) are available at levels \(n\)
+and \(m\). Apply the linear map defining \(F_1\) at level \(n\)
+to the coordinates at level \(m\). The transition rule proves
+the desired restriction. This is the extension argument of
+\cite[Lemma~4.1]{Goel} in a quotient where the target has exponent
+at most \(p^m\), so the two coordinate systems already work with
+the same modulus.
+
+\paragraph{A single global set.}
+Define
+\[
+          V=[p^{a+J}]O+T_h,\qquad
+          \ZZz=\bigcup_{g\in G_m}\bigl(gV-F_*(g)\bigr).
+\]
+Use any lift to \(E[p^e]\) of the value of \(F_*\).
+Every set being translated is stable under \(T_h\), so this
+choice has no effect. Equivalently one takes the affine action
+modulo \(T_h\) and then the full inverse image. That action is
+well defined since \(G_m\) fixes \(C_h\). The extension rule
+shows that \(G_n\) preserves \(V\) for this action. Thus at most
+\(p^{bJ}\) translates are used. Each of the \(D/p^e\) fibres
+modulo \(E[p^\infty]\) becomes one coset of \(T_h\), which has
+order \(p^{e+h}\). Consequently
+\begin{equation}\label{eq:smallcount}
+ \begin{aligned}
+       N_0&=|\ZZz|\le D p^{bJ+h}\le Dp^{(b+1)J},\\
+       N_0\htc(\ZZz)&\le p^{(b+1)J+2(a+J)}\mu
+                                      \ll_v R^{b+5}\mu .
+ \end{aligned}
+\end{equation}
+
+For every \(g\in G_m\) choose a representative \(U_g\in E[p^e]\)
+of \(F_*(g)\). The maps \(x\mapsto gx-U_g\) permute \(\ZZz\),
+since they act on its quotient by \(T_h\) and preserve the full
+fibres. Together with translations by \(T_h\) they generate
+a transitive permutation group, by transitivity of \(H\) on
+\(O\). Each map preserves the equivalence relation
+\([p^L]x=[p^L]y\). All nonempty fibres of this multiplication on
+\(\ZZz\) therefore have the same size, even after any mergers
+between different translates.
+
+\paragraph{Local comparison.}
+At each \(w\) take \(V_w\) from Lemma~\ref{lem:origin} for
+\(F_*\). For \(\sigma\in I_w^{(m-1)+}\) we have equality of sets
+\[
+       \sigma(\ZZz-V_w)
+           =(\sigma\ZZz-F_*(\sigma))-V_w=\ZZz-V_w ,
+\]
+since the two translations in the first equality differ by
+an element of \(T_h\).
+
+By minimality of \(n\), the image of the stabilizer of
+\(\pi O\) in \(\Gamma_{n-1}/\Gamma_n\) is a proper subspace.
+By Proposition~\ref{prop:levels}(iii) at a proportion at least
+\(\beta\) of the places, \(D_w(n-1)\) has an element moving
+\(\pi O\). Since \(D_w(m)\) is the local Cartan unit group,
+\(D_w(n-1)\) consists of its \(p^{J-1}\)-th powers.
+Thus we can choose \(\tau\in I_w^m\) such that
+\(\tau^{p^{J-1}}\) moves \(\pi O\) and \(\tau^{p^J}\) preserves it.
+The same assertions hold on every \(G_m\)-translate of
+\(\pi O\). Indeed \(G_m/G_n\) is abelian, since \(m\ge J\),
+and \(G_n\) fixes every such translate as a set by normality.
+This is the last-level argument of \cite[Lemma~3.1]{Goel}.
+
+The translates in question are \(H\)-orbits modulo torsion,
+so any two unequal ones are disjoint. The first \(p^J\) powers
+of \(\tau\) therefore give \(p^J\) distinct class sets starting
+from each one. Passage to \(\pi\) removes the auxiliary
+translations and multiplication by any nonzero integer is injective
+there. It follows that every point of \([p^L](\ZZz-V_w)\) has
+at least \(p^J\ge R\) distinct images under \(I_w^m\), for every
+\(L\ge0\). This verifies both hypotheses of
+Lemma~\ref{lem:contact}. Together with \eqref{eq:smallcount}
+it gives
+\[
+       R-1\ll_v X+(b+1)J\log p+R^{b+6}\mu .
+\]
+Since \(J\le 1+\log_p R\), we can fix \(A_0\) large enough
+to absorb the first two terms for all \(X\ge\log3\). Hence
+\begin{equation}\label{eq:small}
+                               \mu\gg_v X^{-b-5}.
+\end{equation}
+
+\section{The shallow level}
+
+It remains to consider \(a<j\) and \(n<J+\max(J,s)\).
+Thus \(e\le n\ll_v1+\log X\). We can afford to use the actual
+point set \(Y=[p^e]O\) in this case. Put
+\[
+       Y'=[p^a]Y,\qquad W_0=G_U Y',\qquad W=[p^n]W_0.
+\]
+The block \(Y'\) is stable under the ordinary action of \(G_n\)
+and has size \(D/p^e\). By Proposition~\ref{prop:levels}(iv),
+\[
+                  d'=|W|\le |W_0|\ll_v p^{bn}D/p^e .
+\]
+All subsequent multiplications by powers of \(p\) are injective
+on \(W\). Indeed if \(x,y\in W_0\) have difference
+\(T'\in E[p^\infty]\), then \(Hx=Hy+T'\). Both orbits are
+stable under \(G_n\), since \(G_n\) is normal. For every
+\(g\in G_n\), the translation \(gT'-T'\) preserves \(Hy\),
+which has no nonzero internal \(p\)-primary translations.
+Hence \(G_n\) fixes \(T'\), which gives \([p^n]T'=0\) by the
+central scalar \(\zeta_n\). This also treats pairs that become
+equal after any further multiplication. Thus the constant-size
+window of \cite[\S6.1]{Goel} can start after this single
+multiplication.
+
+Let \(\phi\in G_K\) induce on \(U\) the central Frobenius power
+of Proposition~\ref{prop:levels}(iv). For \(t\ge2\) use the levels
+\[
+              W_i=[p^{\ell i}]\phi^{-i}W
+                         \quad(0\le i<t).
+\]
+The choice of lift of \(\phi\) is immaterial because \(G_U\)
+is normal and \(W\) is one \(G_U\)-orbit. Each level has size
+\(d'\) and their positive heights are distinct. At a given \(w\)
+take the local lift of Frobenius in place of \(\phi\).
+
+We recall the row comparison, using residue discs. If a residue
+disc contains \(r_0\) points of \(W\), the absolute ramification
+index of each point is at most \(r_0\). Indeed local inertia lies
+in \(G_U\), while \(K_v/\Q_p\) is unramified. For \(x,y\) in
+that disc and \(i<j'\), the points
+\[
+                         x,\quad
+                  [p^{\ell(j'-i)}]\phi^{-(j'-i)}y
+\]
+have the same reduction and each has ramification index at most
+\(r_0\). Compare each with a common unramified lift to obtain
+contact at least \(1/r_0\). Applying \(\phi^{-i}\) preserves
+contact, then the \(\ell i\) common multiplications by \(p\)
+give depth at least \((i+1)/r_0\), by the formal-group inequality
+used in Lemma~\ref{lem:contact}. Summing over the \(r_0^2\)
+pairs and then over the discs gives at least \(d'(i+1)\)
+between the two levels. In particular this argument does not
+assume that the coordinates of points of \(W\) are unramified.
+
+Counting both orders and dividing by \(td'\), we get
+\[
+   \frac2t\sum_{0\le i<j'<t}(i+1)=\frac{t^2-1}{3}
+\]
+as a lower bound for the average row contact. The maximum height
+is at most \(p^{2(e+a+n+\ell t)}\htc(P)\), with \(P\) taken
+after the initial removal of full fibres. The global inequality
+used in Lemma~\ref{lem:contact} gives
+\[
+  \frac{t^2-1}3\le C_v\left(
+       \log(2td')+t p^{bn+e+2a+2n+2\ell t}\mu\right).
+\]
+Take \(t=\lceil A_1\sqrt X\rceil\) with \(A_1\) a sufficiently
+large fixed constant. Indeed
+\(\log(2td')\ll_v X+\log A_1\) for \(A_1\ge2\).
+Since \(a,e,n=O_v(1+\log X)\), this yields
+\[
+                          \mu\gg_v \exp(-C'_v\sqrt X).
+\]
+Together with \eqref{eq:large} and \eqref{eq:small} this proves
+Theorem~\ref{thm:main}. Proposition~\ref{prop:levels} supplies a
+fixed suitable place for the pure torsion field under the hypothesis
+of Corollary~\ref{cor:pure}, completing its proof.
+
+\begin{remark}
+The logarithm in the global discrepancy bound determines the
+size of \(R\) in the two deep cases and the length of the final
+Frobenius window. The removal of the \(p\)-part from
+\eqref{eq:main} does not give the endpoint \(c_v/D\).
+The local change of origin in Lemma~\ref{lem:origin} used that
+the entire joint inertia image projects isomorphically to its
+matrix component. A homomorphism on an additional abelian kernel
+need not be obtained by pairing with a vector of the Tate module.
+\end{remark}
+
+\begin{thebibliography}{9}\small
+\bibitem{BP}
+M. Baker and C. Petsche,
+\href{https://arxiv.org/abs/math/0507228}{Global discrepancy and
+small points on elliptic curves},
+\emph{Int. Math. Res. Not.} 2005 (61), 3791--3834.
+\bibitem{Elkies}
+N. D. Elkies,
+\href{https://www.numdam.org/item/CM_1989__72_2_165_0.pdf}{Supersingular
+primes for elliptic curves over real number fields},
+\emph{Compositio Math.} \textbf{72} (1989), 165--172.
+\bibitem{Goel}
+D. Goel,
+\href{https://hexagonmath.org/pdf/2612.04115v2}{David's relative
+Lehmer conjecture holds up to epsilon for elliptic curves over the
+rationals}, Hexagon 2612.04115v2 (2026), preprint.
+\bibitem{H}
+P. Habegger,
+\href{https://arxiv.org/abs/1109.5859}{Small height and infinite
+nonabelian extensions},
+\emph{Duke Math. J.} \textbf{162} (2013), 2027--2076.
+\bibitem{Lombardo}
+D. Lombardo,
+\href{https://msp.org/ant/2015/9-10/ant-v9-n10-p06-s.pdf}{Bounds for
+Serre's open image theorem for elliptic curves over number fields},
+\emph{Algebra Number Theory} \textbf{9} (2015), 2347--2395.
+\bibitem{R}
+N. Ratazzi,
+\href{https://arxiv.org/abs/math/0402224}{Th\'eor\`eme de
+Dobrowolski--Laurent pour les extensions ab\'eliennes sur une courbe
+elliptique \`a multiplication complexe},
+\emph{Int. Math. Res. Not.} 2004 (58), 3121--3152.
+\bibitem{Serre}
+J.-P. Serre, \emph{Local Fields}, Graduate Texts in Mathematics
+67, Springer, 1979.
+\bibitem{Sharifi}
+R. Sharifi,
+\href{https://www.math.ucla.edu/~sharifi/notes/algnum-ch09.html}{Algebraic
+number theory}, Chapter 9, Local class field theory, \S\S9.6--9.7.
+\bibitem{Silverman}
+J. H. Silverman, \emph{The Arithmetic of Elliptic Curves},
+second edition, Graduate Texts in Mathematics 106, Springer, 2009.
+\end{thebibliography}
+\end{document}

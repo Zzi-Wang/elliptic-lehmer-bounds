@@ -1,0 +1,996 @@
+\documentclass[11pt]{article}
+\usepackage{elliptic}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\allv}{\mathcal V}
+\newcommand{\energy}{\mathcal E}
+\newcommand{\transport}{\mathcal K}
+\newcommand{\Gammafield}{\mathcal F}
+\newcommand{\localorbit}{\mathcal Z}
+\newcommand{\finalorbit}{\mathcal X}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Id}{\operatorname{Id}}
+\runningtitle{E}{Transport over a torsion field}
+\begin{document}
+\header{Quadratic transport over a torsion field}
+{Quadratic transport over a torsion field}
+\begin{lead}
+We give a sufficient condition for an inverse-degree elliptic height
+bound over a torsion field. The input is quadratic transport on
+one relative orbit at the archimedean places and on the circles of
+multiplicative reduction. A weighted inequality controls the height
+of an evaluation space and the finite-place contacts between distinct
+relative orbits. At a supersingular place we retain the orbit labels
+through the local translations and the actual degree drops. A scalar
+normalization ensures that sufficiently many of the surviving contacts
+are between distinct orbits. We use the local group calculations
+specified in Section~\ref{sec:local}.
+\end{lead}
+
+\section{The criterion}
+
+Let \(K\) be a number field and let \(E/K\) be an elliptic curve.
+We use the absolute canonical height \(\htc\) for the divisor of
+the origin. Write \(G_L=\Gal(\overline K/L)\) for intermediate
+fields \(L\). For a Galois extension
+\(\Gammafield/K\) containing \(E_{\tors}\), put
+\[
+       H=G_{\Gammafield},\qquad S=HP,\qquad
+       D=|S|=[\Gammafield(P):\Gammafield],\qquad \mu=D\htc(P).
+\]
+Here \(P\in E(\overline K)\) has infinite order. All calculations of
+local heights take place in finite extensions splitting the data,
+with \(E\) semistable and with all multiplicative reduction split.
+Use absolute local weights \(n_w=[L_w:\Q_{w|_{\Q}}]/[L:\Q]\).
+Write \(\allv\) for the archimedean and multiplicative places.
+The corresponding space \(X_w\) is the area-one flat complex torus
+or the Tate circle \(\R/\Z\) of circumference one. On a circle
+use the retraction of points to the skeleton. Let \(\omega_w\)
+be Haar probability and let \(\nu_{S,w}\) be the uniform probability
+on the labels of \(S\), retaining multiplicities after retraction.
+Set
+\begin{equation}\label{eq:K}
+        K_H=\transport(S)=D\sum_{w\in\allv}n_w
+                W_2^2(\nu_{S,w},\omega_w).
+\end{equation}
+The square of the Wasserstein distance is the infimum of the mean
+squared distance over couplings. The same list \(S\) is used at every
+place over \(K\), including all its extensions in the splitting
+field. Thus \(\transport(S)\) is unchanged by further extension,
+by a simultaneous \(G_K\)-conjugation, or by a common torsion
+translation.
+
+\begin{theorem}\label{thm:main}
+Suppose that \(\Gammafield\) and one place \(v\mid p\ge5\) satisfy
+the hypotheses of Section~\ref{sec:local}. Then
+\begin{equation}\label{eq:endpoint}
+      \boxed{\displaystyle
+               \log^+(1/\mu)\le C_{E,K,v}(1+K_H).}
+\end{equation}
+In particular this holds for \(\Gammafield=K(E_{\tors})\) if
+\(E/K\) has infinitely many places of good supersingular reduction,
+including the case of complex multiplication. It also holds for
+\(\Gammafield=K^{\rm ab}(E_{\tors})\) in the non-CM case under
+the joint Cartan hypothesis there. For \(K=\Q\) the two fields agree.
+\end{theorem}
+
+Bounded \(K_H\) on a family gives
+\(\htc(P)\gg 1/[\Gammafield(P):\Gammafield]\) on that family.
+There is no bound on the \(p\)-part of the degree in this assertion.
+We do not prove that \(K_H\) stays bounded on every sequence with
+\(\mu\to0\).
+
+\section{A weighted inequality for entire orbits}\label{sec:global}
+
+The estimates of this section use only normality of \(H\) and the
+fact that \(H\) fixes torsion. Write \(g_w\) for the mean-zero
+N\'eron kernel at infinity. On a circle put
+\(g_w(t)=\tfrac12\ell_w B_2(\{t\})\), with
+\(\ell_w=\log^+|j_E|_w\) and \(B_2(t)=t^2-t+1/6\).
+At a finite place write \(\lambda_w=\iota_w+g_w\), where
+\(\iota_w\ge0\) is the intersection term including the logarithm
+of the underlying prime, and the skeleton term is zero at good
+reduction. These normalizations give
+\(\sum_w n_w\lambda_w(x)=\htc(x)\) for \(x\ne O\)
+\cite[\S\S2--3]{BP}. Set
+\[
+   I_w(\xi,\eta)=\iint g_w(x-y)\dd\xi(x)\dd\eta(y),\qquad
+   \energy(\xi,\eta)=\sum_{w\in\allv}n_w I_w(\xi_w,\eta_w).
+\]
+Use a single argument for a quadratic form. All these forms are
+positive semidefinite on measures of finite energy, by the Fourier
+identity \(-\Delta g_w=c_w(\delta_0-\omega_w)\), with
+\(c_w=2\pi\) or \(\ell_w\).
+
+For a positive divisor \(Z=\sum_x c_x[x]\) of mass \(M<A\), use
+\[
+ H_Z=\sum_x c_x\htc(x),\qquad T_Z=\sum_xc_xx,\qquad
+           \nu_{Z,w}=\sum_x c_x\delta_{x_w}.
+\]
+The sum \(T_Z\) is taken in the real height space modulo torsion.
+Unlike \(\nu_{S,w}\) in \eqref{eq:K}, the last measure has mass \(M\).
+Put
+\begin{equation}\label{eq:f}
+ \begin{aligned}
+    f_A(Z)&=(A-M)H_Z+\htc(T_Z)+
+                \sum_{w\in\allv}n_w G_{w,A-M}(\nu_{Z,w}),\\
+    G_{w,b}(\nu)&=\sup_{\rho\ge0,\ |\rho|=b}
+                           \bigl(-I_w(\nu,\rho)-I_w(\rho)/2\bigr).
+ \end{aligned}
+\end{equation}
+In particular \(f_A(Z)\ge0\), by testing with \(b\omega_w\).
+The evaluation-space formula in \cite[Theorem~1]{Divisor} identifies
+this with the limit of \(n^{-2}\) times the Pl\"ucker height of
+the span of the first \(\lfloor nc_x\rfloor\) Taylor rows at each
+\(x\), in degree \(\lfloor nA\rfloor\) and in the bases specified
+there. Over \(K\) use a \(K\)-rational pencil instead of a
+\(\Q\)-rational one in that construction. The exterior vector is
+nonzero for all large \(n\), by positive residual degree. The
+inequality below can also be read directly with definition
+\eqref{eq:f}.
+
+For disjoint finite sets define
+\[
+       C(X,Y)=\sum_{w\ {\rm finite}}n_w
+                       \sum_{x\in X,\ y\in Y}\iota_w(x-y).
+\]
+It counts each pair once.
+
+\begin{prop}\label{prop:blocks}
+Take distinct complete \(H\)-orbits
+\(X_i=[m_i]\sigma_i S+T_i\), where \(m_i\ne0\) is an integer,
+\(\sigma_i\in G_K\) and \(T_i\) is torsion. Put \(d_i=|X_i|\)
+and take the divisor \(Z\) giving each point in \(X_i\) weight
+\(a_i>0\). For \(A>M=\sum_i a_i d_i\) one has
+\begin{equation}\label{eq:blocks}
+  f_A(Z)+\sum_{i<j}a_i a_j C(X_i,X_j)
+      \le A H_Z+C_{E,K}K_H\sum_i a_i^2d_i
+                          \left(1+\log\frac{A m_i^2}{a_i D}\right).
+\end{equation}
+Here \(H_Z=\htc(P)\sum_i a_i d_i m_i^2\). The logarithm is
+nonnegative since \(D/d_i\le m_i^2\).
+\end{prop}
+
+\subsection{A local smoothing estimate}
+
+For clarity we give the analytic input to the proof. It is the mixed
+energy estimate of \cite[\S3]{Transport}. Represent an optimal
+coupling at a complex place by a probability on pairs \(a=(x,y)\)
+with \(x\sim\nu_{S,w},\ y\sim\omega_w\). Put \(s_a=d(x,y)\)
+and \(W^2=\mathbb E s_a^2\). Replace the point \(x\) by the image
+of a uniform planar disk of radius \(\delta s_a\) centered at a
+lift of \(x\), and take the mixture \(\zeta_\delta\) over the
+coupling. The radii are positive almost surely. At a circle use
+\(\zeta_\delta=\nu_{S,w}\). For a fixed small \(\delta_0>0\)
+and \(0<\delta\le\delta_0\) we have
+\begin{equation}\label{eq:smooth}
+       D\,\energy(\zeta_\delta,\nu_S)
+          \le C_{E,K}K_H(1+\log(\delta_0/\delta)).
+\end{equation}
+In addition, the weighted mean of the squared radii at infinity is
+at most \(\delta^2 K_H/D\).
+
+Indeed for smooth \(f\) on the torus and the disk probability
+\(\sigma_{x,\delta s_a}\), integration along line segments gives
+\[
+  \left|\int f\dd\sigma_{x,\delta s_a}-f(y)\right|
+          \le C_{E,K}s_a\,\mathcal M(|\nabla f|)(y)
+                             \qquad (\delta=\delta_0),
+\]
+where \(\mathcal M\) is the centered maximal operator. At parameter
+\(t\) the disk along the segments has radius \(t\delta_0s_a\)
+and lies within \(t(1+\delta_0)s_a\) of \(y\). The area ratio and
+the multiplicity in the torus are bounded. The \(L^2\) maximal
+inequality and Cauchy--Schwarz show that the integral of \(f\)
+against \(\zeta_{\delta_0}-\omega_w\) is bounded in absolute value
+by \(C_{E,K} W\|\nabla f\|_2\). Fourier duality thus gives
+\(I_w(\zeta_{\delta_0})\ll_{E,K} W^2\). On a circle the same proof
+uses a shortest arc and gives \(I_w(\nu_{S,w})\ll\ell_w W^2\).
+
+For an embedded disk of radius \(r\), convolution at the origin of
+the disk translates satisfies
+\[
+    g*\sigma_{0,r}(z)=g(z)+\pi r^2/4-h_r(d(z,0)),\qquad
+    h_r(t)=
+    \begin{cases}
+     \log(r/t)-\tfrac12(1-t^2/r^2),&0<t<r,\\
+     0,&t\ge r .
+    \end{cases}
+\]
+This follows by comparing Laplacians and means. For arbitrary radii,
+including those obtained after a multiplication, we have
+\begin{equation}\label{eq:disk}
+                 g*\sigma_{0,r}(z)\le g(z)+\pi r^2/4
+\end{equation}
+by superharmonicity of \(g(z+w)-\pi|w|^2/2\) on the plane.
+Choose \(\delta_0\) small enough that eight times the largest
+original radius is below the injectivity radius. The potential of
+the difference of the small and large disk probabilities of one
+label is constant off the larger disk and has oscillation at most
+\(\log(\delta_0/\delta)\). Two such differences have mixed energy
+zero for disjoint larger disks and absolute mixed energy at most
+twice that logarithm otherwise. For fixed \(a\), another intersecting
+disk with \(s_{a'}\le s_a\) has its starting point \(y'\) within
+\((1+2\delta_0)s_a\) of \(x\), a condition of mass \(O_{E,K}(s_a^2)\).
+Integration in the two orders and the energy seminorm give
+\[
+           I_w(\zeta_\delta)\ll_{E,K}
+                             W^2(1+\log(\delta_0/\delta)).
+\]
+
+To remove the second smoothing, take two independent labels \(a,a'\)
+and write \(r=\delta s_a,\ s=\delta s_{a'}\) and \(u=d(x,x')\).
+The additional term is bounded above by the average of
+\(h_s(d(z,x'))\) on the disk at \(x\) of radius \(r\).
+If \(r\ge s\), this average is at most \(s^2/(4r^2)\) and is
+zero for disjoint disks. If \(r<s\), it is bounded by
+\[
+       C\mathbf1_{\{u\le2s\}}+\log^+(s/\max(r,u)).
+\]
+For \(u\ge2r\) use the distance lower bound \(u/2\), and for
+\(u<2r\) center the decreasing logarithm on the disk to bound its
+mean. The indicator contributes \(O_{E,K}(W^2)\) by the same
+starting-point count. With \(a'\) fixed, the event
+\(\max(r,u)<e^{-t}s\) forces \(y\) to lie within
+\((1+\delta)e^{-t}s_{a'}\) of \(x'\), a set of mass
+\(O_{E,K}(e^{-2t}s_{a'}^2)\). Integrating proves \eqref{eq:smooth}.
+The logarithms of the positive radii are integrable since the label
+set is finite and each conditional starting distribution has bounded
+density.
+
+\subsection{Proof of the weighted inequality}
+
+\begin{proof}[Proof of Proposition~\ref{prop:blocks}]
+Let \(r_i=D/d_i\) and \(\alpha_i=r_i/m_i^2\). Equal fiber sizes
+follow from transitivity. For \(S_i^0=\sigma_i S\) let \(\nu_i\)
+be its empirical probabilities. At each place let \(\Pi_i\) be
+averaging over \(E[m_i]\), using the images with multiplicity on
+the circle. This is a self-adjoint projection for the energy.
+The Fourier coefficients of the kernel at \(m_i\) times a nonzero
+frequency are \(m_i^{-2}\) times the original coefficients. Hence
+\[
+       \energy([m_i]_*\zeta)=m_i^2\energy(\Pi_i\zeta),\qquad
+             \energy(\Pi_i\zeta)=\energy(\zeta,\Pi_i\zeta).
+\]
+The completed fiber \(F_i=[m_i]^{-1}([m_i]S_i^0)\) has size
+\(D/\alpha_i\), and
+\[
+    \Pi_i\nu_i=\alpha_i\nu_i+(1-\alpha_i)\nu_{F_i\setminus S_i^0}.
+\]
+Omit the second term when the complement is empty. If it is
+nonempty, each fiber has \(r_i\) points in \(S_i^0\) and
+\(m_i^2-r_i\) in the complement. Their empirical distributions in
+the real height space agree. Put
+\[
+    V_S=\htc(P)-\htc\Big(D^{-1}\sum_{x\in S}x\Big).
+\]
+The mean height of a difference between these two sets is \(2V_S\).
+All differences are nonzero. Dropping the finite intersection
+terms therefore gives
+\(\energy(\nu_i,\nu_{F_i\setminus S_i^0})\le2V_S\).
+
+Smooth \(S_i^0\) as in \eqref{eq:smooth}, with
+\[
+        \delta_i^2=\delta_0^2\frac{a_iD}{A m_i^2}
+                       =\delta_0^2\alpha_i\frac{a_i d_i}{A},
+\]
+and denote the resulting measures by \(\zeta_i\). Let \(\beta_i\)
+be their pushforward under \([m_i]\) followed by translation by
+\(T_i\). In \(\energy(\zeta_i,\Pi_i\zeta_i)\), remove the smoothing
+on the second argument by \eqref{eq:disk}. Split the result by
+the completed-fiber identity, then remove the first smoothing only
+in the term involving the complement. It follows that
+\begin{equation}\label{eq:self}
+\begin{aligned}
+ d_i\energy(\beta_i)
+ &\le C_{E,K}K_H
+       \big(1+\log(\delta_0/\delta_i)+\delta_i^2/\alpha_i\big)\\
+ &\qquad +2d_i m_i^2(1-\alpha_i)V_S .
+\end{aligned}
+\end{equation}
+Here \(d_i m_i^2=D/\alpha_i\). On each label of \(X_i\) the
+final radius is a mixture over its original preimages. The global
+mean squared radius at infinity is at most
+\[
+              B_i=m_i^2\delta_i^2 K_H/D
+                                    =\delta_0^2 a_i K_H/A .
+\]
+
+Let \(z_i\) be the mean of \(X_i\) in the height space, and write
+\(h_i=m_i^2\htc(P)\). For \(i\ne j\), disjointness and
+\eqref{eq:disk} give
+\[
+ \energy(\beta_i,\beta_j)\le h_i+h_j-2\langle z_i,z_j\rangle
+             -\frac{C(X_i,X_j)}{d_i d_j}+\tfrac\pi4(B_i+B_j).
+\]
+For \(\beta=\sum_i a_i d_i\beta_i\), applying \eqref{eq:disk}
+against a test measure of mass \(A-M\) and completing the square
+gives
+\[
+   \sum_{w\in\allv} n_wG_{w,A-M}(\nu_{Z,w})
+       \le \tfrac12\energy(\beta)+
+                       \tfrac\pi4(A-M)\sum_i a_i d_i B_i.
+\]
+All the terms from the final radii are bounded by
+\(C A\sum_i a_i d_i B_i\ll K_H\sum_i a_i^2d_i\).
+The sum of the mixed height terms over unordered pairs is
+\[
+     M H_Z-\htc(T_Z)-\sum_i a_i^2d_i^2 m_i^2 V_S.
+\]
+Adding the diagonal contributions from \eqref{eq:self} leaves
+\(-D V_S\sum_i a_i^2 d_i\) from the last sum. This is nonpositive.
+Substitution in \eqref{eq:f} proves \eqref{eq:blocks}.
+\end{proof}
+
+In particular let \(\finalorbit\) be a union of such orbits with
+one common multiplier \(p^l\), and use unit weights. For
+\(N=|\finalorbit|\) and \(\Theta=Np^{2l}/D\ge1\),
+\begin{equation}\label{eq:uniform}
+ \frac{f_{2N}(\finalorbit)}N+
+     \frac1N\sum_{i<j} C(X_i,X_j)
+       \le 2\Theta\mu+C_{E,K}K_H(1+\log(2\Theta)).
+\end{equation}
+This is an estimate for contacts \emph{between distinct final
+\(H\)-orbits}. It does not bound all contacts within one orbit by
+the same expression.
+
+\begin{remark}
+If \(S\) is stable under every translation in \(E[q]\), it is the
+full fiber over \([q]S\). Then \(D\) decreases by \(q^2\) and
+both \(\mu\) and \(K_H\) are unchanged. For transport, pushing a
+coupling forward multiplies squared distances by at most \(q^2\).
+In reverse, lift a shortest displacement in an optimal coupling
+by dividing it by \(q\), starting at a uniform preimage of its
+Haar endpoint. The lifted Haar marginal is still Haar, and the
+atomic marginal is the full fiber with uniform weights. On the
+circle the \(q\) preimages have equal geometric multiplicities.
+This proves both inequalities for the asserted equality of costs.
+\end{remark}
+
+\section{Local inputs}\label{sec:local}
+
+We specify the finite and local group facts used in the rest of the
+proof. They are the filtration, detection, and Cartan statements of
+\cite[\S2, Proposition~3]{Cartan}. We include their required content to distinguish
+the hypotheses on the two fields. Take a place \(v\mid p\ge5\)
+of good supersingular reduction with \(K_v/\Q_p\) unramified.
+Use upper numbering for inertia and give \(p\) valuation one.
+Write \(\Gamma=G_K/H\).
+
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item There are closed normal subgroups
+  \(\Gamma_l\) for \(l\ge s\ge1\), decreasing to the identity,
+  with preimages \(G_l\le G_K\). They act trivially on torsion of
+  order prime to \(p\) and by matrices congruent to the identity
+  modulo \(p^l\) on the Tate module at \(p\). The group \(\Gamma_l\)
+  is pro-\(p\), and its \(p^a\)-th powers fill \(\Gamma_{l+a}\).
+  The indices are \([\Gamma_l:\Gamma_{l+a}]=p^{ba}\) for a fixed
+  \(b\). For \(u\le l\) the additive coordinates identify
+  \(\Gamma_l/\Gamma_{l+u}\) with a fixed free rank \(b\) lattice
+  modulo \(p^u\). Passing from level \(n\) to \(m\le n\) in
+  those coordinates multiplies an element of \(\Gamma_n\) by
+  \(p^{n-m}\) when \(u\le m\).
+
+\item At each extension \(w\) of \(v\), the image of \(I_w^z\)
+  in \(\Gamma\) for \(l-1<z\le l\) is a single group \(D_w(l)\).
+  Its matrix projection is an isomorphism onto
+  \(1+p^l\mathcal O_w\), where \(\mathcal O_w\) is a nonsplit
+  Cartan lattice isomorphic to the ring of integers of the
+  unramified quadratic extension of \(\Q_p\). The lift in
+  \(D_w(l)\) of the scalar \((1+p^l)\Id\) is central in
+  \(\Gamma\). Its conjugates therefore give the same lift at all
+  places. The images of the \(D_w(l)\) span
+  \(\Gamma_l/\Gamma_{l+1}\), and conjugation on this quotient
+  depends only on the matrix modulo \(p\). Consequently a nonzero
+  linear quotient is detected at a proportion at least
+  \(\delta=1/|\GL_2(\F_p)|\) of the places. Proportions mean
+  Haar measure on \(G_K\) pushed to the extensions of \(v\).
+
+\item There is a Galois subfield \(U\subseteq\Gammafield\) over
+  \(K\), unramified at \(v\), such that \(G_l\subseteq G_U\)
+  and \([G_U:G_l]\ll_{E,K,v}p^{bl}\). A fixed power of arithmetic
+  Frobenius acts centrally on \(U\) and as multiplication by
+  \(p^\ell\) on the special fiber, for some integer \(\ell\ge1\).
+  Write \(\phi\) for its action on \(U\).
+\end{enumerate}
+
+For \(\Gammafield=K^{\rm ab}(E_{\tors})\) in the non-CM case one
+uses the full mod-\(p\) matrix image and the joint Cartan condition
+of \cite{Cartan}. The projection in (ii) must retain the abelian
+coordinate as well. In particular (ii) holds for \(K_v=\Q_p\)
+with full mod-\(p\) image. For \(\Gammafield=K(E_{\tors})\)
+one uses just the matrix coordinates. At sufficiently large
+supersingular places the pure tower satisfies (i)--(iii), as
+explained in \cite[Corollary~2 and Proposition~3]{Cartan}. In that setting \(b=4\) without CM
+and \(b=2\) with CM. In the latter case \(D_w(l)=\Gamma_l\),
+so the detection proportion is one. These two choices use their
+own \(H\), \(S\), \(D\), and \(K_H\) throughout.
+
+We also use the integrated displacement estimate of
+\cite[Lemma~2.1]{Goel}, in the point and coefficient forms of
+\cite[\S4, Lemma~6]{Cartan}. For a fixed point \(x\) and a local partner \(x'\),
+the normalized formal contact \(i_w\), zero for distinct
+reductions, satisfies
+\begin{equation}\label{eq:integral}
+        i_w(x,x')\ge\int_{m-1}^m
+              \frac{\mathbf1_{\{x'\in I_w^z x\}}}{|I_w^z x|}\dd z .
+\end{equation}
+One applies the displacement estimate to a formal parameter after
+subtracting an unramified lift of the reduction. For an integral
+coefficient \(a\) with \(|I_w^z a|\le h\) throughout
+\(m-1<z\le m\), it gives
+\(\operatorname{val}_w(\tau a-a)\ge1/h\) for \(\tau\in I_w^m\).
+For \(m=1\) one starts at positive lower endpoints and takes
+their limit. The height-two formal group gives
+\begin{equation}\label{eq:growth}
+             i_w([p]x,[p]x')\ge\min(p^2 u,1+u),
+                         \qquad u=i_w(x,x') .
+\end{equation}
+Indeed the terms of degrees below \(p^2\) in the multiplication
+series are divisible by \(p\), using the unramified base.
+
+\section{An integral restricted to distinct orbits}
+
+The following version of the local count keeps track of the
+labels required by \eqref{eq:uniform}. Write \(I_w^{(m-1)+}\)
+for the closure of the union of the groups \(I_w^z\) with \(z>m-1\).
+
+\begin{lemma}\label{lem:cross}
+Let \(\localorbit\) be a nonempty finite union of \(H\)-orbits.
+Suppose that the fibers of \([p^L]\) on \(\localorbit\) all have
+the same cardinality \(b_L\) for each \(L\ge0\). Given \(R\ge2\)
+choose \(L\) minimal with \(p^{2L}\ge R b_L\), and let
+\(\finalorbit=[p^L]\localorbit\), counting distinct points.
+At a place \(w\), suppose that some torsion point \(V_w\) has both
+of the following properties.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item The set \(\localorbit-V_w\) is stable under
+      \(I_w^{(m-1)+}\).
+\item For each \(z\in\localorbit\), the orbit of
+      \([p^L](z-V_w)\) under \(I_w^m\) meets at least \(R\)
+      different \(H\)-orbits.
+\end{enumerate}
+Then for each \(y\in\finalorbit\),
+\begin{equation}\label{eq:cross}
+                  \sum_{y'\in\finalorbit\setminus Hy}
+                                i_w(y,y')\ge R-1 .
+\end{equation}
+Furthermore \(R\le p^{2L}/b_L<p^2R\).
+\end{lemma}
+
+\begin{proof}
+The strict upper bound follows from minimality and
+\(b_{L-1}\le b_L\). The torsion translation gives a bijection on
+\(H\)-orbits and leaves all differences unchanged. Put \(x=z-V_w\)
+and for \(m-1<t\le m\) set
+\[
+       r_t=|I_w^t x|,\qquad r'_t=|I_w^t [p^L]x|.
+\]
+Then \(r_t\le b_L r'_t\). Normality of \(H\) implies that the
+second orbit meets each of its \(H\)-orbits in the same number
+of points. Indeed its acting group permutes those orbits and acts
+transitively on the points. By (b) at least
+\((1-1/R)r'_t\) points are outside the \(H\)-orbit of
+\([p^L]x\).
+
+For each final partner outside this orbit, choose one preimage
+whose visible time interval in \eqref{eq:integral} is longest.
+The intervals are nested because the groups decrease, so that
+preimage covers the whole interval of visibility of the partner
+up to endpoints. By \eqref{eq:growth} the final depth is at least
+\(\min(1,p^{2L}u)\) for initial depth \(u\).
+Apply concavity of this function on the unit integration interval
+and sum over the chosen preimages. The resulting lower bound is
+\[
+           \int_{m-1}^m(1-1/R)r'_t
+                      \min(1,p^{2L}/r_t)\dd t\ge R-1 .
+\]
+The last inequality uses \(r'_t\ge R\) and \(p^{2L}\ge R b_L\).
+Translating back proves \eqref{eq:cross}.
+\end{proof}
+
+If the hypotheses hold at a fixed positive proportion of the
+extensions of \(v\), the left side of \eqref{eq:uniform} is at
+least \(c_v(R-1)\). This includes the fixed absolute weight of
+\(v\), the factor \(\log p\), and division by two for unordered
+pairs. If the original set has \(N_0\) points with multiplier
+\(p^l\), the final one has \(N=N_0/b_L\) and
+\begin{equation}\label{eq:ratio}
+       \Theta=\frac{N_0p^{2l}}D\,\frac{p^{2L}}{b_L}
+                         <p^2 R\,\frac{N_0p^{2l}}D .
+\end{equation}
+Thus a bound on \(L\) itself is unnecessary.
+
+\section{Internal translations and a local origin}
+
+Let \(T_{\rm old}\) be the group of \(p\)-primary translations
+preserving \(S\). A translation carrying one point into \(S\)
+preserves all of \(S\), since \(H\) fixes torsion and acts
+transitively. Suppose its two elementary divisors are \(p^{e_1}\)
+and \(p^{e_2}\), with \(e_1\ge e_2\ge0\). Then it contains
+\(E[p^{e_2}]\). Replace \(P\) by \([p^{e_2}]P\) and update
+\(S,D\). By the full-fiber remark this preserves \(\mu,K_H\).
+The new internal group \(T\) is cyclic of order \(p^e\), with
+\(e=e_1-e_2\). Indeed every \(p\)-primary difference of the images
+comes from such a difference of the original points.
+
+Let \(\pi\) denote passage modulo all torsion. Take \(n\ge s\)
+minimal such that \(G_n\) preserves \(\pi S\) as a set. Such an
+\(n\) exists by compactness and the open stabilizer of the finite
+set. For \(g\in G_n\), matching one class and then taking its
+\(H\)-orbit shows that \(gS\) is a torsion translate of \(S\).
+Consequently \(G_n\) preserves \(T\). In particular
+\begin{equation}\label{eq:en}
+                                   e\le n .
+\end{equation}
+Otherwise a generator of \(T\), viewed as a primitive vector modulo
+\(p^e\), would have its line moved by \(1+p^n A\) for a suitable
+element of the local Cartan. Multiplication by an element of
+\(\F_{p^2}\) can send a nonzero vector outside its \(\F_p\)-line.
+
+The ambiguity of translation is the internal translation group.
+The prime-to-\(p\) part modulo this ambiguity gives a homomorphism
+of a pro-\(p\) group into finite prime-to-\(p\) torsion, hence
+vanishes. Thus the \(p\)-primary translation is a cocycle modulo
+\(T\). Multiplication by \(p^e\) gives an orbit with no internal
+\(p\)-primary differences, where the translation is uniquely
+defined. For this orbit use the central element \(\zeta_n\) lifting
+\((1+p^n)\Id\) from (ii). Subtract a torsion point whose
+\(p^n\)-multiple is the value of the cocycle at \(\zeta_n\).
+Lift this correction back through \([p^e]\) by a torsion point.
+For the translated orbit \(O\) and \(Y=[p^e]O\) we now have
+\begin{equation}\label{eq:phi}
+\begin{aligned}
+       gO&=O+u_g,\qquad u_g\in E[p^\infty]/T ,\\
+       gY&=Y+\varphi(g),\qquad
+               \varphi(g)=[p^e]u_g,\qquad \varphi(\zeta_n)=0
+                                      \qquad(g\in G_n).
+\end{aligned}
+\end{equation}
+Here and below translations used on \(O\) leave the original
+\(D,\mu,K_H\) unchanged. Comparing the cocycle in the two orders
+with \(\zeta_n\) gives \(p^n\varphi=0\). Accordingly \(\varphi\)
+is a homomorphism on \(\Gamma_n\) with values in \(E[p^n]\).
+It vanishes on the entire local scalar group at every level
+\(m\ge n\). In fact the closure of the group generated by
+\(\zeta_n\) contains these scalars, by the matrix isomorphism
+in (ii) and the inclusion \(D_w(m)\subseteq D_w(n)\).
+
+Let \(p^a\) be the exponent of its image, \(0\le a\le n\).
+For \(m\ge n\) we have
+\(\varphi(\Gamma_m)=[p^{m-n}]\varphi(\Gamma_n)\).
+In particular for \(1\le r\le a\) and \(m=n+a-r\), the map
+\begin{equation}\label{eq:leading}
+   [p^{r-1}]\varphi|_{\Gamma_m}:
+             \Gamma_m/\Gamma_{m+1}\longrightarrow E[p]
+\end{equation}
+is nonzero. It is nonzero on \(D_w(m)\) at a proportion at least
+\(\delta\) of the extensions of \(v\).
+
+\begin{lemma}\label{lem:origin}
+Choose a Tate basis placing \(T\) on the first coordinate of
+\(E[p^e]\). For \(0\le h\le e\), put \(T_h=T+E[p^h]\) and
+\(C_h=E[p^e]/T_h\). If \(m\ge s\), \(m\ge e-h\), then \(G_m\)
+preserves \(T_h\) and acts trivially on \(C_h\). For any continuous
+homomorphism \(F:\Gamma_m\to C_h\) and any \(w\) there is
+\(V_w\in E[p^{m+e}]\) such that
+\[
+                  F(g)=(g-1)V_w\bmod T_h
+                                      \qquad(g\in D_w(m)).
+\]
+\end{lemma}
+
+\begin{proof}
+This is the local Cartan pairing of \cite[Lemma~5]{Cartan}. The quotient
+reads the second coordinate modulo \(p^u\), where \(u=e-h\).
+The first assertions follow from the matrix congruence. The case
+\(u=0\) is immediate. The local restriction of \(F\) factors through
+the additive coordinate \(1+p^m A\mapsto A\bmod p^u\) on the
+Cartan, since \(u\le m\) and \(p^u\)-th powers fill the deeper
+level. The pairing \((A,z)\mapsto(Az)_2\) between
+\(\mathcal O_w/p^u\) and \((\Z/p^u)^2\) is perfect. Modulo \(p\)
+every nonzero \(A\) is invertible, so the matrix of the pairing
+has unit determinant. A vector representing \(F\) under this
+pairing lifts to the coordinates of the required \(V_w\).
+\end{proof}
+
+\section{Detecting different blocks after multiplication}
+
+Fix \(R\ge2\) and put \(J=\lceil\log_p R\rceil\). We require
+\(J\ge s\) and later choose \(R\) as a function of \(K_H\).
+In the next four cases we obtain
+\begin{equation}\label{eq:deep}
+         c_v(R-1)\le 2\Theta\mu+C_{E,K}K_H(1+\log(2\Theta)),
+                \qquad 1\le\Theta\ll_{E,K,v}R^{b+7}.
+\end{equation}
+The global sets are fixed before any local orbit is enumerated.
+
+\subsection{Long internal group and large translation image}
+
+Suppose \(e\ge2J\) and \(a\ge J\). Set
+\[
+              m=n+a-J,\qquad
+                        \localorbit=[p^J]O+T .
+\]
+The plus sign denotes the union of all indicated translates.
+Each class modulo \(E[p^\infty]\) in \(O\) is a full translate
+of \(T\). Distinct classes remain distinct after multiplication,
+so \(\localorbit\) again has \(D\) points and
+\(b_L=p^{\min(L,e)}\). The least \(L\) in Lemma~\ref{lem:cross}
+is \(J\). Thus the final set has \(D/p^J\) points of multiplier
+\(p^{2J}\), giving \(\Theta=p^{3J}\).
+
+For \(g\in G_m\) the class \([p^J]u_g\) has a representative
+in \(E[p^e]\) since \([p^J]\varphi(g)=0\). Its value modulo \(T\)
+defines a homomorphism \(F:\Gamma_m\to C_0\), as \(m\ge n\ge e\).
+Apply Lemma~\ref{lem:origin} with \(h=0\).
+The set \(\localorbit-V_w\) is stable under \(I_w^{(m-1)+}\).
+We need to know which of its \(H\)-orbits are moved.
+
+The internal \(p\)-primary translations of \([p^J]O\) are exactly
+\([p^J]T\), by lifting differences of two points. The \(H\)-orbits
+in \(\localorbit-V_w\) are therefore labeled by \(T/[p^J]T\).
+Inertia acts on these labels by translation by
+\begin{equation}\label{eq:delta}
+          \Delta_g=[p^J]u_g-(g-1)V_w\bmod [p^J]T
+                                          \quad(g\in D_w(m)).
+\end{equation}
+Indeed \(D_w(m)\) fixes \(T\) pointwise. Choose a place detecting
+\eqref{eq:leading} with \(r=J\). Write \(z_w\) for the reduction
+modulo \(p\) of the coordinates of \(V_w\) at level \(p^{m+e}\).
+If every \(\Delta_g\) were in \(pT\bmod [p^J]T\), multiplying
+\eqref{eq:delta} by \(p^{e-1}\) would give
+\[
+     [p^{J-1}]\varphi(g)=\overline A z_w
+                   \qquad (g=1+p^m A\text{ in matrix coordinates}).
+\]
+At the local lift of \((1+p^m)\Id\) the left side vanishes by the
+choice of central element in \eqref{eq:phi}. Hence \(z_w=0\),
+contradicting detection at this place. This proves that the image
+of \eqref{eq:delta} is all of the cyclic group \(T/[p^J]T\).
+The natural map
+\[
+            T/[p^J]T\ \longrightarrow\ [p^J]T/[p^{2J}]T
+\]
+induced by multiplication by \(p^J\) is an isomorphism since
+\(e\ge2J\). Thus each local orbit still meets \(p^J\ge R\)
+different final \(H\)-orbits. Lemma~\ref{lem:cross} and
+\eqref{eq:uniform} prove \eqref{eq:deep} in this case.
+
+\subsection{Long internal group and small translation image}
+
+Suppose \(e\ge2J\) and \(a<J\), so \(n\ge2J\). Take \(m=n-J\).
+Use \(T_J=T+E[p^J]\) and \(C_J=E[p^e]/T_J\). We describe the
+extension of the translation map as in \cite[\S6]{Cartan}.
+For \(g\in G_n\) the value \([p^a]u_g\bmod T_J\) defines a
+homomorphism \(F:\Gamma_n\to C_J\). Indeed
+\([p^e][p^a]u_g=[p^a]\varphi(g)=0\).
+Put \(u=e-J\le m\). Since \(C_J\) has exponent \(p^u\), this map
+factors through \(\Gamma_n/\Gamma_{n+u}\). Apply the same additive
+map in the coordinates of \(\Gamma_m/\Gamma_{m+u}\). The resulting
+homomorphism \(F_*:\Gamma_m\to C_J\) restricts to
+\([p^J]F\) on \(\Gamma_n\) by (i). The coefficients are fixed
+under \(G_m\).
+
+Define the actual global sets
+\[
+       V=[p^{a+J}]O+T_J,\qquad
+           \localorbit=\bigcup_{g\in G_m}(gV-F_*(g)).
+\]
+Represent \(F_*(g)\) by any point of \(E[p^e]\). Every set being
+translated is \(T_J\)-stable, so the definition is independent of
+the representatives. Modulo \(T_J\) this is a group action and
+\(G_n\) preserves \(V\) for this action. Since
+\([T_J:T]=p^J\), we have \(N_0\le Dp^{(b+1)J}\).
+The maps \(x\mapsto gx-F_*(g)\), using representatives, together
+with translations by \(T_J\), generate a transitive permutation
+group of \(\localorbit\). This follows from transitivity of \(H\)
+on \(O\) and the full fibers over the quotient by \(T_J\).
+They preserve the relation \([p^L]x=[p^L]y\) for every \(L\), so
+the fiber numbers \(b_L\) are uniform. All sets and their
+multiplication images are unions of \(H\)-orbits of the indicated
+form, since the translations are torsion and \(H\) is normal.
+
+At each \(w\) use Lemma~\ref{lem:origin} for \(F_*\). We get
+ordinary \(I_w^{(m-1)+}\)-stability of \(\localorbit-V_w\).
+For the other condition of Lemma~\ref{lem:cross}, note that
+\(G_{n-1}\) moves \(\pi O\) by minimality of \(n\). At a proportion
+at least \(\delta\) of the places there is \(\tau\in I_w^m\)
+whose \(p^{J-1}\)-th power moves \(\pi O\). Indeed the local
+Cartan powers map onto \(D_w(n-1)\), and the stabilizer on the
+last layer is a proper subspace, so (ii) applies. The group
+\(\Gamma_m/\Gamma_n\) is abelian since \(m\ge J\).
+Thus the same power moves every \(G_m\)-translate of \(\pi O\),
+whereas the \(p^J\)-th power preserves them all. Distinct class
+sets arising here are disjoint as they are \(H\)-orbits.
+In the quotient modulo torsion the construction of \(\localorbit\)
+uses only these translates and a common nonzero multiplication.
+All later multiplications are also injective on classes.
+Consequently every local point orbit meets at least \(p^J\)
+distinct final \(H\)-orbits. By \eqref{eq:ratio},
+\[
+            \Theta<p^2 R\,p^{(b+1)J+2(a+J)}
+                                  \ll_{K,v} R^{b+6}.
+\]
+This proves \eqref{eq:deep} without a bound on \(L\) itself.
+
+\subsection{Short internal group and large translation image}
+
+Suppose \(e<2J,\ a\ge2J\). Here we can first use
+\(Y=[p^e]O\). Take \(m=n+a-2J\). The set \(G_mY\) consists of
+the translates \(Y+T'\) with
+\(T'\in\varphi(\Gamma_m)\subseteq E[p^{2J}]\). These are disjoint
+blocks of size \(D/p^e\). At a place detecting \eqref{eq:leading}
+with \(r=2J\), the group \(\varphi(D_w(m))\) has order \(p^{2J}\).
+In fact it has that exponent by detection, and it is cyclic because
+the local Cartan group modulo its scalar subgroup has rank one
+over \(\Z_p\). All translating points are fixed by \(\Gamma_m\)
+since \(m\ge n\ge a\ge2J\).
+
+For each block \(V\), each other block \(V'\) in this local orbit,
+and \(x\in V\), we have
+\[
+                      \sum_{y\in V'} i_w(x,y)\ge p^{-2J}.
+\]
+To see this choose an integral projection with unramified
+coefficients on a good model, preserving the contacts of the
+finitely many distinct pairs in the two blocks. A linear
+denominator avoiding the reductions gives integral affine
+coordinates. For the numerator avoid the finitely many residue
+hyperplanes annihilating the first nonzero difference vectors,
+after scaling each difference to minimum valuation zero. The
+residue field can be enlarged unramifiedly. Form the monic
+polynomial of the projected values on \(V\). On \(m-1<z\le m\)
+each coefficient has at most \(p^{2J}\) images under \(I_w^z\)
+by the block count. Apply the coefficient estimate of
+Section~\ref{sec:local} and evaluate the transformed polynomial
+at the original projected root. Factoring gives the displayed sum.
+
+Now multiply the entire set by \(p^J\) and discard repeated blocks.
+There are at most \(p^{2J}\) blocks globally. Locally exactly
+\(p^J\) distinct translates remain in each of the above orbits,
+since the local translation group was cyclic of order \(p^{2J}\)
+and \(Y\) has no internal \(p\)-primary differences.
+For each surviving partner use one preimage block. By
+\eqref{eq:growth}, either some depth reaches one or their sum
+is multiplied by at least \(p^{2J}\). There is no merger within
+a block. Hence the row sum outside the starting block is at least
+\(p^J-1\). Here
+\(\Theta\le p^{e+4J}\ll_p R^6\), proving \eqref{eq:deep}.
+
+\subsection{Both groups short, but the class stabilizer is deep}
+
+Suppose \(e,a<2J\) and \(n\ge2J\). Take \(m=n-J\) and
+\(O'=[p^a]Y\), an actual \(G_n\)-stable block with no internal
+\(p\)-primary differences. The set \(\localorbit=G_mO'\)
+consists of at most \(p^{bJ}\) such blocks. Its ordinary action
+is transitive on points, so it has uniform fibers. With \(V_w=O_E\)
+the origin, the same last-layer argument as in the second case
+gives \(p^J\) different class sets at a proportion at least
+\(\delta\) of the places. Thus Lemma~\ref{lem:cross} applies.
+Using \(N_0\le p^{bJ}D/p^e\) and the multiplier \(p^{e+a}\)
+in \eqref{eq:ratio} gives
+\[
+               \Theta<p^2R\,p^{e+2a+bJ}
+                                    \ll_{K,v}R^{b+7}.
+\]
+This finishes the four cases of \eqref{eq:deep}.
+
+\section{The unramified field and the choice of parameters}
+
+It remains to consider \(e,a,n<2J\). As before
+\(O'=[p^a]Y\) is \(G_n\)-stable. Set
+\[
+          W=[p^n]G_U O',\qquad
+          \Theta_0=|W|p^{2(e+a+n)}/D .
+\]
+All \(H\)-orbits in \(G_U O'\) are \(G_n\)-stable by normality.
+If two points differ by \(p\)-primary torsion, their \(H\)-orbits
+differ by this common translation. It is unique because the
+orbits have no internal \(p\)-primary differences. Stability then
+forces the translation to be fixed by \(G_n\). Applying the
+central scalar shows that it is killed by \(p^n\).
+Thus on \(W\) all further \(p\)-power multiplications are injective.
+By (iii),
+\begin{equation}\label{eq:thetazero}
+        1\le\Theta_0\ll_{E,K,v} p^{e+2a+(b+2)n}
+                                      \ll_{E,K,v} R^{2b+10}.
+\end{equation}
+
+Use the \(t\ge2\) global sets
+\[
+               W_i=[p^{\ell i}]\phi^{-i}W,\qquad 0\le i<t ,
+\]
+where any lift of \(\phi\) can be used. They have the same size
+and distinct positive heights. At every \(w\mid v\) we may enumerate
+using the local Frobenius lift, since its restriction to \(U\)
+is central. For a residue disk containing \(d\) points of \(W\),
+each of their absolute ramification indices is at most \(d\)
+by inertia stability. For \(i<j\) and \(x,y\) in this disk,
+\(x\) and \([p^{\ell(j-i)}]\phi^{-(j-i)}y\) have the same
+reduction, and the ramification indices of the two points are
+at most \(d\). Subtracting a common unramified lift gives initial
+depth at least \(1/d\). After the common automorphism and
+\(\ell i\) multiplications by \(p\), \eqref{eq:growth} gives depth
+at least \((1+i)/d\). Count all \(d^2\) pairs and sum over disks.
+This gives a contact sum of at least \((1+i)|W|\) in depth units
+for this pair of levels. No same-orbit term is used.
+
+Apply \eqref{eq:blocks} to the union, with unit weights and
+\(A=2t|W|\). The logarithm for a block of level \(i\) is
+\(\log(2t\Theta_0)+2\ell i\log p\). The sum of the heights is
+\(\Theta_0\mu\sum_{i<t}p^{2\ell i}\). Since
+\(\sum_{i<j}(1+i)=t(t^2-1)/6\), division by the total size yields
+\begin{equation}\label{eq:shallow}
+  t^2\ll_{E,K,v}K_H(1+\log\Theta_0+t+\log t)
+                               +\Theta_0\mu p^{2\ell t}.
+\end{equation}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Choose
+\[
+       R=C_0(1+K_H)\log(2+K_H),\qquad J=\lceil\log_p R\rceil .
+\]
+Take \(C_0\) large enough that \(R\ge2\), \(J\ge s\), and the term
+involving \(K_H\) in \eqref{eq:deep} is at most half the left side,
+using \(\Theta\ll_{E,K,v} R^{b+7}\). These four cases give
+\(\mu\gg_{E,K,v}R^{-b-6}\). In the remaining case
+\(\log\Theta_0\ll_{E,K,v}\log(2+K_H)\) by \eqref{eq:thetazero}.
+Choose \(t\) to be a sufficiently large constant times \(1+K_H\),
+rounded up, in \eqref{eq:shallow}. The first term on the right
+is absorbed and \(\log^+(1/\mu)\ll_{E,K,v}1+K_H\).
+This also covers the four previous cases, proving \eqref{eq:endpoint}.
+\end{proof}
+
+The proof keeps a common global input at every comparison. Local
+origins affect only the enumeration of differences. The label
+computation \eqref{eq:delta} allows the use of \eqref{eq:uniform}
+directly. The next estimate also covers a large local orbit
+contained in a single \(H\)-orbit when a multiplication by \(p\)
+has already been made.
+
+\section{Capped contacts within the final orbits}
+
+For a nonzero algebraic point \(z\) put
+\(\iota_{\rm fin}(z)=\sum_{w\ {\rm finite}}n_w\iota_w(z)\).
+At an unramified place \(v\mid p\) of \(K\) with good supersingular
+reduction, write \(n_v=[K_v:\Q_p]/[K:\Q]\) and let
+\(\mathbb E_{w\mid v}\) use the conditional local degree weights.
+At good reduction \(\iota_w(x-y)=(\log p)i_w(x,y)\)
+for \(x\ne y\). In capped sums take \(i_w(x,x)=+\infty\).
+
+\begin{prop}\label{prop:capped}
+Under the hypotheses of Proposition~\ref{prop:blocks} let
+\[
+      \Lambda_i^*=\frac1D\sum_{x\in S_i^0}
+                 \sum_{y\in F_i\setminus S_i^0}\iota_{\rm fin}(x-y),
+   \qquad S_i^0=\sigma_i S,\qquad F_i=[m_i]^{-1}([m_i]S_i^0).
+\]
+Then
+\begin{equation}\label{eq:retain}
+\begin{aligned}
+ f_A(Z)&+\sum_{i<j}a_i a_j C(X_i,X_j)
+          +\sum_i a_i^2 d_i\bigl(D V_S+\tfrac12\Lambda_i^*\bigr)\\
+   &\le A H_Z+C_{E,K}K_H\sum_i a_i^2d_i
+                             \left(1+\log\frac{A m_i^2}{a_i D}\right).
+\end{aligned}
+\end{equation}
+Suppose \(p\ge5\) and the internal \(p\)-primary translation group
+of \(S\) is cyclic, possibly trivial. At any \(v\) as above, for
+each \(i\) with \(p\mid m_i\),
+\begin{equation}\label{eq:fibercap}
+    \Lambda_i^*\ \ge\
+      \frac{(1-1/p)n_v\log p}{d_i}\,
+          \mathbb E_{w\mid v}\sum_{x,y\in X_i}\min(1,i_w(x,y)).
+\end{equation}
+In particular, with the unit weights, common multiplier \(p^l\),
+\(l\ge1\), and notation of \eqref{eq:uniform},
+\begin{equation}\label{eq:allcapped}
+\begin{aligned}
+   \frac{f_{2N}(\finalorbit)}N
+   &+\frac{(1-1/p)n_v\log p}{2N}\,
+      \mathbb E_{w\mid v}\sum_{x,y\in\finalorbit}\min(1,i_w(x,y))\\
+   &\le 2\Theta\mu+C_{E,K}K_H(1+\log(2\Theta)).
+\end{aligned}
+\end{equation}
+The Cartan assumption of Section~\ref{sec:local} is unnecessary
+for this proposition.
+\end{prop}
+
+\begin{proof}
+In the completed-fiber calculation the exact complementary term is
+\[
+ (1-\alpha_i)\energy(\nu_i,\nu_{F_i\setminus S_i^0})
+      =2(1-\alpha_i)V_S-\frac{\alpha_i}{D}\Lambda_i^* ,
+\]
+with both sides read as zero for an empty complement. Thus the
+right side of \eqref{eq:self} decreases by \(\Lambda_i^*\).
+Keeping also the variance term at the end of the calculation gives
+\eqref{eq:retain}.
+
+Fix \(x\in S_i^0\) and \(y'\in[m_i]S_i^0\). In the fiber above
+\(y'\), group the points in cosets of \(E[p]\). Any such coset
+contains at most \(p\) points of \(S_i^0\), since each difference
+of two of them belongs to its internal cyclic group. At \(w\mid v\)
+the depth of a nonzero point of \(E[p]\) is
+\(u_0=1/(p^2-1)\), by the Newton polygon of the height-two formal
+group. If a coset contains a point of depth greater than \(u_0\)
+from \(x\), all its other points have depth exactly \(u_0\).
+The omitted points in that coset alone contribute at least
+\((p^2-p)u_0=p/(p+1)\). This includes the case \(y'=[m_i]x\).
+Otherwise all depths within each coset coincide, by the ultrametric
+inequality and the bound on their maximum. The omitted points then
+contribute at least \(1-1/p\) times the full depth sum.
+
+For \(y'\ne[m_i]x\) the full sum over the fiber is exactly
+\(i_w([m_i]x,y')\). This follows by pulling back the section
+\([y']\) on the good model under the finite flat map \([m_i]\).
+After a splitting extension its effective Cartier pullback is the
+sum of the sections of the geometric preimages. Indeed they agree
+on the generic fiber and flatness excludes vertical components.
+This also proves the identity when the special fiber of the
+pullback is nonreduced. In both cases above the omitted sum is
+at least \((1-1/p)\min(1,i_w([m_i]x,y'))\).
+Sum first over \(y'\), then average over \(x\). The pushforward
+of the uniform probability on \(S_i^0\) is uniform on its image,
+and the common \(T_i\)-translation preserves the differences.
+This proves \eqref{eq:fibercap}. Adding the between-orbit terms,
+converting to ordered pairs and dividing by \(N\) proves
+\eqref{eq:allcapped}.
+\end{proof}
+
+\newpage
+\begin{cor}\label{cor:localtest}
+Keep the local and cyclicity hypotheses of
+Proposition~\ref{prop:capped}. Suppose that for each \(R\ge R_0\)
+one can form a union \(\localorbit\) of complete orbits as in
+\eqref{eq:uniform} with multiplier \(p^l\), and an integer
+\(L\ge0\), \(l+L\ge1\). Suppose that the nonempty fibers of
+\([p^L]\) all have size \(b_L\), and that for fixed constants
+\(c,C>0,\ \kappa\ge0\) one has
+\[
+  \frac{|\localorbit|p^{2l}}D\le C R^\kappa,\qquad
+                  \frac{p^{2L}}{b_L}\le C R,\qquad
+  \frac1{|\finalorbit|}\mathbb E_{w\mid v}
+          \sum_{x\ne y\in\finalorbit}\min(1,i_w(x,y))\ge cR ,
+\]
+where \(\finalorbit=[p^L]\localorbit\) consists of distinct points.
+Then
+\[
+              \mu\gg \big((1+K_H)\log(2+K_H)\big)^{-\kappa}.
+\]
+The implicit constant may depend on the fixed local data and the
+constants in the hypotheses.
+\end{cor}
+
+\begin{proof}
+The final multiplier is \(p^{l+L}\), so the parameter in
+\eqref{eq:allcapped} satisfies \(\Theta\le C^2R^{\kappa+1}\).
+The lower bound on the left side is a fixed positive multiple of
+\(R\). Set \(R=C_0(1+K_H)\log(2+K_H)\) with \(C_0\) sufficiently
+large. The logarithmic term on the right is absorbed, leaving
+\(\mu\gg R^{-\kappa}\). Only this single value of \(R\) is needed
+if the construction is part of a case distinction.
+\end{proof}
+
+Even for the original set \(S\), the mean capped row sum at \(v\)
+is \(O_{E,K,v}(\mu+K_H)\). Indeed use \eqref{eq:allcapped} with
+\(\finalorbit=[p]S\). Multiplication by \(p\) cannot reduce a
+positive depth. The pushforward of the uniform measure on \(S\)
+is uniform, and \(D/|[p]S|\le p\) by cyclicity. Keeping the diagonal
+in \eqref{eq:allcapped} accounts for all merged pairs.
+
+\begin{thebibliography}{9}\small
+\bibitem{BP} M. Baker and C. Petsche,
+\href{https://arxiv.org/abs/math/0507228}{Global discrepancy and small points on elliptic curves},
+\emph{Int. Math. Res. Not.} 2005 (61), 3791--3834.
+\bibitem{Cartan} \emph{A relative height bound at a single supersingular place},
+companion manuscript, \paperlink{cartan-orbits}.
+\bibitem{Divisor} \emph{Heights of evaluation spaces on an elliptic curve},
+companion manuscript, \paperlink{evaluation-heights}.
+\bibitem{Goel} D. Goel,
+\href{https://hexagonmath.org/pdf/2612.04115v2}{David's relative Lehmer conjecture holds up to epsilon for elliptic curves over the rationals},
+Hexagon 2612.04115v2 (2026).
+\bibitem{Transport} \emph{Quadratic transport and a criterion for the elliptic Lehmer bound},
+companion manuscript, \paperlink{quadratic-transport}.
+\end{thebibliography}
+\end{document}

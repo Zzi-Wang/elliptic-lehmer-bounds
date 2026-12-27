@@ -1,0 +1,444 @@
+\documentclass[11pt]{article}
+\usepackage{elliptic}
+\runningtitle{C}{Weighted Frobenius levels}
+\begin{document}
+\header{Weighted Frobenius levels and the elliptic Lehmer problem}
+{Weighted Frobenius levels and\\the elliptic Lehmer problem}
+\begin{lead}
+We study the contribution of one supersingular prime to a height comparison
+for all nonnegative weights on all conjugate multiples. We obtain a lower
+bound with an explicit exponential constant, a criterion for a
+constant-times-inverse-degree bound in terms of the sizes of residue
+classes and multiplication fibres, and an obstruction to improving the
+comparison. The obstruction uses a single Frobenius action on actual
+local points for every level. The quadratic form in that test is abstract.
+It need not be the height pairing of global points. The elliptic Lehmer
+conjecture remains open in this work.
+\end{lead}
+
+\section{Statement}
+
+Fix an elliptic curve $E/\Q$ and a prime $p\ge5$ of good supersingular
+reduction. Put $Q=p^2$. For a point $P$ of infinite order, let
+\[
+ D=[\Q(P):\Q],\qquad \mu=D\htc(P),\qquad
+ T_D=\frac{\pi}{\sqrt8}\sqrt{\frac{\log D}{\log p}} .
+\]
+The canonical height is absolute, for the origin divisor, and all logarithms are natural.
+Write $S$ for the conjugates of $P$, $S_i=[(-p)^i]S$, and
+$r_i=D/|S_i|$ for the cardinality of each fibre. Transitivity gives
+equal fibres. Over a place above $p$, write $s_B$ for the cardinalities
+of the distinct residue classes of $S$. Their multiset is independent of
+the place. Put $c_E=h(j_E)/24+8/5$.
+
+\begin{theorem}\label{main}
+For every $P$ as above,
+\begin{equation}\label{rate}
+ \mu\gg_{E,p}(1+T_D)Q^{-T_D}
+  =(1+T_D)\exp\left(-\frac{\pi}{\sqrt2}\sqrt{\log p\,\log D}\right).
+\end{equation}
+For every integer $a\ge0$, put $R_a=r_a+r_{a+1}$. Then
+\begin{equation}\label{two}
+ \frac{\log p}{D}\sum_B s_B\min(1,s_B/Q^a)
+ \le 2(1+Q)\mu+
+ \frac{R_a}{Q^a}\left(\frac14\log\frac{4D}{R_a}+c_E\right).
+\end{equation}
+\end{theorem}
+
+In particular suppose that a proportion at least $\delta>0$ of the
+conjugates belong to classes of size at least $Q^a$, and that
+\[
+ Q^a\ \ge\ \frac{2R_a}{\delta\log p}
+              \left(\frac14\log\frac{4D}{R_a}+c_E\right).
+\]
+Then $\mu\ge\delta\log p/(4(1+Q))$. One can use the proportion with
+ramification index at least $Q^a$ instead. Every conjugate has at least
+that many partners including itself when its index is that large.
+
+\paragraph{Comparison with earlier work.}
+The subpower loss $\exp(-C\sqrt{\log D})$ is already present in
+\cite{Yap,Mello}. The argument here starts from the levels of
+\cite[\S\S4--6]{Yap} and the local heights in \cite{BP}.
+The changes are a count by entire residue classes, simultaneous real
+weights allowing noninjective multiplication, and a spectral choice of
+weights. Theorem~\ref{limit} below proves sharpness up to constants for a
+specified collection of inequalities, even if one allows unequal weights
+within each layer. We make no claim that this is the optimal bound
+obtainable by other methods.
+
+\section{One inequality for all the weights}
+
+Work in a finite number field $L$ containing all points in a given finite
+set and large enough for semistable reduction. Let
+$n_w=[L_w:\Q_{w|_{\Q}}]/[L:\Q]$. At a good place $w$ above $\ell$
+take the additive valuation $w(\ell)=1$. For distinct points $A,B$ let
+$i_w(A,B)$ be zero for distinct reductions and otherwise the valuation of
+the formal parameter of $A-B$ at the origin. Write
+\[
+ c_\ell(A,B)=(\log\ell)\sum_{w\mid\ell} n_w i_w(A,B),\qquad
+ C(A,B)=\sum_{\ell\ {\rm good}}c_\ell(A,B).
+\]
+In $C$ one can use any fixed selection of good primes for $E/\Q$.
+We always include $p$. These quantities are unchanged on enlarging $L$.
+For a set $Y$ write $C(Y)$ for the sum over its unordered pairs,
+and $C(Y,Z)$ for the sum over $Y\times Z$ for two disjoint sets.
+
+\begin{lemma}\label{energy}
+Give distinct points $x$ nonnegative weights $w_x$. Put
+$M=\sum_x w_x>0$ and $V=\sum_x w_x^2$. In the real vector space
+of points modulo torsion with the canonical pairing,
+\begin{align}
+ \sum_{x<y} w_xw_y C(x,y)
+ &\le \sum_{x<y}w_xw_y\htc(x-y)
+               +V\left(\frac14\log\frac{M^2}{V}+c_E\right), \label{E}\\
+ \sum_{x<y}w_xw_y\htc(x-y)
+ &=M\sum_x w_x\htc(x)-\left\|\sum_x w_x x\right\|^2 . \label{H}
+\end{align}
+Here $x<y$ denotes an arbitrary ordering used to count each pair once.
+\end{lemma}
+
+\begin{proof}
+The second identity is the expansion of a square. Use the local
+decomposition of the canonical height as in \cite[\S4]{BP}. At an
+infinite place put $\epsilon=V/M^2\in(0,1]$. In the normalization
+of \cite[Lemmas 23 and 25]{BP}, for the heat regularization of the
+local height,
+\[
+ \lambda(x-y)\ge\lambda_\epsilon(x-y)-\epsilon\quad(x\ne y),
+ \qquad
+ \lambda_\epsilon(0)\le
+ \frac12\log(1/\epsilon)+\frac1{12}\log^+|j_E|+\frac{11}5 .
+\]
+The Fourier coefficients of $\lambda_\epsilon$ are nonnegative. Hence
+the complete weighted double sum is nonnegative, and the off-diagonal
+sum for $\lambda$ is at least
+$-V\lambda_\epsilon(0)-\epsilon(M^2-V)$.
+At a multiplicative place the circular Bernoulli term also has
+nonnegative Fourier coefficients. Omitting the diagonal there costs at
+most $V\log^+|j_E|_w/12$ in the ordered sum. The intersection terms
+at the finite places are nonnegative and at the selected good primes
+they give precisely the indicated contacts. Sum with the local weights,
+use $\epsilon M^2=V$, and divide by two.
+\end{proof}
+
+\section{The single Frobenius comparison}
+
+The trace at $p$ is zero, by supersingularity and the Hasse bound.
+Consequently on the special fibre the square of arithmetic Frobenius
+is $[-p]$. We use one Frobenius lift at a time for counting, keeping all
+sets and all weights fixed globally.
+
+\begin{lemma}\label{pairs}
+Put $\psi(x)=\min(Qx,1+x)$ on the positive half-line. For $a\ge0$
+and $0\le i<j$,
+\begin{equation}\label{cnt}
+ r_{a+i}r_{a+j}\,c_p(S_{a+i},S_{a+j})
+    \ \ge\ (\log p)\sum_B s_B^2\psi^{\,a+i}(1/s_B).
+\end{equation}
+Here $c_p$ on disjoint sets denotes its sum over the cross pairs and the
+superscript on $\psi$ denotes iteration.
+\end{lemma}
+
+\begin{proof}
+The two sets are disjoint by their different positive heights.
+At $w\mid p$ fix a lift $\phi$ of arithmetic Frobenius in the local
+decomposition group of a normal closure. Enumerate level $k$ by
+$f_k(U)=[(-p)^k]\phi^{-2k}U$, with $U$ running through $S$.
+For $U,V$ in the same residue class $B$ the points
+\[
+                  U,\qquad [(-p)^{j-i}]\phi^{-2(j-i)}V
+\]
+have equal reduction. The ramification indices of their local
+fields are at most $s_B$. Indeed, the inertia orbit of $U$ has
+size equal to its ramification index and lies in $B$. The same
+holds for $V$, and the index cannot increase on applying the group
+endomorphism after a local automorphism. Lift the common residue point
+over an unramified extension by smoothness. Both differences from the lift
+then have depth at least $1/s_B$, since unramified base change preserves
+the indices. The formal group law gives the same bound for the difference
+of the displayed points.
+
+Multiplication by $p$ increases a depth $x>0$ to at least $\psi(x)$.
+In fact the linear coefficient is $p$ and all terms of degrees below
+$Q$ vanish modulo $p$, by height two of the reduced formal group
+\cite[Chapters IV and V]{Sil}. Applying $\phi^{-2(a+i)}$ and the
+common $a+i$ multiplications now gives the lower bound per pair in
+\eqref{cnt}. Each pair of actual image points is counted
+$r_{a+i}r_{a+j}$ times in the full enumeration. Sum over the
+$s_B^2$ source pairs within each class, discard the other nonnegative
+terms, and average over $w$.
+\end{proof}
+
+In particular
+\begin{equation}\label{psi}
+ \psi^{\,a+i}(1/s_B)\ge(i+1)\min(1,Q^a/s_B).
+\end{equation}
+Indeed $\psi^a(x)\ge\min(1,Q^a x)$, and, starting at $y\le1$, each
+further step adds at least $y$.
+
+
+\section{Weights on the actual image sets}
+
+For the moment $r>0$ is arbitrary. Write
+\[
+  Y_i=S_{a+i},\quad d_i=D/r_{a+i},\quad
+  d=D/r,\quad b_i=r_{a+i}/r,\quad H=Q^a/r .
+\]
+Choose $t\ge2$ and $\alpha_i\ge0$ for $0\le i<t$, with
+$\sum_i\alpha_i^2=1$. Set $X=\sum_i\alpha_i$ and
+$L=\sum_i b_i\alpha_i^2$. Give every point of $Y_i$ weight
+$b_i\alpha_i$. In Lemma~\ref{energy} we then have $M=dX$, $V=dL$.
+Separating the same-level terms and dropping the negative square
+in \eqref{H}, we obtain
+\begin{equation}\label{master}
+\begin{aligned}
+ \sum_{i<j}\frac{b_i b_j}d\alpha_i\alpha_j C(Y_i,Y_j)
+ &\le H\mu X\sum_i\alpha_iQ^i\\
+ &\quad +\sum_i b_i\alpha_i^2
+        \left(\frac14\log d+c_E-\frac{C(Y_i)}{d_i}\right)
+         +\frac L4\log\frac{X^2}{L}.
+\end{aligned}
+\end{equation}
+The factor $b_i b_j/d$ is $r_{a+i}r_{a+j}/(Dr)$. Thus
+\eqref{cnt} applies with the exact multiplicities, without selecting
+a subset at any place.
+
+Take $t=2$, $r=Q^a$, and $\alpha_0=\alpha_1=1/\sqrt2$.
+Now $dX^2/L=4D/R_a$. Using \eqref{psi} on the left and dropping
+the same-level contacts on the right yields \eqref{two}.
+
+For the longer comparison choose the first $a\ge0$ such that
+\[
+               Q^a\ge r_{a+t-1},\qquad r=r_{a+t-1}.
+\]
+Such $a$ exists because $r_j\le D$, and $1\le H<Q$ by minimality
+and monotonicity. Also $b_i\le1$ and $s_B\ge r$ for each $B$,
+since the whole last fibre through any $U\in B$ reduces to the
+same point. This uses the absence of nonzero geometric $p$-power
+torsion in the special fibre. By \eqref{cnt} and \eqref{psi},
+\begin{equation}\label{net}
+                \frac{b_i b_j}d C(Y_i,Y_j)\ge(i+1)\log p .
+\end{equation}
+When point degrees do not drop, one may take $a=0$. In that case
+$C(Y_i)\ge C(S)$ by integrality of the group law at good places.
+In \eqref{master} equal weights $\alpha_i=1/\sqrt t$ give
+\begin{equation}\label{nodrop}
+ \mu\sum_{i<t}Q^i
+ \ge \frac{t^2-1}{6}\log p-\frac14\log t-
+      \left(\frac14\log D+c_E-\frac{C(S)}D\right).
+\end{equation}
+For a bounded final parenthesis and no drops through a sufficiently
+large fixed level this already gives the desired constant lower bound
+for $\mu$. The boundedness is an additional hypothesis.
+
+\section{The spectral choice of weights}
+
+Put $K_{ij}=1+\min(i,j)$ for $0\le i,j<t$. The inverse of $K$ is
+tridiagonal with diagonal $2,\ldots,2,1$ and adjacent entries $-1$.
+One obtains this by writing $K$ as the product of the lower triangular
+matrix of ones and its transpose. The positive unit vector
+\[
+        \alpha_i=\frac2{\sqrt{2t+1}}\sin\frac{(i+1)\pi}{2t+1}
+\]
+is an eigenvector of $K$ for its top eigenvalue
+\[
+       \Lambda_t=\left(4\sin^2\frac{\pi}{4t+2}\right)^{-1}
+           \ge (2t+1)^2/\pi^2 .
+\]
+This follows by substitution in the inverse and positivity. The norm
+follows by summing the cosines of twice the arguments. The off-diagonal
+quadratic form is therefore at least $\Lambda_t-t$.
+
+Use the longer comparison above with $t\ge3$ and this vector. Since
+$L\le1$, $X^2\le t$ and $x\log(t/x)$ is increasing on $(0,1]$,
+the last term in \eqref{master} is at most $(\log t)/4$.
+The point term satisfies
+\[
+       X\sum_i \alpha_i Q^i\le
+             \frac{4t}{2t+1}\frac{Q^t-1}{Q-1}<\frac{2Q^t}{Q-1}.
+\]
+From \eqref{net} we deduce
+\begin{equation}\label{spectral}
+ \frac{2Q^{t+1}}{Q-1}\mu\ \ge\
+ \frac{\log p}{2}\left(\frac{(2t+1)^2}{\pi^2}-t\right)
+                           -\frac14\log(tD)-c_E .
+\end{equation}
+Let $t=\lceil T_D\rceil+3$. Here $\log D/4=2T_D^2\log p/\pi^2$.
+The right side is bounded below by a positive multiple of $T_D$ for
+$D$ sufficiently large. Indeed the remaining linear coefficient in
+$T_D$ is at least $(14/\pi^2-1/2)\log p$. This proves
+\eqref{rate} for large degree. Northcott's theorem and positivity
+off torsion handle the remaining degrees, finishing the proof of
+Theorem~\ref{main}.
+
+\section{A limit of the comparison}\label{model}
+
+We now specify exactly what is retained. There are $D$ labels $u$
+on each level $i\ge0$. No two labels merge. For the quadratic term
+take real vectors $v_{i,u}=(-p)^iv_{0,u}$ with
+$\|v_{0,u}\|^2=\mu/D$. For the local term take a random relabelling
+of one local configuration, using that relabelling simultaneously on
+all levels. Write $c_p(x,y)$ for the expectation of the local depth
+times $\log p$. We impose the inequalities
+\begin{equation}\label{modelineq}
+ \sum_{x<y}w_xw_y c_p(x,y)
+ \le \sum_{x<y}w_xw_y\|v_x-v_y\|^2+
+          V\left(\frac14\log(M^2/V)+c_E\right)
+\end{equation}
+for \emph{every} nonnegative weight vector of finite nonempty support
+on the labels $x=(i,u)$. The weights are fixed before relabelling.
+These are precisely the comparisons in Lemma~\ref{energy} retaining
+only $p$ and the displayed quadratic form.
+
+\begin{theorem}\label{limit}
+For all sufficiently large odd primes $D$ there are local points and
+a simultaneous relabelling law for which all of \eqref{modelineq}
+hold with
+\[
+                   \mu=C_p(1+T_D)Q^{-T_D}
+\]
+for a constant $C_p$ independent of $D$. This works for any directions
+of the vectors of the prescribed lengths. In particular the first-level
+vectors can have sum zero and be permuted by the full symmetric group.
+\end{theorem}
+
+\begin{proof}
+Choose a residue point of exact degree $D$ over $\F_p$, possible by
+the Hasse bound and primality of $D$. Let $R$ be its unramified lift
+of the same prime-to-$p$ order. Inertia acts trivially on such torsion
+and reduction is injective there. Thus $\phi^2 R=[-p]R$ for the
+arithmetic Frobenius $\phi$ of the unramified extension.
+In that extension choose a formal point $U$ of depth one. One may take
+its formal logarithm to be a normal basis generator scaled by a power
+of $p$ to valuation one. The formal logarithm is invertible on this
+disk for $p\ge5$. This ensures independence of the conjugates modulo
+torsion. Only their depths will be used.
+
+Let $\xi$ be a uniformly random bijection from the labels to
+$\Z/D\Z$. The point indexed by $(i,u)$ is
+\[
+       [(-p)^i]\phi^{\xi(u)}(R+U)
+       =\phi^{\xi(u)+2i}R+[(-p)^i]\phi^{\xi(u)}U .
+\]
+The formal part has depth exactly $i+1$, by the linear term of $[p]$
+on the depth-one disk. Distinct labels within a level have contact
+zero. For $i<j$, if the torsion parts agree the unequal depths give
+contact $i+1$, and otherwise contact is zero. Hence
+\begin{equation}\label{law}
+ \frac{c_p((i,u),(j,v))}{(i+1)\log p}=
+ \begin{cases}
+ \mathbf 1_{u=v},&D\mid j-i,\\
+ \mathbf 1_{u\ne v}/(D-1),&D\nmid j-i .
+ \end{cases}
+\end{equation}
+In particular this uses a single Frobenius cycle at every level.
+
+Set $t=\lfloor T_D\rfloor-2$. For $i<j$ and $j\ge t$ the reverse
+triangle inequality gives
+\[
+    \|v_{i,u}-v_{j,v}\|^2\ge (1-1/p)^2Q^j\mu/D .
+\]
+When $D\nmid j-i$, this pays the entire cost
+$j\log p/(D-1)$ or less in \eqref{law}. Indeed $Q^t\mu\ge
+C_p(1+T_D)/Q^3$ and $Q^j/j$ is increasing. Choose $C_p$ large
+enough once. When $D\mid j-i$ one has $j\ge D$, so the same
+bound covers even $j\log p$ for all large $D$.
+
+For the remaining pairs put $m_i=\sum_u w_{i,u}$ for $0\le i<t$
+and $Z=\sum_{i<t}m_i^2$. If $Z=0$ we are done. Otherwise their total
+cost is at most
+\[
+    \frac{\log p}{2(D-1)}m^\top K m
+       \le\frac{\log p}{2(D-1)}\Lambda_t Z
+       \le\frac{Z}{D}\frac14\log D .
+\]
+For the last inequality use $\Lambda_t=(2t+1)^2/\pi^2+O(1)$
+and $2t+1\le 2T_D-3$. As $M^2\ge Z$ and $V\ge Z/D$, the
+last term of \eqref{modelineq} suffices. Indeed the function
+$x\mapsto x(\frac14\log(M^2/x)+c_E)$ is increasing on $(0,M^2]$.
+This proves the claim for all weights.
+\end{proof}
+
+A regular simplex realizes the last assertion about vectors. One may
+even arrange the trace relation locally. Replace $R$ by
+$R-[D]^{-1}\operatorname{Tr}(R)$, with the inverse taken on the
+prime-to-$p$ lifts of $\widetilde E(\F_p)$, where $D$ is coprime to the
+order for all large $D$. This preserves the residue orbit size. Use
+for $\log_E U$ a normal basis generator minus its Frobenius conjugate,
+scaled to valuation one. Its conjugates have precisely the constant
+linear relations over $\Q_p$, by the normal basis property.
+The test does not assert any simultaneous global realization. It shows
+that the one-place contacts, the quadratic identity and the general
+off-diagonal estimate, taken alone, leave room for precisely the loss
+in \eqref{rate}. An improvement needs information beyond those inputs.
+
+\section{An additional test with a common labelling}
+
+There is an elementary way to get nonconcentrated labels for
+a simultaneous test of the level permutations. It also works when
+the point field is ramified. Fix a normal closure and choose a place
+$w\mid p$ with the local weights. Conditional on $w$, choose a
+uniform element of the entire coset lifting the square of Frobenius
+in the decomposition group. Denote the resulting permutation of the
+conjugates by $\pi$. Put $\gamma=\max_{u,v}\Pr(\pi u=v)$.
+
+\begin{prop}
+If $\mu\le1$, then
+\[
+ \gamma\ll_{E,p}(\mu/D)^{1/3}(1+\log(D/\mu))^{2/3}.
+\]
+Choose any $m\le D$ distinct labels and number them first.
+For any finite abelian group $A$ there exists one colouring
+$c:\{1,\ldots,D\}\to A$ such that, simultaneously for every
+$0\ne e\in\{-1,0,1\}^m$ and $y\in A$,
+\[
+ \left|\Pr\left(\sum_{i=1}^m e_i c(\pi i)=y\right)
+                       -\frac1{|A|}\right|
+         \le m\sqrt{3^m |A|\gamma}.
+\]
+\end{prop}
+\begin{proof}
+Given $w$, the conditional probability that $\pi u=v$ is zero or
+$1/e_w$, where $e_w$ is the size of the inertia orbit of $P_u$.
+In the second case $P_v$ has the same ramification index, and the
+comparison with an unramified lift in Lemma~\ref{pairs} gives
+$i_w([-p]P_u,P_v)\ge1/e_w$. The point $U=[-p]P_u-P_v$ is nontorsion
+by its two different constituent heights, and
+$\htc(U)\le (p+1)^2\mu/D$. Apply Lemma~\ref{energy} to
+$0,U,\ldots,(l-1)U$. The contact of any two of these points is at least
+that of $U$ with zero, at every place above $p$. Thus
+\[
+ \Pr(\pi u=v)\log p\le \frac{l(l+1)}6\htc(U)
+                      +\frac{\tfrac12\log l+2c_E}{l-1}.
+\]
+Take $l=\max(2,\lceil ((D/\mu)(1+\log(D/\mu)))^{1/3}\rceil)$.
+
+Choose the colours independently and uniformly. For a fixed
+permutation, one nonzero coordinate makes the sum uniform. For
+independent $\pi,\pi'$ the two colour events are independent over
+the colours whenever the images of the support are disjoint.
+By conditioning on $\pi'$ the probability of an intersection is at
+most $m^2\gamma$. This bounds the variance, over the colouring,
+of the probability in the assertion. Sum the squared errors over all
+$e,y$ and choose a single colouring with sum at most the expectation.
+\end{proof}
+
+This applies to the local example as well, since its one-step image
+probabilities are bounded by $1/(D-1)$. Balanced labels alone impose
+no further global relation.
+
+\begin{thebibliography}{9}\small
+\bibitem{BP} M. Baker and C. Petsche,
+\href{https://arxiv.org/abs/math/0507228}{Global discrepancy and small points on elliptic curves},
+\emph{Int. Math. Res. Not.} 2005 (61), 3791--3834.
+\bibitem{Mello} J. Mello,
+\href{https://arxiv.org/abs/2611.32749v3}{An elliptic Lehmer bound of exponent one at a supersingular prime},
+arXiv:2611.32749v3 (2026).
+\bibitem{Sil} J. H. Silverman,
+\emph{The Arithmetic of Elliptic Curves}, second edition, GTM 106,
+Springer, 2009.
+\bibitem{Yap} \href{https://hexagonmath.org/pdf/2611.00887v1}{Elliptic Lehmer bounds over global fields},
+Hexagon 2611.00887v1 (2026), research draft.
+J. W. Yap is listed as a contributor.
+\end{thebibliography}
+\end{document}

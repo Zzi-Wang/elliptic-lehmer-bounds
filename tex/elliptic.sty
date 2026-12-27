@@ -1,0 +1,58 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{elliptic}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[a4paper,top=28mm,bottom=28mm,left=27mm,right=27mm]{geometry}
+\RequirePackage{mathtools,amsthm,newtxtext,newtxmath,microtype,booktabs,enumitem,xcolor}
+\RequirePackage[unicode,pdfencoding=auto,bookmarksnumbered=true,hidelinks]{hyperref}
+\RequirePackage{fancyhdr,lastpage}
+\hypersetup{pdfauthor={},pdfsubject={Elliptic Lehmer bounds. Research draft for independent review.},
+  pdfkeywords={elliptic Lehmer problem, canonical height, research draft}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\definecolor{ink}{HTML}{253950}
+\definecolor{muted}{HTML}{4D5866}
+\newcommand{\paperlink}[1]{\href{https://github.com/Zzi-Wang/elliptic-lehmer-bounds/blob/main/papers/#1.pdf}{\texttt{#1.pdf}}}
+\newcommand{\runningtitle}[2]{%
+  \fancyhf{}
+  \fancyhead[L]{\sffamily\footnotesize\color{ink}\textbf{ELLIPTIC LEHMER BOUNDS}\quad / \quad #1\quad #2}
+  \fancyhead[R]{\sffamily\footnotesize\color{ink}\textbf{RESEARCH DRAFT}}
+  \fancyfoot[L]{\sffamily\footnotesize\color{muted}27 December 2026\quad / \quad Independent review pending}
+  \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage\quad / \quad\pageref*{LastPage}}
+  \renewcommand{\headrulewidth}{.35pt}
+  \renewcommand{\footrulewidth}{.35pt}
+  \setlength{\headheight}{14pt}
+  \setlength{\headsep}{15pt}
+  \setlength{\footskip}{28pt}
+  \pagestyle{fancy}}
+
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.7pt}
+\setlength{\parindent}{1.15em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\htc}{\widehat h}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\header}[2]{\hypersetup{pdftitle={#1}}\noindent
+{\fontsize{20}{23}\selectfont\bfseries #2\par}
+\vspace{1mm}\noindent{\small\sffamily\color{muted}%
+  \href{https://github.com/Zzi-Wang/elliptic-lehmer-bounds}{GitHub   /   Zzi-Wang/elliptic-lehmer-bounds}%
+  \hfill Prepared with OpenAI Codex\par}%
+  \vspace{1mm}\noindent\rule{\linewidth}{0.5pt}\vspace{1mm}\par}
+\newenvironment{lead}{\begingroup\small\noindent\textbf{Abstract.}\ }{\par\endgroup\vspace{1.5mm}}
+\raggedbottom

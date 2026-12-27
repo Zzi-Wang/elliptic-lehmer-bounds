@@ -1,0 +1,1226 @@
+\documentclass[11pt]{article}
+\usepackage{elliptic}
+\setlength{\parskip}{.8pt}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\expt}{\operatorname{expn}}
+\newcommand{\codi}{\operatorname{codim}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\tuplerp}{\mathbf P}
+\newcommand{\tuplerq}{\mathbf Q}
+\newcommand{\tuplerr}{\mathbf R}
+\newcommand{\dd}{\mathrm d}
+\runningtitle{III}{Powers of an elliptic curve}
+\begin{document}
+\header{A relative height bound on powers of a non-CM elliptic curve}
+{A relative height bound on powers\\of a non-CM elliptic curve}
+\begin{lead}
+Let $E$ be a non-CM elliptic curve over the rationals. We study
+the relative Lehmer problem for $E^g$ over the full torsion field.
+For a weakly transverse subvariety of obstruction index $\omega$,
+our bound for its essential minimum is
+$c\,\omega^{-1}\exp(-C(\log(3\omega))^{g/(g+1)})$. For points,
+we also obtain a lower bound for the determinant of the height
+pairing in terms of the joint degree. We adapt Goel's interpolation
+and rank argument. In positive dimension, adding all torsion
+translates of a suitable prime order permits the use of ordinary
+primes as well. For points we use one fixed supersingular prime.
+A local calculation on the quotient by the actual internal
+translations gives an integral rank estimate on the original
+variety. This avoids a loss depending on the prime part of the
+degree. The logarithmic norm error in the determinant estimate
+remains, and the exact inverse-degree conjecture is open in this
+argument.
+\end{lead}
+
+\section{Statement and proof strategy}
+
+Fix a non-CM elliptic curve $E/\Q$. For $g\ge1$ put
+\[
+ A=E^g,\quad F=\Q(E_{\tors})=\Q^{\ab}(E_{\tors}),\quad
+ H=G_F,\qquad h(\tuplerp)=\sum_{i=1}^g\htc(P_i),\quad
+                   \theta_g=\frac{g}{g+1}.
+\]
+Here $G_L=\Gal(\overline\Q/L)$, and $\htc$ is the absolute
+canonical height for the origin divisor. The field identity follows
+from the Weil pairing and Kronecker--Weber. Fix a projectively
+normal embedding by a sufficiently high symmetric power of the
+product polarization. All degrees use this embedding, including
+those of reducible sets, with all geometric components counted.
+
+For a nonempty irreducible proper subvariety $V$ over
+$\overline\Q$ let
+\[
+ \omega(V)=\min_{Z\supseteq V}(\deg Z)^{1/\codi Z},\qquad
+ \mu(V)=\inf\{u:\{x\in V:h(x)\le u\}\text{ is Zariski dense in }V\},
+\]
+where $Z$ is proper, reduced, equidimensional and defined over $F$.
+We say $V$ is weakly transverse if it is contained in no torsion
+translate of a proper abelian subvariety. For a point this means
+that its coordinates are linearly independent over $\Q$ modulo
+torsion, since $\operatorname{End}_{\overline\Q}E=\Z$.
+All implicit constants below may depend on $E,g$ and the fixed
+embedding.
+
+\begin{theorem}\label{thm:main}
+Every weakly transverse $V$ as above satisfies
+\begin{equation}\label{eq:main}
+ \boxed{\qquad
+    \mu(V)\gg\omega(V)^{-1}
+                \exp\big(-C_g(\log(3\omega(V)))^{\theta_g}\big).
+     \qquad}
+\end{equation}
+For a weakly transverse point $\tuplerp$, let $D=[F(\tuplerp):F]$ and
+let $G(\tuplerp)=(\langle P_i,P_j\rangle)$ be its N\'eron--Tate
+height pairing matrix. Then
+\begin{align}
+ h(\tuplerp)&\gg D^{-1/g}\exp\big(-C'_g(\log(3D))^{\theta_g}\big),
+                                                \label{eq:point}\\
+ \prod_i\htc(P_i)&\ge\det G(\tuplerp)
+      \gg D^{-1}\exp\big(-C''_g(\log(3D))^{\theta_g}\big).
+                                                \label{eq:product}
+\end{align}
+\end{theorem}
+
+The point degree here is the degree of the whole tuple. The
+right sides of \eqref{eq:point} and \eqref{eq:product} also hold
+with the absolute degree, which can be larger.
+The factor multiplying the inverse power of the degree is explicit
+in scale. It is larger asymptotically than $D^{-\epsilon}$ for any
+fixed $\epsilon>0$, but tends to zero.
+
+\paragraph{Relation with previous arguments.}
+Goel's preprints \cite{GoelG,GoelE} treat the relative problem
+using supersingular primes. The general theorem of \cite{GoelG}
+has a wider range of ambient varieties and gives the exponents
+up to an arbitrary fixed epsilon. Here we keep the setting of
+powers of one elliptic curve and replace that loss by the functions
+above. The interpolation argument in \cite[\S4]{GoelG} uses
+supersingular primes to increase the degree of a positive-dimensional
+component. Section~\ref{sec:positive} replaces that step with a
+full family of torsion translates at a growing good prime. At the
+fixed supersingular prime used for points, the method of
+\cite[\S\S6--9]{GoelG} includes a contribution from the $p$-part
+of the relative degree. Our treatment of the internal translation
+subgroup occupies Sections~\ref{sec:local}--\ref{sec:deep}.
+
+The induction uses \eqref{eq:product} only in smaller positive
+dimensions. When $g=1$ the positive-dimensional part of the
+interpolation argument is empty, and a complete fibre can be removed
+without any subsequent change of basis. Thus the proof includes
+its own one-dimensional base case. The more precise one-dimensional
+constant in \cite{Affine} is unnecessary here.
+
+\section{Evaluation spaces and a rank comparison}
+\label{sec:prelim}
+
+Write $\mathcal L$ for the fixed very ample line bundle on $A$.
+Normalize its metrics by the rigidified canonical construction, so
+the height for $\mathcal L$ is a fixed positive multiple of $h$.
+For a set $X$ write $H_X(k)$ for the rank of the degree $k$
+evaluation map, equivalently the Hilbert function of its Zariski
+closure. Ranks are computed on finite subsets, also for dense sets.
+The following form of \cite[(4)]{GoelG} will be used twice.
+
+\begin{lemma}\label{lem:rank}
+Outside a fixed finite list of rational primes use good models
+and evaluate sections in unit integral frames. Let $X$ be a
+nonempty set of points of height at most $h_0$. At a prime
+$\ell$ outside the list suppose that on a proportion at least
+$\delta$ of prolongations the evaluation matrix in degree $k\ge1$
+has an integral approximation of rank at most $r_0$ with every
+entry of the error of valuation at least $u$, normalized by
+$v_w(\ell)=1$. It suffices to have this on each finite test of
+rows for the basis described below. Then
+\begin{equation}\label{eq:det}
+        \delta\,u\log\ell\,(H_X(k)-r_0)_+
+                   \le C H_X(k)\big(\log(2k)+kh_0\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We recall the small bases used in \cite[\S2]{GoelG}. For
+$0\le j<4$ the modules with degree-$a$ piece
+\[
+  H^0(A,\mathcal L^{4a+j})=
+  H^0(A,[2]_*\mathcal L^j\otimes\mathcal L^a)
+\]
+are finite over the section ring by Serre's finiteness theorem.
+Using fixed homogeneous generators recursively gives spanning
+products of $O(\log(2k))$ iterated pullbacks of generators and
+low-degree sections. The rigidified isomorphism
+$[2]^*\mathcal L\simeq\mathcal L^4$ is isometric. Hence one can
+select a basis whose log sup norms are at most
+$C_w\log(2k)$, with $C_w\ge0$ vanishing outside a fixed finite
+set. The data and the isomorphism extend integrally away from
+a fixed finite set, giving integral sections at all the places
+used in \eqref{eq:det}.
+
+Let $h_1=H_X(k)$. Choose one nonzero $h_1$ by $h_1$ minor in
+characteristic zero. The product formula for the determinant in
+the tensor product of the row fibres gives the negative sum of
+the $k$-fold heights of the selected points as its total log norm.
+The sup norms and the archimedean factorial bound contribute at
+most $O(h_1\log(2k))$, since $h_1\ll k^g$. In the local expansion
+at every selected prolongation at least $(h_1-r_0)_+$ error columns
+must occur. This gives \eqref{eq:det}. Only the local approximation
+may vary with the prolongation.
+\end{proof}
+
+\subsection{Powers of local equations}
+
+At such a good prime suppose a set of rows in $A$ satisfies all
+integral homogeneous equations of $W\subseteq A$ to depth $b>0$.
+An equation is tested on a locally normalized projective row.
+For any positive integer $m$ the matrix has an integral approximation
+to depth $mb$ with rank at most
+\begin{equation}\label{eq:intrinsic}
+                   C_A m^g H_W(\lfloor k/m\rfloor).
+\end{equation}
+Here the equations need only hold at the indicated prolongation.
+This is a version of the product construction in
+\cite[\S2.2]{GoelG} using the intrinsic dimension.
+
+Indeed choose $g+1$ linear forms giving a finite projection of
+$A$, and finitely many homogeneous module generators for its
+coordinate ring over the ring in these forms. After excluding
+finitely many primes the generating property holds integrally
+in all degrees, by spreading out the finitely many multiplication
+identities for the generators. For a fixed module generator write
+the remaining exponent as $\nu=m\beta+\gamma$ with
+$0\le\gamma_i<m$. There are at most $m^g$ possible remainders
+since the sum of their entries is prescribed modulo $m$.
+In degree $|\beta|$ take the lattice of equations of $W$ in
+the projection variables. It is saturated. Echelonize its
+reduction in a monomial order and lift the pivots integrally.
+If $Z^\beta$ is the leading monomial of such a reduction, use
+$Z^\gamma f^m$ with $f$ the lifted equation. These replacements
+have different leading monomials modulo the maximal ideal and
+extend to an integral invertible change in the free polynomial
+space. Each replaced column has depth at least $mb$. The number
+of omitted columns for each remainder is at most
+$H_W(\lfloor k/m\rfloor)$ by monotonicity of the Hilbert function.
+Restoring the generators and the original columns gives
+\eqref{eq:intrinsic}. No inverse between two redundant families
+of sections is required.
+
+\subsection{Isolated components}
+
+For a reduced equidimensional closed set $W$ of dimension $r$
+in $\mathbb P^N$ we use Chardin's upper bound
+\cite[p.~306]{Chardin},
+\begin{equation}\label{eq:hilbert}
+                     H_W(k)\le (\deg W)\binom{k+r}{r}.
+\end{equation}
+When every component is an irreducible component of a system
+of equations of degree at most $u$, the complementary estimate is
+\begin{equation}\label{eq:lower}
+           H_W(k)\gg_N(\deg W)k^r\quad(k\ge C_Nu),
+                    \qquad H_W(k)=|W|\quad(r=0,\ k\ge C_Nu).
+\end{equation}
+We give an argument for this version of the lower estimate used
+in \cite[(9)]{GoelG}, to specify the treatment of additional
+components and multiplicities.
+
+First take a set of isolated points of the system in $\mathbb P^n$,
+in one affine chart. Work over an algebraically closed field.
+To separate a chosen point $x$, take $n$ linear combinations
+$f_1,\ldots,f_n$ of the dehomogenized equations that form a system
+of parameters in the regular local ring $R_x$. This is possible
+by successive prime avoidance since the original local ideal is
+primary to the maximal ideal. Degrees remain at most $u$. Write
+\[
+              f_i(Y)-f_i(X)=\sum_{j=1}^n
+                              A_{ij}(X,Y)(Y_j-X_j)
+\]
+using telescoping differences. The degree in $X$ of each entry
+is at most $u-1$. Take $Y$ in the Artin ring $C=R_x/(f_1,\ldots,f_n)$.
+At any other point $x'$ in the given set, $A(x',Y)$ kills a vector
+with a unit coordinate, so its determinant is zero.
+
+At $x$ the determinant is nonzero in $C$. Indeed the comparison
+between the Koszul resolutions of $C$ and the residue field,
+for the regular sequences $(f_i)$ and $(Y_j-x_j)$, lifts the
+quotient $C\to k(x)$ by the above matrix. On the highest terms
+it is multiplication by $\det A(x,Y)$. The induced map
+\[
+               \operatorname{Ext}_{R_x}^n(k(x),R_x)
+                  \longrightarrow\operatorname{Ext}_{R_x}^n(C,R_x)
+\]
+is injective, since $\operatorname{Ext}_{R_x}^{n-1}(-,R_x)$
+vanishes on finite-length modules by the residue field resolution
+and induction. The two groups identify with $k(x)$ and $C$,
+respectively. A linear functional on $C$ detecting this determinant
+therefore gives a separating polynomial of degree at most $n(u-1)$.
+The case $n=0$ is immediate.
+
+For $r>0$ cut by $r$ general hyperplanes. The resulting $\deg W$
+points are distinct and avoid intersections with the other
+components of the original system. They are isolated in the
+sliced system. At each step the Hilbert difference is at least
+the Hilbert function of the reduced slice, by taking a linear
+nonzerodivisor and then passing to the reduced projective section.
+Summing the point bound $r$ times gives \eqref{eq:lower}.
+
+For $X\subseteq A$ let $Z_k(X)$ be the common zero set in $A$
+of all homogeneous degree $k$ equations of $X$. Its components
+of codimension $c$ in $A$ have total degree at most
+$(\deg A)k^c$ by successive B\'ezout. At each step keep components
+already contained in the target, and cut the other ones with a
+general member of the system. The sum of degrees weighted by
+$k^{\dim}$ does not increase. The fixed equations of $A$ have
+bounded degree and can be included in all applications of
+\eqref{eq:lower}.
+
+\section{Eliminating positive-dimensional obstructions}
+\label{sec:positive}
+
+Assume \eqref{eq:product} in all smaller positive dimensions. In this
+section $R$ tends to infinity and $L=\log(3R)$. Let $X$ denote the
+union of the $F$-conjugates of $V$.
+
+\begin{prop}\label{prop:interpolate}
+Fix $\eta>0$. There is a constant $B$ depending only on the fixed
+geometry such that, for $R$ sufficiently large, the hypotheses
+\begin{equation}\label{eq:interhyp}
+   \omega=\omega(V)\le R,\qquad
+             \mu(V)\le R^{-1}\exp(-\eta L^{\theta_g})
+\end{equation}
+on a weakly transverse $V$ imply that $V$ is a point and
+\[
+                |X|\ll(\omega L^B)^g,\qquad
+                H_X(k)=|X|\quad(k\ge C\omega L^B).
+\]
+The lower threshold for $R$ can depend on $\eta$.
+\end{prop}
+
+\subsection{The first system of equations}
+
+Take $a_0=10(g+1)^2$, $a_{j+1}=100(g+1)a_j$ and the $g+1$ degrees
+$k_j=\lceil\omega L^{a_j}\rceil$. The sets $Z_{k_j}(X)$ are
+proper by \eqref{eq:hilbert} applied to a minimizing obstruction
+and $H_A(k)\gg k^g$. The largest dimension of a component
+containing $V$ is nonincreasing and belongs to
+$\{0,\ldots,g-1\}$. Take two consecutive degrees $k_-,k_+$ with
+the same dimension $r$. A component $Y$ of this dimension
+containing $V$ at the higher degree is a component at both degrees.
+For the union $W$ of its $F$-conjugates, setting $c=g-r$, we have
+\begin{equation}\label{eq:W}
+          X\subseteq W\subseteq Z_{k_+}(X),\qquad
+               \omega^c\le\deg W\ll(\omega L^{a_-})^c .
+\end{equation}
+If $r=0$, $W=X$ and \eqref{eq:lower} proves the proposition.
+This suffices for $g=1$.
+
+Let $S=\Stab(Y)^0$, $s=\dim S$. Each connected abelian subvariety
+of $E^g$ is the image of an integer matrix by complete reducibility
+and $\operatorname{End}_{\overline\Q}E=\Z$. It is defined over $\Q$
+and can be sent to a coordinate subproduct by an integral unimodular
+change. The latter assertion follows by taking a basis of the
+saturated lattice of the corresponding rational subspace of $\Q^g$.
+In particular $S=\Stab(W)^0$, since the identity component preserves
+each member and $S$ preserves all of them.
+
+If $s=r>0$, the component $Y$ is a translate of $S$.
+Take $c$ independent integral rows $u_i$ vanishing on $S$ with
+$\prod\|u_i\|^2\ll\deg S$, as in \cite[(7)]{GoelG}.
+Indeed the integral annihilator and the saturated lattice of the
+rational subspace have equal covolumes in their real spans.
+The degree of $S$ is a fixed multiple of the square of this latter
+covolume by integration of the product polarization on the complex
+torus. Minkowski's second theorem gives the required rows.
+The point $(u_i x)_i$, $x\in V$, is constant, weakly transverse
+and of degree at most the number of components of $W$.
+The induction hypothesis and
+$\htc(u_i x)\le \|u_i\|^2h(x)$ give
+\[
+             \mu(V)^c\gg(\deg W)^{-1}\exp(-C L^{\theta_c}).
+\]
+Since $\theta_c<\theta_g$, this contradicts
+\eqref{eq:interhyp} and \eqref{eq:W}.
+
+\subsection{All translates at a good prime}
+
+Assume $s<r$. The component count $b_W=|\pi_0(\Stab(W))|$ is
+at most $C(\deg W)^{g+2}$ by \cite[Lemma~4.3]{GoelG}. For the
+argument, intersect translates $Y-y$ to cut out $\Stab(Y)$.
+At each node not contained in the target, choose one translate
+cutting that node properly. The depth is bounded by $g+1$, and
+the degree of the children is at most a fixed constant times
+the degree of the node times $\deg Y$, by B\'ezout. Moreover
+$\Stab(Y)$ preserves every conjugate, since its components are
+torsion translates of $S$ and all torsion is rational over $F$.
+Its index in $\Stab(W)$ is at most the number of components of $W$.
+
+Choose a good prime
+\[
+                L^{g+2}\le\ell\le2L^{g+2},\qquad \ell\nmid b_W,
+\]
+avoiding the fixed exceptional primes of Section~\ref{sec:prelim}.
+This is possible by the prime number theorem and $\log b_W=O(L)$.
+There is no prescribed reduction type at $\ell$. Put
+\[
+                    X'=X+A[\ell],\qquad W'=W+A[\ell]
+\]
+using unions of all translates. If two translates of $W$ have one
+component in common, the entire translates agree by taking their
+$H$-orbits. Hence
+\begin{equation}\label{eq:degall}
+                       \deg W'=\ell^{2(g-s)}\deg W .
+\end{equation}
+
+At each prolongation of $\ell$, write $K_w$ for the kernel of
+reduction on $A[\ell]$. Put $b=1$ in the ordinary case and $b=2$
+in the supersingular case. Then
+\[
+  |K_w|=\ell^{bg},\qquad |K_w\cap S|=\ell^{bs},\qquad
+                \operatorname{depth}(T)\ge1/(\ell^b-1)
+                                             \quad(T\in K_w).
+\]
+Depth uses the minimum of the coordinate valuations at the origin,
+with $v_w(\ell)=1$. These assertions follow from the height of the
+formal group of $E$ at $\ell$ and the Newton polygon of
+$[\ell]$. The first nonzero term upon reduction has degree $\ell^b$,
+and the earlier coefficients are multiples of $\ell$.
+For the intersection with $S$ use the unimodular change above,
+which preserves the reduction kernel in both directions.
+
+Group the translates locally by the cosets of $K_w+S[\ell]$.
+There are $\ell^{(2-b)(g-s)}$ such groups. In each group, all the
+points lie modulo depth $1/(\ell^b-1)$ on one translate $W+\tau$.
+They satisfy its integral equations to that depth. The $S$ part
+may be absorbed into $W$, and the remaining assertion is
+compatibility of the good model with translation.
+
+For any $k\le R L^{a_g+2}$ use the dense points of height at most
+$2R^{-1}\exp(-\eta L^{\theta_g})$ in $X$ and all their translates.
+Set $u=\lceil C_1 L\rceil$ and $m=(\ell^b-1)u$. If $k\ge m$,
+applying \eqref{eq:intrinsic} and \eqref{eq:hilbert} separately
+within each group gives a rank bound at precision $u$ of
+\[
+             C \ell^{(2-b)(g-s)} m^{g-r}(\deg W) k^r .
+\]
+By \eqref{eq:det} with $\delta=1$, choosing $C_1$ sufficiently
+large yields
+\begin{equation}\label{eq:rankW}
+  H_{X'}(k)\ll
+   \ell^{(2-b)(g-s)}(\ell^b L)^{g-r}(\deg W)k^r
+           \ll L^{(2g+5)g}(\deg W)k^r .
+\end{equation}
+In the last step $(2-b)(g-s)+b(g-r)\le2g$. The row set is
+the same at all prolongations. Only the local partition and
+the approximating matrices vary.
+
+\subsection{The second system of equations}
+
+Take $g+1$ equally spaced exponents in $[a_+/3,a_+/2]$ and degrees
+$k=\lceil\omega L^a\rceil$ for these exponents. We have
+\[
+               W'\subseteq Z_k(X'),\qquad H_{X'}(k)=o(k^g).
+\]
+For the inclusion, pull an equation back by translation by $\tau$.
+Its restriction to $X$ vanishes. Multiply by a section of
+$\mathcal L^{2k}\otimes(t_\tau^*\mathcal L^k)^{-1}$
+missing the generic point of every component of $W$. This bundle
+is algebraically equivalent to $\mathcal L^k$, hence a translate
+of it and globally generated. Projective normality and $2k\le k_+$
+give vanishing on $W$. This works for each $\tau$. The rank
+assertion follows from \eqref{eq:W} and \eqref{eq:rankW}.
+
+Take the maximum dimension of a component containing \emph{some}
+component of $W'$. It repeats at two consecutive degrees.
+Write $k$ for the upper degree and $r'\ge r$ for this dimension.
+The ratio of degrees tends to infinity, so \eqref{eq:lower} applies
+at $k$ to components of this dimension selected at the upper degree since
+they are also components at the lower one.
+
+If $r'>r$, take the $H$-orbit union $W''$ of one such component
+containing $Y^\sigma+\tau$. Translating back gives an obstruction
+of codimension $g-r'$ through $V$, since $\tau$ is rational over
+$F$. Thus
+\[
+  \omega^{g-r'} k^{r'}\ll H_{X'}(k)
+       \ll L^{(2g+5)g}(\omega L^{a_-})^{g-r} k^r ,
+\]
+contradicting $a\ge a_+/3>(2g+5)g+ga_-$. If $r'=r$, \emph{every}
+component of $W'$ is a component of the system at both degrees.
+Consequently \eqref{eq:lower}, \eqref{eq:degall} and
+\eqref{eq:rankW} give
+\[
+       \ell^{2(g-s)}(\deg W)k^r
+           \ll \ell^{(2-b)(g-s)}(\ell^b L)^{g-r}(\deg W)k^r,
+           \qquad \ell^{b(r-s)}\ll L^{g-r}.
+\]
+The latter is impossible by the choice of $\ell$. This proves
+Proposition~\ref{prop:interpolate}. \hfill$\square$
+
+\begin{remark}
+The saving $\ell^{b(r-s)}$ explains the separate treatment of
+translates. On a point the saving is absent. The estimates in
+the following sections address that case.
+\end{remark}
+
+\section{Interpolation on a local quotient}
+\label{sec:local}
+
+Choose once and for all a good supersingular prime $p\ge5$ outside
+the fixed exceptional set such that the full torsion image of
+$G_\Q$ contains the factor $\GL_2(\Z_p)$ supported at $p$.
+Such a prime exists by Elkies' theorem \cite{Elkies} and the open
+image theorem \cite{Lom}. Work at a prolongation $w$ of $p$.
+Normalize $v_w(p)=1$ and use the left value at each upper
+ramification break. Write $I^t$ for the absolute upper groups and
+$I_m=I^{(m-1)+}$ for $m\ge1$.
+
+We use two local facts. The first, as in \cite[Lemma~2.1]{GoelE},
+is that for an algebraic integer $a$, $0\le u<t$ and $\gamma\in I^t$,
+\begin{equation}\label{eq:disp}
+               v_w(\gamma a-a)\ge\int_u^t
+                                             \frac{\dd v}{|I^v a|}.
+\end{equation}
+Indeed pass to a finite Galois extension over its maximal unramified
+subfield, with group $G$, let $U$ stabilize $a$ and take a
+uniformizer $\pi$. If $\gamma\notin U$ and $\pi_U$ is its norm
+down to the fixed field of $U$, the uniformizer displacement
+formula gives
+\[
+ v_w(\gamma a-a)\ge v_w(\gamma\pi_U-\pi_U)
+                = \sum_{\sigma\in U} v_w(\gamma\pi-\sigma\pi).
+\]
+For the equality evaluate $\prod_{\sigma\in U}(X-\sigma\pi)$
+minus its $\gamma$-conjugate at $\gamma\pi$. The constant
+coefficient gives the valuation since every coefficient is
+an integral polynomial in $\pi_U$ over the unramified field.
+Integrate the sizes of the intersections of $U\gamma$ with the
+lower groups and use Herbrand's change of variable
+\cite[Ch.~IV]{Serre}. On the indicated interval these sizes
+are $|U\cap G_b|$ at lower index $b$, giving \eqref{eq:disp}.
+For a point of good reduction in place of $a$ we may use the
+depth of its displacement. Subtract a common unramified lift of
+the reduction and apply the coordinate bound.
+
+Second, put $\OO=\Z_{p^2}$ for the ring of integers of the unramified
+quadratic extension of $\Q_p$. The formal group of $E$ over that
+extension is a Lubin--Tate group for $-p$, since $[-p]$ has linear
+term $-pX$ and reduction $X^{p^2}$. The formal logarithm gives
+uniqueness of the formal group with this endomorphism.
+Its $p$-power torsion accounts for all the $p$-power torsion of $E$.
+Thus $E[p^e]$ is free of rank one over $\OO/p^e$, and the images
+of $I_m$ and $I^m$ on the Tate module both equal
+\begin{equation}\label{eq:lt}
+                               1+p^m\OO .
+\end{equation}
+This follows from Lubin--Tate reciprocity and the unit filtration
+in local class field theory \cite[Ch.~XV]{Serre}. Unramified base
+change preserves the positive upper numbering. In particular the
+image of $I_m$ fixes $E[p^e]$ for $m\ge e$. Any nonzero $p$-torsion
+point has depth $1/(p^2-1)$ by the Newton polygon. The integral
+coordinates of $\OO$ and its endomorphisms in this proof are local.
+
+\subsection{One uniformizer, all rows in a fibre}
+
+Let $T$ be an arbitrary subgroup of $A[p^e]$, $e\ge0$, and
+$m\ge\max(1,e)$. Let $q:A\to A'=A/T$ be the quotient map.
+Over the fixed field of the image of $I_m$ in a sufficiently
+large finite Galois extension, $T$ is pointwise fixed.
+Its closure in the finite flat $A[p^e]$ is finite flat by
+torsion-freeness over a discrete valuation ring. The quotient
+by this closure is an abelian scheme by
+\cite[Proposition~2.5.1]{Carls}. In particular $q$ is finite
+locally free of rank $|T|$ on these models. Every geometric point
+of the special fibre of the quotient has a single geometric
+preimage, because the $p$-rank of $A$ is zero.
+
+\begin{lemma}\label{lem:quotient}
+Let $\YY\subseteq A'(\overline{\Q}_p)$ be finite and nonempty.
+Assume that for a common local translation $b$ the set
+$\YY-b$ is stable under the ordinary action of $I_m$ and every
+$I^m$-orbit there has at least $R_0\ge2$ points.
+Suppose $p^J\ge R_0$ and $[p^J]$ is injective on $\YY$.
+For
+\[
+                            X=q^{-1}([p^J]\YY)
+\]
+and any collection of integral sections of one line bundle on the
+original good model, the evaluation matrix in unit frames has
+an integral approximation of precision $K_0\ge1$ integral and rank
+at most
+\begin{equation}\label{eq:quotient}
+                  \frac{2}{R_0}\binom{K_0+g}{g+1}|X|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a single $I_m$-orbit $\mathcal B$ of $\YY-b$. Work in a finite
+Galois extension containing all relevant data. Let $k_*$ be the
+fixed field of the image of $I_m$, and let $M$ be the fixed
+field of the stabilizer of one label inside this image.
+Then $M/k_*$ is totally ramified. Subtract a common integral lift
+of the reduction over $k_*$, enlarging the initial unramified
+extension first if needed. The $g$ formal coordinates of the
+chosen point are integral polynomials in a uniformizer $\pi$ of
+$M$ with coefficients in $\OO_{k_*}$. On the orbit the same
+polynomials are evaluated at its conjugates $\pi_i$, indexed by
+the labels. For $m-1<t\le m$, the $I^t$-orbit sizes in the two
+labellings coincide.
+
+From each $I^m$-orbit $B$ in $\mathcal B$ choose
+$\lceil |B|/R_0\rceil$ labels. Their union $\mathcal B_0$ has
+size at most $2|\mathcal B|/R_0$. Each $I^t$-orbit contains a
+fraction at least $1/R_0$ of selected labels since it is a union
+of $I^m$-orbits. By \eqref{eq:disp} and nesting,
+\[
+  \sum_{a\in\mathcal B_0} v_w(\pi_i-\pi_a)
+      \ge\int_{m-1}^m
+        \frac{|\mathcal B_0\cap I^t i|}{|I^t i|}\,\dd t
+      \ge1/R_0 .
+\]
+
+Thus for $Q(Z)=\prod_{a\in\mathcal B_0}(Z-\pi_a^{p^J})$ we have
+$v_w(Q(\pi_i^{p^J}))\ge1$. Indeed modulo $p$ each factor is the
+$p^J$th power of the corresponding difference.
+
+On the formal group of the quotient, the series of $[p]$ have all
+partial derivatives divisible by $p$, by the invariant differential
+identity. Modulo $p$ every exponent is therefore a multiple of $p$,
+even over this ramified base with possibly nonreduced reduction
+modulo $p$. By iteration the series of $[p^J]$ involve only
+$p^J$th powers of the variables modulo $p$. Substituting the above
+polynomials shows that the final coordinates take the form
+\[
+                       z_i=P(\pi_i^{p^J})+p\Delta_i .
+\]
+Here $P$ is a common integral vector of series with constant
+terms in the maximal ideal, and $\Delta_i$ are integral. The
+original constant terms need not vanish modulo $p$. They are
+included in the substitution. The translation $b$ is absorbed
+in the choice of the final centre.
+
+For an integral power series $G$, expand $G(P(Z)+p\Delta_i)$
+in the $g$ increments. For a multi-index $\alpha$ of total
+degree $<K_0$ keep
+$p^{|\alpha|}\Delta_i^\alpha G_\alpha(Z)$, reducing $G_\alpha$
+modulo $Q^{K_0-|\alpha|}$ by Weierstrass division.
+All higher terms and all multiples of $Q^{K_0-|\alpha|}$ discarded here
+have valuation at least $K_0$ on evaluation. The number of
+common value vectors is bounded by
+\[
+    |\mathcal B_0|\sum_{|\alpha|<K_0}(K_0-|\alpha|)
+                   =|\mathcal B_0|\binom{K_0+g}{g+1}.
+\]
+
+Finally the completed source local ring over the chosen target
+disc is a free module of rank $|T|$ over the completed target
+ring. There is just one point over its closed point after
+splitting, and the map is finite flat. In a unit local frame
+expand each original section in this fixed module basis.
+Approximate its coefficient functions on the quotient as above
+and use the exact integral basis values at the actual preimages.
+This multiplies both the rank bound and the row count by $|T|$.
+Changing unit frames preserves the assertion. Summing over
+$\mathcal B$ and using $|X|=|T||\YY|$ proves \eqref{eq:quotient}.
+\end{proof}
+
+\subsection{An affine action modulo an arbitrary subgroup}
+
+Suppose $\ZZ+T=\ZZ$ is finite and
+\[
+                   \sigma\ZZ=\ZZ+f(\sigma)
+                              \quad(\sigma\in I_m)
+\]
+for a homomorphism $f:I_m\to A[p^e]/T$ factoring through
+\eqref{eq:lt}. Subtraction of $f(\sigma)$ gives an affine action on
+$q(\ZZ)$. The elements of $A[p^e]/T$ are interpreted as points
+of $A'$. The subgroup $T$ need not be stable under $\OO$.
+
+\begin{lemma}\label{lem:affine}
+Assume every $p$-power acts injectively on $q(\ZZ)$ and each
+$I^m$-orbit for the affine action has size at least $p^J$, $J\ge1$.
+Set $j=J+1$. At some $l\ge m$ the set $[p^j]q(\ZZ)$ admits a
+common local translation making it stable under the ordinary
+action of $I_l$, with each $I^l$-orbit of size at least $p^J$.
+In particular \eqref{eq:quotient} holds with $R_0=p^J$ on
+\begin{equation}\label{eq:refill}
+                             X=[p^{j+J}]\ZZ+T .
+\end{equation}
+The chosen $l$ and the common translation may vary with the place.
+\end{lemma}
+\begin{proof}
+The case $e=0$ is immediate. Choose a $\Z_p$-basis $1,\alpha$ of
+$\OO$. In the local group write $1+p^m Z$ in additive coordinates
+$Z\bmod p^e$. The homomorphism factors through this quotient since
+the $p^e$th powers fill $1+p^{m+e}\OO$ and $e\le m$.
+Take lifts $x,y\in A[p^e]$ for its values on $1,\alpha$.
+Put
+\[
+              v=y-\alpha x,\qquad
+              p^a=\ord(v\bmod\OO T),\qquad
+              k=(a-j)_+,\qquad l=m+k.
+\]
+Here $\OO T=T+\alpha T$, so the displayed class is independent of
+the lifts. One cannot apply $\alpha$ directly to the quotient
+by $T$.
+
+Since $p^{k+j}v\in T+\alpha T$, choose $x_0$ with
+\[
+              x_0\equiv[p^{k+j}]x,\qquad
+         \alpha x_0\equiv[p^{k+j}]y\pmod T .
+\]
+Take $V\in A[p^{l+e}]$ with $[p^l]V=x_0$. For $g\in I_l$
+this gives
+\[
+                     (g-1)V\equiv[p^j] f(g)\pmod T,
+\]
+since the level $m$ coordinates of a level $l$ element are
+multiplied by $p^k$. Thus the map
+$q(z)\mapsto [p^j]q(z)-q(V)$ intertwines the affine action
+and the ordinary action there. It is bijective onto its image by
+the injectivity assumption. If $k=0$, the required orbit bound
+follows at once.
+
+If $k>0$, the class of $[p^{k+1}]v$ modulo $\OO T$ has order
+exactly $p^J$. There is an $\OO$-linear row
+$\lambda:A[p^e]\to E[p^e]$ killing $\OO T$ and preserving this
+order. In Smith coordinates take a component of the quotient
+where the order is attained, and embed $\OO/p^d$ into $\OO/p^e$
+by multiplying by $p^{e-d}$. Lift the row coefficients to $\OO$.
+The same row then acts by Lubin--Tate endomorphisms on the
+formal group over the unramified quadratic field, commuting with
+inertia.
+
+Suppose an orbit of the affine action of $I_{l+1}=I^{l+}$ has
+size $b_0<p^J$. Then $b_0\mid p^{J-1}$ as this is a pro-$p$ group.
+Choose lifts $z_i$ to $\ZZ$ for all the classes in this orbit.
+Take $V_0$ with $[p^{l+1}]V_0=[p^{k+1}]x$. Subtract from every
+$z_i-V_0$ a common unramified lift $z_*$ of their reduction.
+This is possible because all the translations are $p$-primary.
+The point
+\[
+             R_*=[p^{J-1}/b_0]\sum_i\lambda(z_i-V_0-z_*)
+\]
+is an ordinary point in a finite local extension, since these
+series converge in a common finite extension.
+
+If $g\in I_{l+1}$ acts by $1+p^{l+1}(u_0+u_1\alpha)$ then,
+after the affine permutation of the terms and the removal of
+the ambiguity by $\lambda T=0$,
+\[
+                      gR_*-R_*=[p^{J-1}u_1]\lambda([p^{k+1}]v).
+\]
+This has image in a group of order $p$ and is nonzero on
+$I^{l+1}$ by \eqref{eq:lt}. On the whole interval $l<t\le l+1$
+the ordinary orbit of $R_*$ has size at most $p$. By
+\eqref{eq:disp} a nonzero displacement at the upper endpoint has
+depth at least $1/p$, contradicting depth $1/(p^2-1)$.
+Thus every $I^{l+}$-orbit has at least $p^J$ points, as does every
+$I^l$-orbit. The extra step in $j=J+1$ ensures a full interval
+for this argument. The hypotheses of Lemma~\ref{lem:quotient}
+now hold with $\YY=[p^j]q(\ZZ)$ and level $l$.
+The full preimage of $[p^J]\YY$ under $q$ is exactly \eqref{eq:refill}.
+\end{proof}
+
+\section{The actual global orbit}
+\label{sec:orbit}
+
+Set $U=\Q(E[n]:p\nmid n)$ and let $\rho$ be the full torsion
+representation. For $m\ge1$ put
+\[
+              \Gamma_m=1+p^m M_2(\Z_p),\qquad
+              G_m=\rho^{-1}(\Gamma_m)\subseteq G_U,
+\]
+regarding $\Gamma_m$ as the pure subgroup acting trivially
+away from $p$. Thus $G_m/H=\Gamma_m$ and
+$[G_U:G_m]\ll_p p^{4m}$. Good reduction gives that $U$ is
+unramified at $p$. The square of arithmetic Frobenius induces
+a central element on $U/\Q$ since its action on prime-to-$p$
+torsion is $[-p]$. In particular the same restriction is obtained
+at every prolongation. These are the pure-factor versions of the
+filtration in \cite[\S3]{GoelE}.
+
+The quotient $\Gamma_m/\Gamma_{m+u}$, $u\le m$, has additive
+coordinates $(g-1)/p^m\bmod p^u$, and the $p^k$th powers in
+$\Gamma_m$ fill $\Gamma_{m+k}$ by the logarithm. The images of
+$I^m$ as the prolongation varies span the graded space
+$\Gamma_m/\Gamma_{m+1}=M_2(\F_p)$. Indeed \eqref{eq:lt} supplies
+the scalars and a nonscalar matrix. The conjugate differences
+of a nonscalar span $\mathfrak{sl}_2(\F_p)$. This is a nonzero
+invariant subspace, hence an ideal by extracting the linear
+terms of both elementary unipotent actions. Use simplicity for
+$p\ge5$. As the conjugation depends only on the residual matrix,
+for any proper subspace a proportion at least
+\[
+                              \beta=1/|\GL_2(\F_p)|
+\]
+of prolongations have image not contained in that subspace.
+Proportions use Haar probability on $G_\Q$, equivalently the
+local degree weights on every finite Galois level.
+
+For a weakly transverse point $\tuplerp$, put $O=H\tuplerp$ and let
+\[
+        T=\{t\in A[p^\infty]:O+t=O\},\qquad p^e=\expt T,
+\]
+where $\expt$ denotes the exponent of a finite group. We first assume
+\begin{equation}\label{eq:nofull}
+             T\not\supseteq E[p]\otimes u
+                        \qquad(0\ne u\in\F_p^g).
+\end{equation}
+Here $E[p]\otimes u$ means the full group of points $(u_i t)_i$
+for $t\in E[p]$. Section~\ref{sec:balance} removes this assumption.
+Every fibre in $O$ modulo $p$-primary torsion is a full $T$-coset,
+by transitivity and the fact that $H$ fixes torsion.
+
+Let $\pi$ denote projection modulo all torsion. Take $n\ge1$
+least such that $G_n$ preserves the set $\pi O$. Such a level
+exists since the stabilizer is open and the $\Gamma_n$ decrease
+to the identity. If $g\in G_n$, matching one point and taking
+$H$-orbits shows that $gO$ differs from $O$ by a common torsion
+translation. Hence $G_n$ preserves $T$, and
+\begin{equation}\label{eq:endepth}
+                                  e\le n .
+\end{equation}
+Otherwise take a point in $T$ of order $p^{n+1}$. Write its
+$p^n$-multiple as two rows of length $g$ modulo $p$ in a basis
+of $E[p]$. At least one row $u$ is nonzero. Applying
+$1+p^nB$ and subtracting the original point, as $B$ varies, gives
+every element of $E[p]\otimes u$ inside $T$, a contradiction.
+
+The prime-to-$p$ displacement modulo internal translations is
+zero, since $\Gamma_n$ is pro-$p$ and acts trivially on prime-to-$p$
+torsion. After one common $p$-primary translation, continue to
+write $O$ for the orbit and put $Y=[p^e]O$. We can arrange
+\begin{equation}\label{eq:norm}
+ \begin{aligned}
+            gO&=O+u_g,\quad u_g\in A[p^\infty]/T,\\
+            gY&=Y+\varphi(g),\quad \varphi(g)=[p^e]u_g,\quad
+                         \varphi:\Gamma_n\longrightarrow A[p^n],\\
+      \varphi((1+p^n)1)&=0,\qquad p^a=\expt \varphi(\Gamma_n).
+ \end{aligned}
+\end{equation}
+To see this, $Y$ has no $p$-primary differences between distinct
+points. Its displacement is a genuine cocycle.
+Translate $Y$ to cancel the displacement at $(1+p^n)1$ by taking
+a suitable $p^n$-division point, then lift the translation to $O$.
+The cocycle identity and centrality now kill the remaining
+displacements by $p^n$. They are fixed by $\Gamma_n$, so $\varphi$
+is a homomorphism. It follows that $a\le n$ and
+$\varphi(\Gamma_{n+k})=[p^k]\varphi(\Gamma_n)$.
+
+\section{Two constructions at deep levels}
+\label{sec:deep}
+
+Fix $J\ge1$ and put $j=J+1$. We prove the following uniform
+assertion for $n\ge2J$.
+
+\begin{prop}\label{prop:deep}
+Under \eqref{eq:nofull} there is a finite nonempty set $X$ that
+is a union of at most $p^{C_gJ}$ complete $H$-orbits, of sizes at
+most $D$. Its points are weakly transverse and have heights at most
+$p^{C_gJ}h(\tuplerp)$. On a proportion at least $\beta$ of prolongations
+of $p$, every integral evaluation matrix on $X$ has an integral
+approximation at precision $K_0\ge1$ of rank at most
+\[
+                2\binom{K_0+g}{g+1}p^{-J}|X| .
+\]
+\end{prop}
+
+\subsection{Large translation exponent}
+
+Suppose $a\ge j$, put $m=n+a-j$ and take
+\[
+                    \ZZ=[p^j]O+T,\qquad
+                f(g)=[p^j]u_g\bmod T\quad(g\in G_m).
+\]
+Each class modulo $p$-primary torsion is still one full $T$-coset.
+Thus $|\ZZ|=D$ and $q(\ZZ)$ has no internal $p$-primary
+differences. Since $[p^j]\varphi(\Gamma_m)=0$ and $m\ge e$, $f$
+is a homomorphism to $A[p^e]/T$ and $g\ZZ=\ZZ+f(g)$.
+Multiplication by $p^e$ induces an equivariant bijection
+from $\ZZ/T$ with this affine action onto $[p^j]Y$ with ordinary
+action. In turn $[p^j]$ identifies $Y$ with affine action
+$g*y=gy-\varphi(g)$ with the latter set.
+
+The map
+\[
+              [p^{J-1}]\varphi|_{\Gamma_{m+1}}:
+                         M_2(\F_p)\longrightarrow A[p]
+\]
+on leading coordinates is nonzero. It kills the scalar direction,
+since $(1+p^n)1$ topologically generates the scalars at level $n$.
+At a proportion at least $\beta$ of prolongations the map is
+nonzero on the local Cartan, hence its image there has order $p$.
+If an $I_{m+1}$-orbit for the affine action on $Y$ had size
+$b_0<p^J$, its sum multiplied by $p^{J-1}/b_0$ would have
+ordinary displacement equal to that map. Take an elliptic coordinate
+with nonzero displacement. On $m<t\le m+1$ its ordinary orbit has
+size at most $p$, so \eqref{eq:disp} and a nonzero displacement
+on $I^{m+1}$ contradict depth $1/(p^2-1)$.
+
+Thus every affine $I^m$-orbit on $\ZZ/T$ has at least $p^J$ points
+at those prolongations. By Lemma~\ref{lem:affine} we can take
+\[
+                           X=[p^{2j+J}]O+T .
+\]
+The size is $D$. Each $H$-orbit has size at least
+$D/p^{2g(2j+J)}$ by the full kernel size of multiplication.
+All added translations are torsion, so the asserted height and
+orbit bounds follow.
+
+\subsection{Small translation exponent}
+
+Suppose now $a\le J$, $n\ge2J$. Put
+\[
+  m=n-J,\quad h_0=(e-m)_+,\quad
+  O_1=[p^{h_0}]O,\quad T_1=[p^{h_0}]T,\quad e'=e-h_0\le m .
+\]
+The displacement $f_0(g)=[p^{a+h_0}]u_g\bmod T_1$ for $g\in G_n$
+is a homomorphism on $\Gamma_n$ with values in $A[p^{e'}]/T_1$.
+It factors through $\Gamma_n/\Gamma_{n+e'}$ by the power property.
+Apply its additive functional to the level $m$ coordinates to obtain
+\[
+             f_*:\Gamma_m\longrightarrow A[p^{e'}]/T_1,\qquad
+                      f_*|_{\Gamma_n}=[p^J]f_0 .
+\]
+
+Both additive coordinates are valid since $e'\le m$. Take
+\[
+             V=[p^{a+J}]O_1+T_1,\qquad
+            \ZZ_0=\bigcup_{\gamma\in G_m}(\gamma V-f_*(\gamma)).
+\]
+Representatives can be chosen arbitrarily. This is a genuine affine
+action modulo $T_1$, with $V/T_1$ preserved by $G_n$. There are at
+most $p^{4J}$ displayed blocks. Each block modulo $T_1$ is a
+single $H$-orbit with no $p$-primary collisions.
+
+\paragraph{Removing collisions between blocks.}
+Set $\ZZ=[p^J]\ZZ_0+T_1$ and $f=[p^J]f_*$. We claim that
+$\ZZ/T_1$ has no nonzero $p$-primary differences. If two blocks
+modulo $T_1$ have such a matching pair, they differ by a common
+$p$-primary translation $z$ by taking $H$-orbits. This translation
+is unique modulo $T_1$ by the absence of collisions within each
+block. Choose $\gamma\in G_m$ carrying the first block to the second
+under the affine action. Its $p^J$th power is in $G_n$, hence
+preserves each block. Iterating the affine action gives
+\[
+                    (1+\gamma+\cdots+\gamma^{p^J-1})z=0
+                                                  \pmod {T_1}.
+\]
+Choose a lift of $z$ in $A[p^\infty]$. On the Tate module the sum
+of operators is $p^J$ times a unit congruent to the identity
+modulo $p^m$. In the binomial expansion for $\gamma=1+p^m B$,
+the term indexed by $k\ge1$ after division by $p^J$ has valuation
+at least $mk-v_p(k+1)\ge m$. The unit and its inverse both preserve
+$T_1$, so $[p^J]z\in T_1$. Any $p$-primary collision after this
+step lifts to one before the step, proving the claim.
+
+\paragraph{Moving the classes.}
+At a proportion at least $\beta$ of prolongations there is an
+element $\tau\in I^m$ whose $p^{J-1}$st power moves $\pi O$.
+Indeed its stabilizer at level $n-1$ cuts out a proper subspace
+of the last graded space. The $p^{J-1}$st powers transport the
+leading coordinates directly from $m$ to $n-1$. Since
+$G_m/G_n$ is abelian, this element moves every $G_m$-translate
+at the same time. Each orbit of such sets has length $p^J$ under
+$\tau$. The sets are disjoint as $H$-orbits of classes.
+All auxiliary translations vanish modulo torsion and nonzero
+multiplication is injective there. Hence every affine $I^m$-orbit
+in $\ZZ/T_1$ has size at least $p^J$. Lemma~\ref{lem:affine} gives
+the required rank estimate for
+\[
+                              X=[p^{j+J}]\ZZ+T_1 .
+\]
+The total multiplication exponent from $O$ is at most
+$h_0+a+4J+1\le6J+1$. All other operations use conjugation or
+torsion translation. Each of the original $p^{4J}$ possible blocks
+contributes at most $D$ points, since each initial $T$-fibre
+now accounts for at most one $T_1$-fibre. Every actual $H$-orbit
+has size between $D/p^{2g(6J+1)}$ and $D$. Thus the number of
+orbits and height multiplier are as claimed, whether or not the
+blocks have merged. This completes Proposition~\ref{prop:deep}.
+\hfill$\square$
+
+\section{Applying the determinant to one global set}
+\label{sec:apply}
+
+Retain \eqref{eq:nofull}. We claim that for $R$ sufficiently large,
+$L=\log(3R)$, and a sufficiently large fixed constant $C_*$, we cannot
+have both inequalities
+\begin{equation}\label{eq:contradiction}
+           D\le R^g,\qquad
+                h(\tuplerp)\le R^{-1}\exp(-C_*L^{\theta_g}).
+\end{equation}
+This will prove \eqref{eq:point} under \eqref{eq:nofull}, taking
+$R=D^{1/g}$ for large $D$ and a fixed sufficiently large $R$ for
+all bounded $D$.
+
+We will use a union $X$ of at most $L^{C_0}$ disjoint $H$-orbits
+of weakly transverse points, each of size at most $D$, with
+\begin{equation}\label{eq:small}
+                  h(x)\le R^{-1}\exp(-L^{\theta_g})\qquad(x\in X).
+\end{equation}
+Each orbit gives an obstruction of index at most $R$ for its points.
+By Proposition~\ref{prop:interpolate} with $\eta=1$, every one
+has full evaluation rank by degree $O(R L^B)$. Their union has
+full evaluation rank at
+\begin{equation}\label{eq:degree}
+                         k=\lceil R L^{B+C_0+2}\rceil .
+\end{equation}
+Indeed, a set of full rank at degree $k'$ admits a separator of any
+extra point at degree $k'+1$. If the new evaluation is a combination
+of the old ones, choose an interpolant corresponding to a nonzero
+coefficient and multiply by a linear form killing that old point
+and missing the new one. Otherwise the separator exists at $k'$.
+Multiplying the separators and an interpolant in the chosen orbit
+gives the assertion, as in \cite[\S9.1]{GoelG}.
+
+Since $k\sup_X h=o(1)$ and $\log(2k)\le2L$ eventually, fix
+$K_0=\lceil C_1 L\rceil$ with $C_1$ so large that
+\eqref{eq:det} forbids an approximation of rank below $|X|/2$
+at precision $K_0$ on a proportion at least $\beta$ of the
+prolongations at $p$. The constant $C_1$ is independent of $C_0,B$,
+since these constants affect only the threshold for $R$.
+
+Take
+\[
+                      J=\lceil(g+2)\log_p L\rceil .
+\]
+If $n\ge2J$, Proposition~\ref{prop:deep} supplies an admissible
+$X$ once $C_*\ge2$, since its orbit count and height multiplier
+are bounded by fixed powers of $L$. But the relative rank in that
+proposition is $O_g(K_0^{g+1}/p^J)=o(1)$, a contradiction.
+
+\subsection{Frobenius layers at a shallow level}
+
+Suppose $n<2J$, with $a,e\le n$. Put
+\[
+                       W=[p^{n+a}]G_UY,\qquad d_0=|W|.
+\]
+Here $Y=[p^e]O$ as in \eqref{eq:norm}. The set $[p^a]Y$ is a
+single $H$-orbit preserved by $G_n$ and has no nonzero $p$-primary
+differences. Its translates under $G_U$ are also preserved by
+$G_n$, by normality. If two such translates have a matching
+pair with $p$-primary difference then they differ by a unique
+common $p$-primary translation. This translation is fixed by
+$G_n$ and therefore killed by $p^n$ by the central scalar.
+Thus all subsequent $p$-multiplications are injective on $W$.
+By construction $W$ is a $G_U$-orbit consisting of
+$O_p(p^{4n})$ complete $H$-orbits of sizes at most $D$.
+
+Choose a fixed lift $\phi$ of the square of arithmetic Frobenius.
+Take
+\begin{equation}\label{eq:shallow}
+         t=\lceil C_2 L^{\theta_g}\rceil,\qquad
+            X=\bigcup_{i=t}^{2t-1}[(-p)^i]\phi^{-i}W .
+\end{equation}
+The levels have distinct positive heights, so $|X|=td_0$.
+Its orbit count is bounded by a fixed power of $L$, and its
+height multiplier is bounded by $p^{2(e+a+n+2t)}$.
+After fixing $C_2$, it suffices to choose
+$C_*>4C_2\log p+3$ for \eqref{eq:small}.
+At every prolongation $w$ of $p$ use the local lift $\phi_w$
+in the enumeration, since all lifts have the same restriction to
+$U$ and $W$ is stable under $G_U$.
+
+Here we use the one-parameter expansion of \cite[\S8]{GoelG}.
+We recall the count to keep track of the power of $L$.
+The set $W$ is stable under ordinary inertia. Write $b$ for the
+size of one inertia orbit. Its common reduction lifts uniquely
+to a prime-to-$p$ torsion point $x_*$, preserved by
+$[(-p)^i]\phi_w^{-i}$. Subtract $x_*$. The original parameters
+are integral polynomials in a single uniformizer of valuation
+$1/b$, with coefficients over an unramified field. Their constant
+terms are multiples of $p$.
+
+If $b\le p^{t/2}$ then the first $\lceil t/2\rceil$ common
+multiplications already achieve depth at least one, since
+positive depth $z$ increases to at least $\min(p^2z,1+z)$.
+The remaining multiplications put all the points of this orbit
+from all the layers in \eqref{eq:shallow} within depth at least
+$c t$ of $x_*$. Truncate in the $g$ local parameters in one fixed
+unit frame. The same expansion works for all these layers and
+has rank at most $C_g(1+K_0/t)^g$ to precision $K_0$.
+
+For $b>p^{t/2}$ work in each layer separately.
+After $\lceil t/2\rceil$ steps, modulo $p$ the parameters are
+integral polynomials with zero constant term in the
+$p^{2\lceil t/2\rceil}$th power of the transformed uniformizer.
+This uses the Frobenius identity on the special fibre, applied
+to the formal group over $\Z_p$. The remaining steps raise
+the error depth to at least $ct$. Thus the final parameters are
+$A_i(Z)+\Delta$ where $Z$ has valuation at least $p^t/b$,
+$\Delta$ has depth at least $ct$, and $A_i$ is a common tuple
+of integral series with zero constant term within this orbit and
+layer. Truncating each section in the single variable $Z$ and the
+$g$ error variables gives rank at most
+$C_g(1+K_0/t)^g(1+K_0 b/p^t)$.
+
+Since the sum of all the $b$ is $d_0$ and the number of large
+orbits is at most $d_0p^{-t/2}$, the total approximation rank
+is bounded by
+\[
+                 C_g d_0(1+K_0/t)^g
+                          (1+t p^{-t/2}+tK_0 p^{-t}).
+\]
+Divide by $td_0$. The limit superior is at most
+$C_g C_1^g/C_2^{g+1}$, since $(g+1)\theta_g=g$.
+Choose $C_2$ sufficiently large to make this strictly smaller
+than $1/2$. This contradicts \eqref{eq:det} at every prolongation.
+A strict constant margin suffices at this exponent.
+The proof of \eqref{eq:point} subject to \eqref{eq:nofull} is
+complete.
+
+\section{Integral rows, division and the product height}
+\label{sec:balance}
+
+Return to an arbitrary weakly transverse $\tuplerp$ of degree $D$.
+In a basis of the Tate module write $A[p^\infty]$ as two copies
+of $(\Q_p/\Z_p)^g$. For the actual group of internal translations
+$T$ put
+\[
+          C=\{u:(u,0)\in T,\ (0,u)\in T\},\qquad
+          \Lambda=\{a\in\Z^g:a u=0\text{ for all }u\in C\}.
+\]
+The index of $\Lambda$ is $|C|$ by finite duality. Choose a basis
+of this lattice as the rows of an integral matrix $M$. The kernel
+of $M:A\to A$ is precisely $C\oplus C$, since it contains this
+subgroup and has degree $(\det M)^2=|C|^2$. Every one of these
+kernel points acts within $H\tuplerp$. Hence for $\tuplerr=M\tuplerp$,
+\begin{equation}\label{eq:core}
+        D'=[F(\tuplerr):F]=D/|C|^2,\qquad
+                      D'\det G(\tuplerr)=D\det G(\tuplerp).
+\end{equation}
+The internal $p$-primary subgroup of the new orbit is exactly
+$MT$, since any $p$-primary difference lifts to a $p$-primary
+difference. If both $(u,0)$ and $(0,u)$ belong to $MT$, take
+a lift $Mu'=u$ on the $p$-primary group. Then $(u',0)$ and
+$(0,u')$ belong to $T$ since the entire kernel belongs to $T$.
+Thus $u'\in C$ and $u=0$. This proves \eqref{eq:nofull} for
+$\tuplerr$.
+
+In dimension one this step already proves the unconditional
+point and product bounds, since the degree only decreased and
+the degree-height product stayed fixed. In the remaining
+dimensions we may therefore use the one-dimensional bound.
+
+Make a further unimodular change of rows in the positive definite
+lattice with Gram matrix $G(\tuplerr)$, retaining the notation $\tuplerr$.
+It preserves \eqref{eq:nofull}, the field and the determinant.
+Choose this basis so that
+\[
+            b_i=\htc(R_i),\qquad b=\min_i b_i>0,\qquad
+                 \prod_i b_i\ll_g\det G(\tuplerr).
+\]
+For example take a shortest primitive vector, project orthogonally
+and use induction on a basis of the projected lattice. Lift the
+vectors so that their components along the first vector are at
+most half its length. Each nonzero projection has length at least
+$\sqrt3/2$ times the length of that first vector by minimality,
+so the loss per lift is bounded. The covolumes multiply exactly.
+Using an integral basis here ensures that the exclusion of the full
+directions is maintained.
+
+Choose positive integers $m_i$ prime to $p$ with
+$\sqrt{b_i/b}\le m_i\le3\sqrt{b_i/b}$ and actual division points
+$[m_i]Q_i=R_i$. The joint degree satisfies
+\[
+   D''=[F(\tuplerq):F]\le D'\prod_i m_i^2
+                   \ll_g D\det G(\tuplerp)b^{-g},\qquad h(\tuplerq)\le gb .
+\]
+Only an upper bound on the joint fibre cardinality is used.
+The tuple $\tuplerq$ is weakly transverse and satisfies \eqref{eq:nofull},
+since multiplication back by the $m_i$ sends every full direction
+at $p$ to another full direction.
+
+We may assume $D\det G(\tuplerp)\le1$. The one-dimensional point
+bound applied to the $R_i$ gives $b\gg D^{-2}$, so
+$D''\ll_g D^{2g}$. Applying the point bound under
+\eqref{eq:nofull} to $\tuplerq$ now gives
+\[
+       \exp(-C_g(\log(3D))^{\theta_g})
+              \ll D''h(\tuplerq)^g\ll_g D\det G(\tuplerp).
+\]
+This proves \eqref{eq:product} by Hadamard's inequality, and
+\eqref{eq:point} follows by the arithmetic-geometric mean
+inequality without the additional condition.
+
+\subsection{Return to the essential minimum}
+
+If \eqref{eq:main} failed, there would be a sequence with
+\[
+           \frac{\log^+(1/(\omega(V)\mu(V)))}
+                              {(\log(3\omega(V)))^{\theta_g}}
+                                               \longrightarrow\infty ,
+\]
+allowing an infinite numerator when $\mu(V)=0$. For unbounded
+$\omega$ pass to a subsequence tending to infinity and take $R=\omega$
+in Proposition~\ref{prop:interpolate} with $\eta=1$. Eventually
+$V$ is a point with $D\ll(\omega(\log(3\omega))^B)^g$, contradicting
+\eqref{eq:point}. The factor of fixed logarithmic power is absorbed
+by changing the constant in the exponent. For bounded $\omega$
+take $R\to\infty$ sufficiently slowly so that \eqref{eq:interhyp}
+holds. Then $V$ is a point with $D\ll(\log(3R))^{Bg}$, again
+impossible. This completes the induction and proves
+Theorem~\ref{thm:main}. \hfill$\square$
+
+\begin{remark}
+The proof uses the structure of $E^g$ in three separate ways.
+The connected stabilizer can be sent to coordinate factors,
+the same local quadratic ring acts on all formal coordinates,
+and complete internal directions can be removed by integral rows.
+For a general abelian variety, Goel's geometric argument
+\cite[Sections~4--5, especially (15)]{GoelB} already counts the
+scheme-theoretic Verschiebung kernel on the stabilizer at good
+places. The remaining local and arithmetic replacements for
+the relative estimate over the torsion field are
+open in this argument. The dimension-one loss in
+\eqref{eq:point} comes from the same shallow comparison
+\eqref{eq:shallow} that yields the higher-dimensional exponent.
+\end{remark}
+
+\begin{thebibliography}{99}\small
+\bibitem{Carls}
+R.~Carls,
+\href{https://math.leidenuniv.nl/scripties/carls.pdf#page=39}
+{A generalized arithmetic geometric mean},
+PhD thesis, Rijksuniversiteit Groningen, 2004, Proposition~2.5.1.
+\bibitem{Chardin}
+M.~Chardin,
+\href{https://www.numdam.org/item/BSMF_1989__117_3_305_0.pdf#page=3}
+{Une majoration de la fonction de Hilbert et ses cons\'equences pour
+l'interpolation alg\'ebrique}, \emph{Bull. Soc. Math. France}
+\textbf{117} (1989), 305--318.
+\bibitem{Elkies}
+N.~D. Elkies, The existence of infinitely many supersingular primes
+for every elliptic curve over $\Q$, \emph{Invent. Math.}
+\textbf{89} (1987), 561--568.
+\bibitem{GoelB}
+D.~Goel,
+\href{https://hexagonmath.org/pdf/2612.03327v2}
+{Effective Bogomolov conjecture proved for every abelian variety,
+up to logarithms}, Hexagon 2612.03327v2 (2026), preprint.
+\bibitem{GoelG}
+D.~Goel,
+\href{https://hexagonmath.org/pdf/2612.04114v2}
+{Supersingular places give David's relative Lehmer bound in every
+dimension, up to epsilon}, Hexagon 2612.04114v2 (2026), preprint.
+\bibitem{GoelE}
+D.~Goel,
+\href{https://hexagonmath.org/pdf/2612.04115v2}
+{David's relative Lehmer conjecture holds up to epsilon for elliptic
+curves over the rationals}, Hexagon 2612.04115v2 (2026), preprint.
+\bibitem{Lom}
+D.~Lombardo,
+\href{https://msp.org/ant/2015/9-10/ant-v9-n10-p06-s.pdf}
+{Bounds for Serre's open image theorem for elliptic curves over
+number fields}, \emph{Algebra Number Theory}
+\textbf{9} (2015), 2347--2395.
+\bibitem{Serre}
+J.-P.~Serre, \emph{Local Fields}, Graduate Texts in Mathematics
+67, Springer, 1979.
+\bibitem{Affine}
+\emph{Affine inertia and a relative height bound for elliptic curves},
+companion manuscript, \paperlink{affine-inertia}.
+\end{thebibliography}
+\end{document}

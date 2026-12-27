@@ -1,0 +1,943 @@
+\documentclass[11pt]{article}
+\usepackage{elliptic}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\volset}{\mathcal V}
+\newcommand{\goodset}{\mathcal P}
+\newcommand{\support}{\operatorname{supp}}
+\newcommand{\evrow}{\operatorname{ev}}
+\newcommand{\plh}{h_{\mathrm{Pl}}}
+\newcommand{\diamx}{\operatorname{diam}}
+\runningtitle{F}{Evaluation spaces}
+\begin{document}
+\header{Heights of evaluation spaces on an elliptic curve}
+{Heights of evaluation spaces\\on an elliptic curve}
+\begin{lead}
+We compute the quadratic leading term of the Pl\"ucker height of a
+space spanned by jets of sections of a high power of the origin
+bundle. The answer consists of a N\'eron--Tate term and variational
+energies on the complex tori and the circles of multiplicative
+reduction. We prove the density bound for the optimizing measures,
+the first variation formulas, and a dual formula using algebraic
+divisors of complementary degree. The approximation is qualitative
+and allows real weights. We also compare the energy with quadratic
+transport and compute the limit of the height difference for two
+disjoint divisors as the ambient degree increases.
+\end{lead}
+
+\section{Notation and the height formula}
+
+Let \(E/\Q\) be an elliptic curve, \(O\) its origin, and
+\(\Theta=\mathcal O_E([O])\). Let \(\htc\) be the absolute
+N\'eron--Tate height for \(\Theta\), with associated inner product
+\(\langle\ ,\ \rangle\). On the real span of any finite set of
+algebraic points modulo torsion we write \(\htc(T)=\langle T,T\rangle\).
+For an effective divisor with positive real coefficients put
+\[
+ Z=\sum_{x\in S}c_x[x],\qquad
+ M=\sum_x c_x,\qquad H_Z=\sum_x c_x\htc(x),\qquad
+ T_Z=\sum_x c_x x.
+\]
+Here \(S\) is a finite set of distinct algebraic points, and the last
+sum is in the real vector space just described. Fix \(A>M>0\) and set
+\(b=A-M\).
+
+Take a number field \(F\) containing the coordinates of \(S\) and
+\(\sqrt{-1}\), over which \(E\) is semistable with split multiplicative
+reduction at every bad place. We may take \(F/\Q\) Galois. Write
+\(n_v=[F_v:\Q_{v|_{\Q}}]/[F:\Q]\), using the usual absolute values
+extending those on \(\Q\). Denote by \(\volset\) the set of
+archimedean and multiplicative places. At \(v\in\volset\) let
+\(X_v\) be the flat complex torus of area one or the Tate circle
+\(\R/\Z\) of circumference one, respectively. Write \(\omega_v\)
+for Haar probability and \(x_v\) for a point or its image on the
+circle. At a multiplicative place this image is
+\(\log|u|_v/\log|q_v|_v\bmod1\) in the uniformization
+\(\C_v^\times/q_v^{\Z}\). We use \(\C_v\) for the completed algebraic
+closure of \(F_v\).
+
+Use the mean-zero local kernels of \cite[\S\S2--3]{BP}. At infinity,
+\(g_v=\lambda_v\) is the local N\'eron function. At a multiplicative
+place put
+\[
+       g_v(t)=\tfrac12\ell_v B_2(\{t\}),\qquad
+       \ell_v=\log^+|j_E|_v,\qquad B_2(t)=t^2-t+\tfrac16.
+\]
+At a finite place and for \(z\ne O\) write
+\(\lambda_v(z)=\iota_v(z)+g_v(z_v)\), with the second term zero
+at good reduction. The nonnegative intersection term \(\iota_v\)
+includes the logarithm of the underlying prime. At good reduction
+it vanishes for points reducing away from \(O\). On a Tate curve it
+vanishes off the zero skeleton coordinate and, for a unit representative
+\(u\), equals \(-\log|1-u|_v\). We have
+\(\sum_v n_v\lambda_v(z)=\htc(z)\) when the field contains \(z\).
+All subsequent sums are computed in a field splitting the points in
+question. They are unchanged by further extension.
+
+For \(v\in\volset\) define
+\[
+ \begin{aligned}
+    \nu_{Z,v}&=\sum_x c_x\delta_{x_v},&
+    U_\xi&=g_v*\xi,&
+    I_v(\xi,\eta)&=\int U_\xi\dd\eta,&
+    I_v(\xi)&=I_v(\xi,\xi).
+ \end{aligned}
+\]
+We often suppress the place on potentials. For a positive measure
+\(\nu\) and \(b>0\) set
+\begin{equation}\label{eq:G}
+       G_{v,b}(\nu)=
+       \sup_{\rho\ge0,\ |\rho|=b}
+            \left(-I_v(\nu,\rho)-\tfrac12 I_v(\rho)\right).
+\end{equation}
+The bars denote mass. The kernels are bounded below. Infinite positive
+integrals in the objective give the value \(-\infty\). Testing with
+\(b\omega_v\) gives \(G_{v,b}\ge0\). Our main function is
+\begin{equation}\label{eq:f}
+ \boxed{\displaystyle
+     f_A(Z)=bH_Z+\htc(T_Z)
+                 +\sum_{v\in\volset} n_v G_{v,b}(\nu_{Z,v}).}
+\end{equation}
+
+Use a rational basis of \(H^0(E,\Theta^{\otimes N})\) in each
+degree \(N\), with the following size condition in the rigidified
+canonical metric. For all basis sections \(s\),
+\begin{equation}\label{eq:basis}
+              \log^+\|s\|_{\sup,0,v}\le C_v\log^2(2N),
+\end{equation}
+where \(C_v\) is independent of \(N\) and vanishes outside a fixed
+finite set. We construct such bases below. For a full row rank
+matrix \(J\) of \(l\) rows in these coordinates, put
+\[
+   \plh(\operatorname{row}J)=
+          \sum_v n_v\log\max_{|I|=l}|\det J_I|_v .
+\]
+The product formula makes this independent of the row basis.
+In particular a nonprimitive integral choice of the rows imposes
+no additional charge at a finite place.
+
+\begin{theorem}\label{thm:plucker}
+Take integer sequences \(N/n\to A\), \(k_x/n\to c_x\), with
+\(N,k_x\) positive. Let \(U_n(Z)\) be the subspace of
+\(H^0(E,\Theta^{\otimes N})^\vee_{\overline{\Q}}\) spanned at
+each \(x\) by its Taylor coefficient functionals of orders
+\(0,\ldots,k_x-1\), in algebraic local coordinates and frames.
+For any bases satisfying \eqref{eq:basis},
+\begin{equation}\label{eq:limit}
+                  \lim_{n\to\infty}\frac{\plh(U_n(Z))}{n^2}
+                                      = f_A(Z).
+\end{equation}
+The rows are independent for all large \(n\).
+\end{theorem}
+
+The last assertion follows by restricting the line bundle to
+\(\sum k_x[x]\). The kernel bundle has positive degree
+\(N-\sum k_x\), so its first cohomology vanishes. Changes of local
+coordinates or frames act by invertible triangular row operations.
+
+\section{Global bases and one exterior vector}
+
+Let \(\theta\) be the rational section with divisor \([O]\).
+Equip \(\Theta\) with the local metric defined by
+\(\log\|\theta(z)\|_v=-\lambda_v(z)\). For a rational uniformizer
+\(t\) at \(O\), put
+\[
+     \kappa_v^{\rm alg}=\lim_{z\to O}
+       \bigl(\lambda_v(z)+\log|t(z)|_v\bigr)
+                    =-\log\|(\theta/t)(O)\|_v .
+\]
+Multiplication by \(\exp(\kappa_v^{\rm alg})\) gives the rigidified
+metric \(\|\cdot\|_{0,v}\) for the rigidification \((\theta/t)(O)\).
+Indeed the local duplication formula for the N\'eron function
+\cite[Chap.~VI, \S1]{Sil} gives an isometry up to a constant under
+\([2]^*\Theta\simeq\Theta^{\otimes4}\). For the rigidified
+isomorphism that constant is one by evaluation at \(O\).
+The resulting global height differs from \(\htc\) away from \(O\)
+by the constant \(-\sum_v n_v\kappa_v^{\rm alg}\). Applying
+duplication to any point of infinite order shows that
+\begin{equation}\label{eq:kalg}
+                            \sum_v n_v\kappa_v^{\rm alg}=0 .
+\end{equation}
+The constants vanish at all but finitely many places by the good
+integral model. The rigidified maps
+\([h]^*\Theta\simeq\Theta^{\otimes h^2}\) are isometries for every
+integer \(h\ge1\). In fact both metrics satisfy the same duplication
+law, and their bounded log ratio would otherwise grow under
+iteration. We use here and below the compactness of the proper
+analytic space at a finite place for continuous metric ratios.
+
+To construct the bases, choose two rational sections of
+\(\Theta^{\otimes2}\) without a common zero. For \(N\) sufficiently
+large pull them back by \(h=\lfloor\sqrt{N/8}\rfloor\), giving a
+pencil of degree \(d=2h^2\) with unchanged rigidified sup norms.
+Multiplication by the two sections maps
+\[
+    H^0(E,\Theta^{\otimes(N-d)})^{\oplus2}
+                    \longrightarrow H^0(E,\Theta^{\otimes N})
+\]
+onto the target. The kernel sheaf of the pencil map before taking
+sections has degree \(N-2d>0\). Recurse on \(N-d\) to a fixed
+finite set of small degrees, and select a basis from the resulting
+products. There are \(O(\log(2N))\) steps, so these bases even
+satisfy \eqref{eq:basis} with the first power of the logarithm.
+For an arbitrary basis as in \eqref{eq:basis}, in the metric of
+\(\lambda_v\) we have the signed bound
+\[
+        \log\|s\|_{\sup,v}
+                   \le H_{N,v}:= C_v\log^2(2N)-N\kappa_v^{\rm alg}.
+\]
+We keep the sign of the final term when summing over the places.
+
+Write \(l=\sum k_x\), \(R=N-l\), and let \(J\) be the Taylor
+matrix of the theorem. A normalized evaluation row \(\evrow_v(y)\)
+means evaluation in a local frame with its norm inserted, so that
+the absolute value of each entry is the section norm at \(y\).
+This convention only uses absolute values of determinants. Define
+\[
+       B_v(J)=\sup_{y_1,\ldots,y_R\in E(\C_v)}
+          \left|\det\begin{pmatrix}
+                         J\\ \evrow_v(y_1)\\ \vdots\\ \evrow_v(y_R)
+                    \end{pmatrix}\right|_v .
+\]
+We claim that
+\begin{equation}\label{eq:completion}
+           \plh(U_n(Z))=\sum_v n_v\log B_v(J)+O(N\log^2(2N)).
+\end{equation}
+Expanding along the last \(R\) rows gives the upper bound on
+\(\log B_v(J)\) by the log of the maximal minor of \(J\), plus
+\(R H_{N,v}\) and \(O(N\log(2N))\) at infinity only.
+
+For the reverse inequality choose once in degree \(N\) a list of
+\(N\) distinct torsion points with nonzero sum. This is possible
+by avoiding finitely many choices for the last point. The square
+matrix \(B\) of their normalized evaluations is invertible, since
+the degree-zero bundle after subtracting the list is nontrivial.
+Over a common field the product formula in algebraic frames and
+the vanishing of the heights of the torsion points give
+\(\sum_v n_v\log|\det B|_v=0\).
+By completing with complementary rows of \(B\), every \(l\)-minor
+of \(JB^{-1}\) has absolute value at most \(B_v(J)/|\det B|_v\).
+Apply Cauchy--Binet to \(J=(JB^{-1})B\). This bounds the log of
+the largest \(l\)-minor by
+\(\log B_v(J)-\log|\det B|_v+l H_{N,v}\), again with the
+archimedean combinatorial error \(O(N\log(2N))\). Normalizing a
+row is a scalar norm convention, so both identities can equally
+be read in algebraic frames with the row factors written separately.
+Summing the inequalities and using \eqref{eq:kalg} proves
+\eqref{eq:completion}. The free rows can vary locally. The exterior
+vector of the first \(l\) rows is fixed globally.
+
+\section{The determinant and its limiting energy}
+
+On \(E^N\) the divisor of the full evaluation determinant is the
+sum of the pairwise diagonals and the inverse image of \(O\)
+under addition. Away from the diagonals this follows by the
+degree-zero criterion on \(E\). Along a general coordinate line
+these are \(N\) distinct zeros of a section of degree \(N\), proving
+the multiplicities. Consequently there are constants \(b_{N,v}\)
+such that, for the normalized rows,
+\begin{equation}\label{eq:det}
+ \log|\det(\evrow_v(z_i))_{i=1}^N|_v
+     =b_{N,v}-\lambda_v\Big(\sum_i z_i\Big)
+                      -\sum_{i<j}\lambda_v(z_i-z_j).
+\end{equation}
+Indeed the divisor identity identifies the corresponding line bundles
+with their sections. Both metrics are formed by pulling back symmetric
+canonical metrics by homomorphisms. Their continuous log ratio \(q\)
+satisfies \(q([2]z)=4q(z)+c\) for a local constant \(c\), because
+the two duplication isomorphisms differ by a scalar. Boundedness
+forces \(q\) to be constant. The same torsion list as above gives
+\(\sum_v n_v b_{N,v}=0\).
+
+At each \(x\) use \(t(z-x)\) and a fixed algebraic local frame \(e_x\)
+of \(\Theta\). Bring \(k_x\) evaluation rows to \(x\), first removing
+their frame norms and dividing by their Vandermonde determinant.
+Expansion in the local parameters gives the Taylor coefficient rows
+in the limit, without any factorials. The quotient of \(t(z-z')\)
+by \(t(z-x)-t(z'-x)\) tends to one, by the formal group law.
+Thus the logarithm in the definition of \(B_v(J)\), before taking
+the supremum, is
+\begin{equation}\label{eq:jets}
+\begin{aligned}
+ b_{N,v}
+ &-N\sum_x k_x\log\|e_x(x)\|_v
+      -\sum_x\binom{k_x}{2}\kappa_v^{\rm alg}
+      -\sum_{x<x'} k_x k_{x'}\lambda_v(x-x')\\
+ &-\sum_{x,a} k_x\lambda_v(x-y_a)
+      -\sum_{a<a'}\lambda_v(y_a-y_{a'})
+      -\lambda_v\Big(\sum_x[k_x]x+\sum_a y_a\Big).
+\end{aligned}
+\end{equation}
+The arbitrary ordering \(x<x'\) counts unordered pairs once.
+At a vanishing determinant the log is \(-\infty\).
+The weighted sum of the first line divided by \(n^2\) tends to
+\[
+          AH_Z-\sum_{x<x'}c_xc_{x'}\htc(x-x')
+                 =bH_Z+\htc(T_Z),
+\]
+by \eqref{eq:kalg}, the fiber heights, and the quadratic identity.
+
+For the second line, \(R/n\to b>0\). At a good finite place its
+supremum is exactly zero. Choose distinct reductions away from the
+given points in the algebraically closed residue field. For the last
+one also avoid the single reduction making the total sum zero.
+At a multiplicative place drop the nonnegative intersection terms
+and use the continuous circle kernel. The last local height with
+negative sign is bounded above, and including the diagonal of the
+circle sum changes the result by \(O_v(R)\). Passing to weak limits
+of the measures \(n^{-1}\sum_a\delta_{(y_a)_v}\) gives the upper
+bound \(G_{v,b}(\nu_{Z,v})\) after normalization by \(n^2\).
+For the reverse choose rational circle coordinates approximating any
+target measure of mass \(b\) by these empirical measures. Within
+each coordinate infinitely many residual units are available. Avoid
+the finitely many forbidden units successively, including the
+condition at the final sum for the last point. All intersection
+terms then vanish and the final circle contribution is bounded.
+
+At a complex place first replace the kernel in the pair sums by
+\(\min(g_v,L)\), extended by \(L\) at its pole. This is continuous,
+and the diagonal costs \(O_L(R)\). The negative final height has a
+uniform upper bound. Take a weakly convergent subsequence of empirical
+measures from near maximizers and then let \(L\to\infty\).
+Monotone convergence after a constant shift gives the same upper
+bound as in \eqref{eq:G}.
+
+For the reverse bound we can restrict to measures \(\rho\) with
+bounded density. Indeed on the area-one torus
+\(-\Delta g=2\pi(\delta_0-\omega)\), and convolution with the
+uniform probability \(\sigma_s\) of a disk of radius \(s\) satisfies
+\begin{equation}\label{eq:diskineq}
+                g*\sigma_s\le g+\pi s^2/4 .
+\end{equation}
+This follows by the mean inequality applied to
+\(g(z+w)-\pi|w|^2/2\) in a planar lift. The inequality applied once
+or twice and lower semicontinuity give convergence of both energies
+under disk convolution whenever the objective is finite.
+Take the \(R\) free points independently with probability law
+\(\rho/b\). The normalized expectations of the pair sums tend to
+the desired integrals. The expected absolute value of the last
+height is bounded independently of \(n\), by conditioning on all
+but one point and using integrability of \(g\) and the density bound.
+There are almost surely no coincidences or vanishing total sum.
+This gives the reverse bound. Only the fixed finite set \(\volset\)
+has a nonzero free-row limit. Combining \eqref{eq:completion} and
+\eqref{eq:jets} proves Theorem~\ref{thm:plucker}.
+
+\section{The minimizing measure and the obstacle}
+
+Fix a place in \(\volset\) and omit \(v\). With the stated flat
+metrics,
+\[
+        -\Delta g=c(\delta_0-\omega),\qquad
+        c=2\pi\ \text{on the torus},\quad c=\ell_v\ \text{on the circle}.
+\]
+The energy is positive semidefinite on signed measures of finite
+energy. Indeed for smooth densities the nonconstant Fourier
+coefficients of \(g\) are \(c\) divided by the corresponding
+eigenvalues of \(-\Delta\). For positive finite-energy measures,
+disk convolution and \eqref{eq:diskineq} give convergence of the
+energies. The mixed terms are finite by Cauchy--Schwarz for the
+smoothed energies and lower semicontinuity, and converge by the same
+upper bound. On the circle continuity suffices. Thus a signed
+measure of energy zero has all its nonconstant Fourier coefficients
+zero, and if its mass is zero it vanishes.
+
+\begin{prop}\label{prop:obstacle}
+Let \(\nu\) be a positive atomic measure of finite support and mass
+\(M\), and put \(b=A-M>0\). The supremum in \eqref{eq:G} is attained
+by a unique \(\rho\). Set
+\[
+      a=\min_X U_{\nu+\rho},\qquad
+      u=U_{\nu+\rho}-a .
+\]
+Then
+\begin{equation}\label{eq:obs}
+ \begin{gathered}
+   u\ge0,\quad u|_{\support\rho}=0,\qquad
+   -\Delta u=c(\nu+\rho-A\omega),\\
+   0\le\rho\le A\omega,\qquad
+                       \omega\{u>0\}\le M/A .
+ \end{gathered}
+\end{equation}
+The potential \(U_\rho\) is continuous. At a complex place the
+support of \(\rho\) stays a positive distance from the atoms of
+\(\nu\).
+\end{prop}
+
+\begin{proof}
+Minimize \(I(\nu,\rho)+I(\rho)/2\) on positive measures of mass
+\(b\). Weak compactness and lower semicontinuity give existence,
+and \(b\omega\) gives a finite competitor. Strict convexity at
+fixed mass gives uniqueness. Put \(V=U_{\nu+\rho}\) and initially
+let \(a=b^{-1}\int V\dd\rho\). Varying towards smooth densities
+of the same mass yields \(V\ge a\) almost everywhere for \(\omega\).
+By continuity on the circle and by
+\[
+              V(z)\ge (V*\sigma_s)(z)-\pi A s^2/4
+\]
+on the torus, the inequality holds everywhere. It is an equality
+\(\rho\)-almost everywhere, hence on the support by lower
+semicontinuity. This also identifies \(a\) as the minimum. At a
+complex atom \(V=+\infty\), which gives the asserted separation.
+
+We give the regularity argument at the contact set. Away from the
+support of \(\rho\) and the atoms, \(u\) is smooth on the torus.
+For \(z\) at small positive distance \(d\) from the support, choose
+a closest point \(z_0\). The mean of \(u\) on the disk of radius
+\(2d\) at \(z_0\) is \(O(Ad^2)\), since \(u(z_0)=0\).
+By nonnegativity the same bound holds on the disk of radius \(d/2\)
+at \(z\). There \(\Delta u=cA\), so \(u(z)=O(Ad^2)\).
+This gives continuity along the support. It follows that \(U_\rho\)
+is continuous there and also near the atoms, where its sources are
+absent. On the circle both potentials are continuous from the start.
+
+On the open set of continuity of \(u\), take a smooth convex function
+\(\phi_\varepsilon\) vanishing on \((-\infty,0]\) with derivative
+one on \([\varepsilon,\infty)\). We have
+\[
+          \Delta\phi_\varepsilon(u)
+                     \ge \phi'_\varepsilon(u)\Delta u .
+\]
+To justify this for a measure Laplacian, first mollify \(u\) locally.
+On compact subsets the convergence is uniform and the Laplacians
+converge weakly with bounded total variation. Passing to the limit
+and then letting \(\varepsilon\downarrow0\) gives
+\(\mathbf{1}_{\{u=0\}}\Delta u\ge0\) as a measure. The contact set
+is in the region of continuity. Since \(\rho\) is carried by this
+set, the Laplacian identity implies \(\rho\le A\omega\).
+Its mass gives the last bound in \eqref{eq:obs}.
+\end{proof}
+
+\begin{prop}\label{prop:derivatives}
+On the open region \(c_x>0,\ M<A\) with fixed labels, \(f_A(Z)\)
+is continuously differentiable in the weights and \(A\). Use
+\(\rho_v,a_v,u_v\) from Proposition~\ref{prop:obstacle} for
+\(\nu_{Z,v}\). Then
+\begin{align}
+    \partial_A f_A(Z)
+        &= H_Z-\sum_{v\in\volset}n_v a_v
+         = H_Z+\sum_{v\in\volset}n_v\int u_v\dd\omega_v ,
+                                                    \label{eq:dA}\\
+    g_x(Z):=\partial_{c_x}f_A(Z)
+        &= b\htc(x)-H_Z+2\langle T_Z,x\rangle
+                  +\sum_{v\in\volset}n_v
+                         \bigl(a_v-U_{\rho_v}(x_v)\bigr).
+                                                    \label{eq:dx}
+\end{align}
+\end{prop}
+
+\begin{proof}
+Write \(\rho=b\pi\) with \(\pi\) a probability. Locally the objective
+is \(-bI(\nu,\pi)-b^2 I(\pi)/2\). The maximizing probabilities have
+uniformly bounded densities on each compact parameter neighborhood
+by \eqref{eq:obs}. Weak convergence with such a bound implies
+convergence of their self energies and uniform convergence of
+their potentials. At infinity truncate the kernel first, then
+bound the deleted part by its \(L^1\) norm times the density bound.
+On the circle the kernel is continuous. Any weak limit is therefore
+optimal at the limiting parameters, by testing against the fixed
+optimizer there. Uniqueness gives continuity of the optimizing
+probability in the weak topology.
+
+Bound a difference of maxima from the two sides by evaluating the
+two objectives at their respective optimizers, each held fixed for
+the comparison. Thus one can differentiate the objective with
+\(\pi\) fixed. Its \(b\)-derivative is
+\(-I(\nu+\rho,\pi)=-a\), and the derivative in \(c_x\) at fixed
+\(b\) is \(-U_\rho(x_v)\). Include \(b=A-M\) and differentiate the
+quadratic terms in \eqref{eq:f}. The second expression in
+\eqref{eq:dA} uses the mean-zero normalization.
+\end{proof}
+
+\begin{cor}\label{cor:edge}
+For a fixed positive divisor \(D\) of mass \(A\), let
+\[
+        m_v(D)=\min_{X_v} U_{\nu_{D,v}},\qquad
+        L_D=H_D-\sum_{v\in\volset}n_v m_v(D).
+\]
+If \(T_D=0\) and \(x\in\support D\), then
+\begin{equation}\label{eq:edge}
+                   f_A(D-\delta[x])=\delta L_D+o_D(\delta)
+                     \qquad (\delta\downarrow0).
+\end{equation}
+\end{cor}
+
+\begin{proof}
+Write \(\nu_\delta=\nu_{D-\delta[x],v}\).
+The local term is bounded above by
+\(-\delta\min U_{\nu_\delta}\). The minima tend to \(m_v(D)\)
+by lower semicontinuity along minimizing subsequences and evaluation
+at a fixed minimizer of \(U_{\nu_{D,v}}\). At infinity that point is
+away from every atom. For the reverse bound test with \(\delta\)
+times a smooth probability on a small neighborhood of the minimizer,
+first letting \(\delta\downarrow0\) and then shrinking the neighborhood.
+The self energy is \(O(\delta^2)\) with this neighborhood fixed.
+The remaining terms in \eqref{eq:f} are
+\(\delta H_D+O_D(\delta^2)\). This proves \eqref{eq:edge}
+without defining a height limit for full rank. For example, for
+fixed \(Z\), the limit of \eqref{eq:f} as \(A\downarrow M\) is
+\(\htc(T_Z)\), whereas a full ambient space has Pl\"ucker height zero.
+\end{proof}
+
+\section{Complementary divisors}
+
+Fix a cofinite set \(\goodset\) of rational primes of good reduction
+for \(E/\Q\). For two divisors with disjoint supports define
+\[
+ C_{\goodset}(Z,Y)=\sum_{v\mid p,\ p\in\goodset}n_v
+               \sum_{x,y}c_x Y_y\,\iota_v(x-y).
+\]
+Here \(Y_y\) is the weight at \(y\). Write \(C_{\rm exc}(Z,Y)\)
+for the same expression using the remaining finite places, including
+the intersection term at multiplicative places. In particular the
+Bernoulli part of a local height is never included in these sums.
+All extensions of every indicated prime are used.
+
+\begin{theorem}\label{thm:complement}
+With \(b=A-M>0\), one has
+\begin{equation}\label{eq:dual}
+ f_A(Z)=
+       \sup_{\substack{Y\ge0,\ \deg Y=b\\
+                   \support Y\cap S=\varnothing}}
+                       \bigl(C_{\goodset}(Z,Y)-f_A(Y)\bigr).
+\end{equation}
+The supremum is unchanged by requiring
+\(T_Y=-T_Z\) and \(C_{\rm exc}(Z,Y)=0\). One may require rational
+weights when \(A,c_x\) are rational. More precisely there is a sequence
+\(Y_j\) with these balance and avoidance properties, defined as
+weighted divisors over the fixed \(F\), such that
+\begin{align}
+ \nu_{Y_j,v}&\ \Longrightarrow\ \rho_v,&
+ U_{\nu_{Y_j,v}}(x_v)&\longrightarrow U_{\rho_v}(x_v)
+                              \quad(x\in S),                    \label{eq:weak}\\
+ m_v(Z+Y_j)&\longrightarrow a_v,&
+ C_{\goodset}([x],Y_j)-L_{Z+Y_j}
+                 &\longrightarrow g_x(Z)\quad(x\in S).           \label{eq:interface}
+\end{align}
+The local assertions are for \(v\in\volset\). The same sequence
+gives convergence to the supremum in \eqref{eq:dual}.
+\end{theorem}
+
+\subsection{An exact cancellation and a local inequality}
+
+Put \(\nu_v=\nu_{Z,v},\ \eta_v=\nu_{Y,v}\).
+The global height of each difference \(x-y\) gives
+\begin{equation}\label{eq:cancel}
+\begin{aligned}
+ C_{\goodset}(Z,Y)-f_A(Y)
+    ={}&bH_Z+\htc(T_Z)-\htc(T_Z+T_Y)-C_{\rm exc}(Z,Y)\\
+      &+\sum_{v\in\volset}n_v
+                 \bigl(-I_v(\nu_v,\eta_v)-G_{v,M}(\eta_v)\bigr).
+\end{aligned}
+\end{equation}
+The terms \(MH_Y\) cancel exactly. At a single place write
+\(\xi=A\omega-\rho\), which is positive of mass \(M\) by
+\eqref{eq:obs}. Testing \(G_M(\eta)\) with \(\xi\) yields
+\begin{equation}\label{eq:gap}
+ \begin{aligned}
+       G_b(\nu)+G_M(\eta)+I(\nu,\eta)
+         &\ge I(\nu+\rho,\eta)-I(\nu+\rho,\rho)\\
+         &=\int u\dd\eta\ge0 .
+ \end{aligned}
+\end{equation}
+This proves the upper bound in \eqref{eq:dual}. Also
+\(G_M(\rho)=I(\rho)/2\), since \(I(\rho+\xi)=0\) and every
+other positive competitor has nonnegative energy after addition
+of \(\rho\).
+
+For weak convergence \(\eta_j\Rightarrow\rho\) with fixed mass \(b\),
+\[
+                       \limsup_j G_M(\eta_j)\le G_M(\rho).
+\]
+Indeed choose a subsequence approaching the upper limit and
+weakly converging optimizers along a further subsequence. The two
+integrals with negative sign are upper semicontinuous by truncating
+the lower bounded kernel and using weak convergence of product
+measures. Thus \eqref{eq:weak} suffices to make the left side of
+\eqref{eq:gap} tend to zero. The self energy of an atomic
+\(\eta_j\) at infinity can be infinite.
+
+\subsection{Weak approximation with prescribed mass and sum}
+
+Choose an integer \(h>M/b\). Use the following finite list of
+positive masses and centers in \(E(F)\),
+\[
+       b_0=b-M/h,\quad Q_0=O,\qquad
+              b_x=c_x/h,\quad Q_x=-[h]x\quad(x\in S).
+\]
+They satisfy \(\sum_i b_i=b\) and \(\sum_i b_i Q_i=-T_Z\)
+in the height space. For every sufficiently large integer \(N\) we
+construct, for each \(i\), a divisor \(D_{i,N}\) in the \(F\)-linear
+system
+\[
+    \left|(N-1)[O]+[\,[N]Q_i\,]\right|.
+\]
+Its points counted with multiplicity have group sum \([N]Q_i\)
+by \(\operatorname{Pic}^0(E)\simeq E\). Give each of its \(N\)
+geometric roots weight \(b_i/N\). Then
+\[
+           Y_N=\sum_i (b_i/N)D_{i,N},\qquad
+                   \deg Y_N=b,\qquad T_{Y_N}=-T_Z
+\]
+exactly. Coincident points from two groups can be combined by adding
+weights. This construction works for real \(c_x,A\) without any
+rounding of the balance relation.
+
+Fix one group and write \(Q=[N]Q_i\). We prescribe local effective
+divisors of degree \(N\) and sum \(Q\) in the same linear system.
+The normalized empirical probability at \(v\in\volset\) is to
+approach \(\rho_v/b\).
+
+\smallskip
+\noindent\emph{Complex places.}
+Choose \(N\) distinct sample points on \(\support\rho_v\) whose
+empirical probabilities tend weakly to \(\rho_v/b\). For example
+one may fix an equidistributed realization of independent samples,
+since the measure has no atoms. Translate all \(N\) points by the
+same \(N\)-division point of the required correction to the sum.
+A shortest lift of the correction divided by \(N\) moves every
+point by at most \(\diamx(X_v)/N\). All these roots therefore stay a
+fixed positive distance from \(S\) for large \(N\).
+
+\smallskip
+\noindent\emph{Good places over excluded primes.}
+Extend the given line bundle to the smooth proper model by the
+sections \(O,Q\). Let \(B_v\) be the reduced divisor of distinct
+reductions of points in \(S\). These are rational over the residue
+field. For \(N>\deg B_v\) the restriction of the special fiber
+sections to \(B_v\) is onto, by positive degree after twisting by
+\(-B_v\). Prescribe a nonzero value in every such fiber. The
+section lifts to an integral section by the vanishing of first
+cohomology and base change. This gives a nonempty open set of
+sections whose geometric roots avoid all the indicated reductions.
+We can also insist on simple roots in characteristic zero, since
+the nonsimple sections lie in a proper closed subset for \(N\ge3\).
+No supply of \(N\) different rational residue points is needed.
+
+\smallskip
+\noindent\emph{Multiplicative places.}
+Write \(q=q_v\) for the Tate parameter and \(B_v\) for the finite
+set of forbidden circle coordinates of \(S\). Put
+\(d=\lfloor N^{1/3}\rfloor\), and delete from
+\(\{a/d:0\le a<d\}\) the points of \(B_v\). The mesh of the
+remaining grid is \(O_S(1/d)\). At a retained coordinate \(a/d\)
+use a full block of \(d\) roots of
+\[
+                   W^d=q^a u,\qquad u\in F_v^\times,\quad |u|_v=1.
+\]
+The roots form an \(F_v\)-rational divisor of distinct geometric
+points in the Tate quotient. Their valuations are equal, so none
+can differ by a nonzero power of \(q\). Using different units keeps
+repeated blocks at the same coordinate disjoint.
+
+Take \(J=\lfloor N/d\rfloor-3\) such blocks. Send the target
+probability to a nearest retained coordinate and round the resulting
+weights to multiples of \(1/J\), keeping their sum one. The total
+rounding error is \(O(d/J)=o(1)\). There remain \(R=N-Jd\)
+points, with \(3d\le R<4d\). The required residual sum is in
+\(E(F_v)\). Represent it by \(u_0\in F_v^\times\) with
+\(s=\log|u_0|_v/\log|q|_v\in[0,1)\).
+Choose \(a'\in\{0,\ldots,R-1\}\) so that
+\((s+a')/R\) avoids both \(B_v\) and all previously used grid
+coordinates. This is possible since \(R>d+|B_v|\) for large \(N\).
+The \(R\) roots of
+\[
+                        W^R=(-1)^{R-1}u_0 q^{a'}
+\]
+then have product \(u_0q^{a'}\), giving exactly the residual sum.
+This last block has mass proportion \(o(1)\). All roots avoid the
+forbidden skeleton coordinates, so every corresponding intersection
+term is zero.
+
+\smallskip
+\noindent\emph{One global section.}
+For each fixed \(N,i\) there are only finitely many local conditions.
+Use one \(F\)-basis of the space of sections of the prescribed line
+bundle. The local divisors above correspond to nonzero local sections
+because their sums are as prescribed. Apply weak approximation in
+the coefficients of this basis. At infinity require the simple
+roots to move by less than \(1/N\). At a good excluded place keep
+the nonzero residue values, and at a multiplicative place keep the
+root coordinates on the circle. These are open conditions. At a
+finite place this follows, for simple roots, by applying Hensel's
+lemma in a finite splitting extension. Thus the same algebraic
+divisor works at every required place. Weak approximation was used
+in a vector space of sections, with no approximation assertion about
+the group \(E(F)\).
+
+Each complete group of roots is defined over \(F\) as a divisor.
+Although its splitting field may grow, at each place of \(F\) all
+extensions give the same local calculation for the full group.
+The absolute weights of the extensions add to \(n_v\). We have
+\(C_{\rm exc}(Z,Y_N)=0\) and \eqref{eq:weak}, using the separation
+from \(S\) at infinity and continuity on the circle. Equations
+\eqref{eq:cancel} and \eqref{eq:gap} now prove \eqref{eq:dual}.
+
+\subsection{Limits of the coefficients for one label}
+
+For \(D_N=Z+Y_N\) the lower limit of \(m_v(D_N)\) is at least
+\(a_v\), by taking a convergent subsequence of minimizing points
+and applying lower semicontinuity to the corresponding product
+measures. For an upper bound, average \(U_{\nu_{D_N,v}}\) against
+\(\rho_v/b\). The integral tends to \(a_v\), since \(U_{\rho_v}\)
+is continuous and \(U_{\nu_v+\rho_v}=a_v\) on its support.
+Using \(T_{Y_N}=-T_Z\) once more gives the exact identity
+\begin{equation}\label{eq:onepoint}
+\begin{aligned}
+ C_{\goodset}([x],Y_N)-L_{D_N}
+    ={}& b\htc(x)-H_Z+2\langle x,T_Z\rangle\\
+       &+\sum_{v\in\volset}n_v
+                 \bigl(m_v(D_N)-U_{\nu_{Y_N,v}}(x_v)\bigr).
+\end{aligned}
+\end{equation}
+Together with \eqref{eq:weak} and \eqref{eq:dx} this proves
+\eqref{eq:interface} and completes the proof of
+Theorem~\ref{thm:complement}. Neither a rate of weak convergence nor
+a uniform bound on \(H_{Y_N}\) was used.
+
+\begin{cor}\label{cor:aux}
+For any fixed effective real divisor \(D\) of degree \(A>0\)
+with \(T_D=0\), and any \(\varepsilon>0\), there exists an
+algebraic point \(R\) outside its support, with zero exceptional
+intersection against \(D\), such that
+\begin{equation}\label{eq:aux}
+         C_{\goodset}([R],D)-A\htc(R)\ge L_D-\varepsilon .
+\end{equation}
+\end{cor}
+
+\begin{proof}
+Work over a field splitting \(D\). At each complex place choose
+a small disk disjoint from the support on which
+\(U_{\nu_{D,v}}-m_v(D)<\varepsilon_v\). At each multiplicative
+place choose a rational circle coordinate \(r_v\) satisfying the
+same strict bound and avoiding the finitely many old coordinates.
+Choose the positive tolerances with \(\sum n_v\varepsilon_v<
+\varepsilon\). In \(|N[O]|\) take a sufficiently large \(N\)
+clearing the denominators of the \(r_v\). At infinity use \(N\)
+distinct points in a smaller disk, translated as above to have
+sum zero. At a multiplicative place take all roots of
+\(W^N=(-1)^{N-1}q_v^{Nr_v}\). Treat the other excluded places
+and approximate globally as above. Every geometric root of the
+resulting section, under every extension of each place, meets the
+conditions. Take any one of them as \(R\). The global height formula
+for the differences with \(D\), using \(T_D=0\), gives
+\eqref{eq:aux}.
+\end{proof}
+
+\section{Increasing the ambient degree}
+
+Let \(C(Z,Y)\) denote the sum of the intersection terms at all
+finite places, and let \(C(Z)\) be its within-divisor counterpart
+summed over unordered pairs of distinct labels with product weights.
+
+\begin{prop}\label{prop:span}
+For disjointly supported fixed positive divisors \(Z,Y\), the function
+\[
+       f_A(Z)+f_A(Y)-f_A(Z+Y),\qquad A>\deg Z+\deg Y ,
+\]
+is nonincreasing in \(A\) and tends to \(C(Z,Y)\).
+\end{prop}
+
+\begin{proof}
+At one place let \(u_1,u_2,u_{12}\) denote the three functions of
+\eqref{eq:obs} at the same \(A\). We claim \(u_{12}\ge u_1+u_2\).
+On the open set \(\{u_1+u_2>0\}\) we have
+\[
+          -\Delta(u_{12}-u_1-u_2)
+                        =c(\rho_{12}-\rho_1-\rho_2+A\omega)\ge0 .
+\]
+Indeed on \(\{u_1>0\}\) the first residual measure is absent and
+the second is bounded by \(A\omega\), and conversely. The difference
+is continuous after cancellation of the atomic potentials. The open
+set has measure at most \((\deg Z+\deg Y)/A<1\). On its boundary
+the difference is nonnegative, so the minimum principle proves the
+claim. Integrating and using \eqref{eq:dA} gives monotonicity.
+
+At a complex place let
+\(\kappa_v=\lim_{z\to0}(g_v(z)+\log d(z,0))\) in the area-one
+metric. This constant uses a different coordinate from
+\(\kappa_v^{\rm alg}\). For \(A\) large enough the open disks
+of radii \(r_x=\sqrt{c_x/(\pi A)}\) at the atoms of \(Z\) are
+disjoint and embedded. On this torus, with \(r\) below the
+injectivity radius, one has
+\[
+   g*\sigma_r(z)=g(z)+\pi r^2/4-h_r(d(z,0)),\qquad
+   h_r(s)=
+   \begin{cases}
+   \log(r/s)-\tfrac12(1-s^2/r^2),&0<s<r,\\
+   0,&s\ge r .
+   \end{cases}
+\]
+The identity follows by taking distributional Laplacians and using
+\(\int h_r\dd\omega=\pi r^2/4\). The value of the convolution at
+zero is \(-\log r+\tfrac12+\kappa_v+\pi r^2/4\).
+Consequently \(A\omega\) restricted to the complement of the disks
+is optimal. Indeed, denoting this restriction by \(\rho\), we have
+\[
+        U_{\nu+\rho}(z)=\sum_x c_xh_{r_x}(d(z,x))
+                                     -\frac{1}{4A}\sum_x c_x^2,
+\]
+which is minimal on \(\support\rho\). The first variation and
+positivity of the energy suffice for optimality. Evaluating
+\(-\tfrac12(I(\nu,\rho)+I(\nu+\rho,\rho))\) gives
+\begin{equation}\label{eq:separated}
+  G_{v,A-M}(\nu)=
+    \sum_x c_x^2
+       \left(\tfrac14\log(\pi A/c_x)+\tfrac38+\tfrac12\kappa_v\right)
+       +\sum_{x<x'}c_xc_{x'}g_v(x_v-x'_v).
+\end{equation}
+In detail, the first mixed integral is
+\[
+  -\sum_xc_x^2(-\log r_x+\tfrac12+\kappa_v)
+    -2\sum_{x<x'}c_xc_{x'}g_v(x_v-x'_v)
+    -\frac{M}{4A}\sum_xc_x^2,
+\]
+and the second is \(-(A-M)\sum_x c_x^2/(4A)\).
+
+On a circle, \(G_{v,A-M}(\nu)\to I_v(\nu)/2\) as \(A\to\infty\).
+The upper bound follows from \(I_v(\nu+\rho)\ge0\). For a lower
+bound approximate \(\nu\) by smooth positive measures \(\nu_s\)
+of mass \(M\). For each fixed \(s\), \(A\omega-\nu_s\) is admissible
+for large \(A\), and \(I_v(\nu-\nu_s)\to0\) by continuity.
+
+Summing gives the expansion for fixed \(Z\),
+\begin{equation}\label{eq:largeA}
+ f_A(Z)= AH_Z+\tfrac14\sum_x c_x^2\log(A/c_x)
+                  +\kappa'_E\sum_x c_x^2-C(Z)+o_Z(1),
+\end{equation}
+where
+\[
+      \kappa'_E=\tfrac14\log\pi+\tfrac38
+             +\tfrac12\sum_{v\mid\infty} n_v\kappa_v
+             +\tfrac1{24}\sum_{v\ {\rm mult}} n_v\ell_v .
+\]
+The off-diagonal kernel sums together with \(C(Z)\) equal
+\(MH_Z-\htc(T_Z)\) by the global height identity. The diagonal
+circle term is \(g_v(0)/2=\ell_v/24\). Subtracting the three
+expansions proves the limit. The threshold for disk separation
+depends on the given divisors.
+\end{proof}
+
+\section{Quadratic transport}
+
+Let \(W_2\) be the quadratic Wasserstein distance for the flat metric,
+so \(W_2^2\) is the infimum of the mean squared distance over all
+couplings. The following comparison gives a geometric interpretation
+of the variational term.
+
+\begin{prop}\label{prop:transport}
+Let \(\nu\) be any finitely supported probability on \(X_v\). For
+\(W=W_2(\nu,\omega_v)\) and \(c=2\pi\) or \(\ell_v\), respectively,
+\begin{equation}\label{eq:transport}
+                   \frac{c}{8} W^2
+                \le G_{v,1}(\nu)\le C_E c W^2 .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+For the upper bound take the optimizer \(\rho\) and put \(f=U_\rho\).
+By \eqref{eq:obs} it has bounded source density,
+\(\Delta f\le c\omega\), and
+\(\|\nabla f\|_2^2=c I(\rho)\) by integration by parts.
+Let \(\Gamma\) be an optimal coupling with marginals
+\(x\sim\nu,\ y\sim\omega\). We claim
+\begin{equation}\label{eq:grad}
+    \int(f(y)-f(x))\dd\Gamma(x,y)
+             \le C_E W\|\nabla f\|_2+C_E c W^2 .
+\end{equation}
+It suffices to prove this after smooth convolution, since \(f\) is
+continuous and convolution does not increase either the Laplacian
+upper bound or the gradient norm.
+
+On the torus set \(s=d(x,y)\) and take the planar disk of radius
+\(s\) centered at a nearest lift of \(x\) to \(y\). The mean
+inequality bounds its average of \(f\) by \(f(x)+cs^2/8\).
+The absolute difference between this average and \(f(y)\) is
+at most \(C_Es\,\mathcal M(|\nabla f|)(y)\), where \(\mathcal M\)
+is the centered ball maximal operator. Indeed integrate the gradient
+along segments from \(y\) to the disk. At parameter \(t\) the
+image disk has radius \(ts\) and lies within radius \(2ts\)
+of \(y\). The area ratio is fixed and the periodic covering
+multiplicity is bounded for these radii. On the circle integration
+along a shortest arc directly gives the same estimate for
+\(|f(y)-f(x)|\). The case \(s=0\) contributes zero. Integrate using
+Cauchy--Schwarz and the \(L^2\) maximal inequality to obtain
+\eqref{eq:grad}. For completeness the ball covering lemma gives
+\(\omega\{\mathcal M h>t\}\ll_E t^{-1}
+\int_{|h|>t/2}|h|\dd\omega\) by first removing the part bounded
+by \(t/2\). Integration against \(2t\dd t\) proves that inequality
+in \(L^2\).
+Since \(\int f\dd\omega=0\), the left side of \eqref{eq:grad} is
+\(-I(\nu,\rho)\). Subtract \(I(\rho)/2\) and complete the square
+to get the upper bound.
+
+For the lower bound write \(\nu=\sum_i w_i\delta_{x_i}\) with
+distinct atoms and positive weights. Maximize
+\[
+         \sum_i w_i a_i+\int\psi\dd\omega,\qquad
+         \psi(y)=\min_i\bigl(d(y,x_i)^2/2-a_i\bigr).
+\]
+Normalize by \(\max_i a_i=0\). Then \(0\le\psi\le\diamx(X)^2/2\),
+so the positive weights allow maximization over a bounded closed
+set. In a fundamental cell only finitely many lifts of the atoms
+are needed, and ties between distinct lifted quadratics have measure
+zero. Differentiating the objective with respect to the \(a_i\)
+shows that the region assigned to each atom has measure \(w_i\).
+The assignment attains the minimum coupling cost for \(d^2/2\),
+since every coupling has at least the displayed dual value.
+Consequently
+\[
+    \int|\nabla\psi|^2\dd\omega=W^2,\qquad
+    \int\psi\dd(\omega-\nu)\ge W^2/2,\qquad
+                         \Delta\psi\le(\dim X)\omega .
+\]
+The second inequality uses \(\psi(x_i)\le-a_i\). The last follows
+because after lifting, \(\psi(y)-|y|^2/2\) is a lower envelope of
+affine functions.
+
+Since \(\dim X\le2\), the measure
+\(\rho_*=\omega-\tfrac12\Delta\psi\) is a probability. Its potential
+is \(c(\psi-\int\psi\dd\omega)/2\) by the Laplacian identity and
+the mean normalization. This equality holds pointwise. In dimension
+two the singular part of \(\Delta\psi\) on a fundamental cell has
+bounded densities on finitely many segments, whose logarithmic
+potentials are continuous. In dimension one the kernel is continuous.
+Integration by parts, or smooth approximation, gives
+\[
+     -I(\nu,\rho_*)-\tfrac12 I(\rho_*)
+        =\tfrac c2\int\psi\dd(\omega-\nu)
+           -\tfrac c8\int|\nabla\psi|^2\dd\omega
+        \ge cW^2/8 .
+\]
+This proves \eqref{eq:transport}.
+\end{proof}
+
+For example, let \(Z=\sum_{x\in S}[x]\) for the complete orbit of
+a point \(P\) over \(\Q\), put \(D=|S|\), and define
+\[
+         K(S)=D\sum_{v\in\volset}n_v
+                    W_2^2(D^{-1}\nu_{Z,v},\omega_v).
+\]
+By homogeneity \(G_{v,D}(D\nu)=D^2G_{v,1}(\nu)\). The nonzero
+\(\ell_v\) are bounded above and away from zero for fixed \(E\),
+and \(0\le\htc(T_Z)\le D H_Z\). We conclude that
+\[
+                  f_{2D}(Z)/D\asymp_E D\htc(P)+K(S).
+\]
+For a full geometric fiber \(S=[q]^{-1}(P_0)\) of size \(D=q^2\),
+the same computation uses \(H_Z=\htc(P_0)\). Translated fundamental
+cells of diameter \(O_E(1/q)\) give \(K(S)=O_E(1)\) at infinity.
+On each circle the \(q\) equally spaced images have multiplicity
+\(q\), giving the same bound. Thus \(f_{2D}(Z)\ll_E
+D(1+\htc(P_0))\) for the full fiber, whether or not it is one
+Galois orbit. The comparison alone gives no uniform bound for
+\(K(S)\) on arbitrary orbits.
+
+\begin{thebibliography}{9}\small
+\bibitem{BP} M. Baker and C. Petsche,
+\href{https://arxiv.org/abs/math/0507228}{Global discrepancy and small points on elliptic curves},
+\emph{Int. Math. Res. Not.} 2005 (61), 3791--3834.
+\bibitem{Sil} J. H. Silverman,
+\emph{Advanced Topics in the Arithmetic of Elliptic Curves},
+Graduate Texts in Mathematics 151, Springer, 1994.
+\end{thebibliography}
+\end{document}
