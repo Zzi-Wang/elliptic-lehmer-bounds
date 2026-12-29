@@ -1,4 +1,4 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper,reqno]{amsart}
 \usepackage{elliptic}
 \newcommand{\dd}{\,\mathrm d}
 \newcommand{\allv}{\mathcal V}
@@ -9,11 +9,18 @@
 \newcommand{\finalorbit}{\mathcal X}
 \newcommand{\GL}{\operatorname{GL}}
 \newcommand{\Id}{\operatorname{Id}}
-\runningtitle{E}{Transport over a torsion field}
+
+\title[Quadratic transport over a torsion field]{Quadratic transport over a torsion field}
+\author{Zi Wang}
+\address{Peking University, Beijing, China}
+\email{1445734307wz@gmail.com}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 11G50; Secondary 11G05, 49Q22}
+\keywords{Elliptic curves, torsion fields, canonical height, quadratic transport, Wasserstein distance}
+\hypersetup{pdftitle={Quadratic transport over a torsion field}}
+
 \begin{document}
-\header{Quadratic transport over a torsion field}
-{Quadratic transport over a torsion field}
-\begin{lead}
+\begin{abstract}
 We give a sufficient condition for an inverse-degree elliptic height
 bound over a torsion field. The input is quadratic transport on
 one relative orbit at the archimedean places and on the circles of
@@ -24,7 +31,8 @@ through the local translations and the actual degree drops. A scalar
 normalization ensures that sufficiently many of the surviving contacts
 are between distinct orbits. We use the local group calculations
 specified in Section~\ref{sec:local}.
-\end{lead}
+\end{abstract}
+\maketitle
 
 \section{The criterion}
 
@@ -63,8 +71,7 @@ translation.
 Suppose that \(\Gammafield\) and one place \(v\mid p\ge5\) satisfy
 the hypotheses of Section~\ref{sec:local}. Then
 \begin{equation}\label{eq:endpoint}
-      \boxed{\displaystyle
-               \log^+(1/\mu)\le C_{E,K,v}(1+K_H).}
+               \log^+(1/\mu)\le C_{E,K,v}(1+K_H).
 \end{equation}
 In particular this holds for \(\Gammafield=K(E_{\tors})\) if
 \(E/K\) has infinitely many places of good supersingular reduction,

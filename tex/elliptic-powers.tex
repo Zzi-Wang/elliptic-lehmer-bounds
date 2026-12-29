@@ -1,6 +1,5 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper,reqno]{amsart}
 \usepackage{elliptic}
-\setlength{\parskip}{.8pt}
 \newcommand{\GL}{\operatorname{GL}}
 \newcommand{\SL}{\operatorname{SL}}
 \newcommand{\OO}{\mathcal O}
@@ -14,11 +13,18 @@
 \newcommand{\tuplerq}{\mathbf Q}
 \newcommand{\tuplerr}{\mathbf R}
 \newcommand{\dd}{\mathrm d}
-\runningtitle{III}{Powers of an elliptic curve}
+
+\title[A relative height bound on powers of an elliptic curve]{A relative height bound on powers\\of a non-CM elliptic curve}
+\author{Zi Wang}
+\address{Peking University, Beijing, China}
+\email{1445734307wz@gmail.com}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 11G50; Secondary 11G05, 11G10}
+\keywords{Elliptic curves, powers of elliptic curves, relative Lehmer problem, essential minimum, height pairing}
+\hypersetup{pdftitle={A relative height bound on powers of a non-CM elliptic curve}}
+
 \begin{document}
-\header{A relative height bound on powers of a non-CM elliptic curve}
-{A relative height bound on powers\\of a non-CM elliptic curve}
-\begin{lead}
+\begin{abstract}
 Let $E$ be a non-CM elliptic curve over the rationals. We study
 the relative Lehmer problem for $E^g$ over the full torsion field.
 For a weakly transverse subvariety of obstruction index $\omega$,
@@ -35,7 +41,8 @@ variety. This avoids a loss depending on the prime part of the
 degree. The logarithmic norm error in the determinant estimate
 remains, and the exact inverse-degree conjecture is open in this
 argument.
-\end{lead}
+\end{abstract}
+\maketitle
 
 \section{Statement and proof strategy}
 
@@ -55,7 +62,7 @@ those of reducible sets, with all geometric components counted.
 For a nonempty irreducible proper subvariety $V$ over
 $\overline\Q$ let
 \[
- \omega(V)=\min_{Z\supseteq V}(\deg Z)^{1/\codi Z},\qquad
+ \omega(V)=\min_{Z\supseteq V}(\deg Z)^{1/\codi Z},\quad
  \mu(V)=\inf\{u:\{x\in V:h(x)\le u\}\text{ is Zariski dense in }V\},
 \]
 where $Z$ is proper, reduced, equidimensional and defined over $F$.
@@ -69,10 +76,8 @@ embedding.
 \begin{theorem}\label{thm:main}
 Every weakly transverse $V$ as above satisfies
 \begin{equation}\label{eq:main}
- \boxed{\qquad
     \mu(V)\gg\omega(V)^{-1}
                 \exp\big(-C_g(\log(3\omega(V)))^{\theta_g}\big).
-     \qquad}
 \end{equation}
 For a weakly transverse point $\tuplerp$, let $D=[F(\tuplerp):F]$ and
 let $G(\tuplerp)=(\langle P_i,P_j\rangle)$ be its N\'eron--Tate

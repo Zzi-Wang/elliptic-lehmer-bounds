@@ -1,6 +1,5 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper,reqno]{amsart}
 \usepackage{elliptic}
-\setlength{\parskip}{.65pt}
 \newcommand{\ab}{\mathrm{ab}}
 \newcommand{\GL}{\operatorname{GL}}
 \newcommand{\SL}{\operatorname{SL}}
@@ -17,11 +16,18 @@
 \newcommand{\Lie}{\operatorname{Lie}}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\Stab}{\operatorname{Stab}}
-\runningtitle{A}{Potentially supersingular reduction}
+
+\title[Relative heights at potentially supersingular places]{Relative heights at a place of\\potentially supersingular reduction}
+\author{Zi Wang}
+\address{Peking University, Beijing, China}
+\email{1445734307wz@gmail.com}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 11G50; Secondary 11G05, 11S15}
+\keywords{Elliptic curves, N\'eron--Tate height, potentially supersingular reduction, Sen filtration, Weil height}
+\hypersetup{pdftitle={Relative heights at a place of potentially supersingular reduction}}
+
 \begin{document}
-\header{Relative heights at a place of potentially supersingular reduction}
-{Relative heights at a place of\\potentially supersingular reduction}
-\begin{lead}
+\begin{abstract}
 Let \(E\) be a non-CM elliptic curve over a number field \(K\)
 with one finite place of potentially good supersingular reduction.
 For the degree \(D\) of a point over \(K^{\ab}(E_{\tors})\) we
@@ -34,7 +40,8 @@ denominator detects cyclic displacements even when the residual
 representation is small. We retain the same relative orbit in
 the estimate by quadratic transport. We obtain the same degree
 bound for the Weil height on the multiplicative group.
-\end{lead}
+\end{abstract}
+\maketitle
 
 \section{Statements}
 
@@ -55,9 +62,7 @@ Suppose \(v\mid p\) is a finite place of \(K\) at which \(E\)
 acquires good supersingular reduction over a finite extension.
 For every point \(P\) of infinite order,
 \[
-                    \boxed{\quad
          \log^+(1/\mu)\ll_{E,K,v}\sqrt{\log(3D)} .
-                              \quad}
 \]
 In particular \(\htc(P)\gg_{E,K,v,\eps}D^{-1-\eps}\) for each
 \(\eps>0\). Both conclusions hold with \(D\) replaced by the
@@ -80,8 +85,7 @@ The same \(H\)-orbit is used at all places.
 \begin{theorem}\label{thm:transport}
 Under the hypotheses of Theorem~\ref{thm:main},
 \[
-                \boxed{\quad \log^+(1/\mu)\ll_{E,K,v}1+K_H .
-                                                        \quad}
+                 \log^+(1/\mu)\ll_{E,K,v}1+K_H .
 \]
 \end{theorem}
 

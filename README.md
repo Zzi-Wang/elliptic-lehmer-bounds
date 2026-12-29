@@ -77,7 +77,7 @@ This paper supersedes [drafts B1 and B2](https://github.com/Zzi-Wang/elliptic-le
 
 ## Building the papers
 
-The PDFs are already included. To rebuild them, use Python 3.10 or later and a TeX installation with pdfLaTeX. The [shared style](tex/elliptic.sty) uses the New TX fonts, `mathtools`, `amsthm`, `microtype`, `booktabs`, `enumitem`, `geometry`, `xcolor`, `hyperref`, `fancyhdr`, `mathrsfs` and `lastpage`. No additional Python libraries are needed.
+The PDFs are already included. To rebuild them, use Python 3.10 or later and a TeX installation with pdfLaTeX. The [shared style](tex/elliptic.sty) builds on `amsart` with `lmodern`, `mathtools`, `amssymb`, `mathrsfs`, `microtype`, `booktabs`, `enumitem`, `geometry`, `xcolor` and `hyperref`. No additional Python libraries are needed.
 
 ```sh
 python scripts/build.py

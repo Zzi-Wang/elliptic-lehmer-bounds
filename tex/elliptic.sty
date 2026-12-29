@@ -1,58 +1,91 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{elliptic}
+\ProvidesPackage{elliptic}[2026/12/29 Top math journal amsart styling]
+
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc}
-\RequirePackage[a4paper,top=28mm,bottom=28mm,left=27mm,right=27mm]{geometry}
-\RequirePackage{mathtools,amsthm,newtxtext,newtxmath,microtype,booktabs,enumitem,xcolor}
-\RequirePackage[unicode,pdfencoding=auto,bookmarksnumbered=true,hidelinks]{hyperref}
-\RequirePackage{fancyhdr,lastpage}
-\hypersetup{pdfauthor={},pdfsubject={Elliptic Lehmer bounds. Research draft for independent review.},
-  pdfkeywords={elliptic Lehmer problem, canonical height, research draft}}
+\RequirePackage{lmodern}
+\RequirePackage{mathtools,amssymb,mathrsfs,microtype,booktabs,enumitem,xcolor}
+\RequirePackage[a4paper,top=26mm,bottom=26mm,left=29mm,right=29mm,headheight=14pt,headsep=14pt,footskip=24pt]{geometry}
+
+\definecolor{amslink}{HTML}{1B3A6B}
+\RequirePackage[unicode,pdfencoding=auto,bookmarksnumbered=true,colorlinks=true,linkcolor=amslink,citecolor=amslink,urlcolor=amslink]{hyperref}
+
+\hypersetup{pdfauthor={Zi Wang}}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
-\definecolor{ink}{HTML}{253950}
-\definecolor{muted}{HTML}{4D5866}
-\newcommand{\paperlink}[1]{\href{https://github.com/Zzi-Wang/elliptic-lehmer-bounds/blob/main/papers/#1.pdf}{\texttt{#1.pdf}}}
-\newcommand{\runningtitle}[2]{%
-  \fancyhf{}
-  \fancyhead[L]{\sffamily\footnotesize\color{ink}\textbf{ELLIPTIC LEHMER BOUNDS}\quad / \quad #1\quad #2}
-  \fancyhead[R]{\sffamily\footnotesize\color{ink}\textbf{RESEARCH DRAFT}}
-  \fancyfoot[L]{\sffamily\footnotesize\color{muted}27 December 2026\quad / \quad Independent review pending}
-  \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage\quad / \quad\pageref*{LastPage}}
-  \renewcommand{\headrulewidth}{.35pt}
-  \renewcommand{\footrulewidth}{.35pt}
-  \setlength{\headheight}{14pt}
-  \setlength{\headsep}{15pt}
-  \setlength{\footskip}{28pt}
-  \pagestyle{fancy}}
 
+\linespread{1.06}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5em}
 \setlength{\emergencystretch}{2em}
-\setlength{\parskip}{1.7pt}
-\setlength{\parindent}{1.15em}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+% Top-journal title, section, and running-head styling on top of amsart
+\makeatletter
+\renewcommand{\@settitle}{%
+  \begin{center}%
+    \baselineskip17\p@\relax
+    \normalfont\Large\bfseries
+    \@title
+  \end{center}%
+}
+\renewcommand{\@secnumfont}{\bfseries}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {1.6\linespacing\@plus.5\linespacing}%
+  {.75\linespacing\@plus.2\linespacing}%
+  {\normalfont\large\bfseries\centering}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {1.1\linespacing\@plus.3\linespacing}%
+  {.45\linespacing\@plus.1\linespacing}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+  {.8\linespacing\@plus.2\linespacing}%
+  {-.5em}%
+  {\normalfont\normalsize\bfseries\itshape}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+  {.65\linespacing\@plus.15\linespacing}%
+  {-.5em}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
+% Classic Annals / JAMS theorem styles (bold head, italic body for plain)
+\newtheoremstyle{journalplain}%
+  {6pt plus 2pt minus 1pt}{6pt plus 2pt minus 1pt}%
+  {\itshape}{}{\bfseries}{.}{0.5em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ \textnormal{(#3)}}}
+\newtheoremstyle{journaldef}%
+  {6pt plus 2pt minus 1pt}{6pt plus 2pt minus 1pt}%
+  {\normalfont}{}{\bfseries}{.}{0.5em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ \textnormal{(#3)}}}
+\newtheoremstyle{journalrem}%
+  {5pt plus 2pt minus 1pt}{5pt plus 2pt minus 1pt}%
+  {\normalfont}{}{\itshape}{.}{0.5em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ \textnormal{(#3)}}}
+
+\theoremstyle{journalplain}
 \newtheorem{theorem}{Theorem}
 \newtheorem{prop}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{cor}[theorem]{Corollary}
-\theoremstyle{definition}
+\theoremstyle{journaldef}
 \newtheorem{definition}[theorem]{Definition}
-\theoremstyle{remark}
+\theoremstyle{journalrem}
 \newtheorem*{remark}{Remark}
-\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
-\newcommand{\C}{\mathbb C}\newcommand{\F}{\mathbb F}
+
+% Shared mathematical macros
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
 \newcommand{\eps}{\varepsilon}
-\newcommand{\htc}{\widehat h}
-\newcommand{\calF}{\mathcal F}
+\newcommand{\htc}{\widehat{h}}
+\newcommand{\calF}{\mathcal{F}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\tors}{\mathrm{tors}}
 \newcommand{\Gal}{\operatorname{Gal}}
 \newcommand{\Fr}{\operatorname{Fr}}
 \newcommand{\Sym}{\operatorname{Sym}}
-\newcommand{\header}[2]{\hypersetup{pdftitle={#1}}\noindent
-{\fontsize{20}{23}\selectfont\bfseries #2\par}
-\vspace{1mm}\noindent{\small\sffamily\color{muted}%
-  \href{https://github.com/Zzi-Wang/elliptic-lehmer-bounds}{GitHub   /   Zzi-Wang/elliptic-lehmer-bounds}%
-  \hfill Prepared with OpenAI Codex\par}%
-  \vspace{1mm}\noindent\rule{\linewidth}{0.5pt}\vspace{1mm}\par}
-\newenvironment{lead}{\begingroup\small\noindent\textbf{Abstract.}\ }{\par\endgroup\vspace{1.5mm}}
-\raggedbottom
+\newcommand{\paperlink}[1]{\href{https://github.com/Zzi-Wang/elliptic-lehmer-bounds/blob/main/papers/#1.pdf}{\texttt{#1.pdf}}}

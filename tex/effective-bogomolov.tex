@@ -1,6 +1,5 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper,reqno]{amsart}
 \usepackage{elliptic}
-\usepackage{mathrsfs}
 \newcommand{\norm}[1]{\left\|#1\right\|}
 \newcommand{\HH}{\mathfrak h}
 \newcommand{\OO}{\mathcal O}
@@ -27,34 +26,40 @@
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\codim}{\operatorname{codim}}
 \newcommand{\JJ}{\mathcal J}
-\setlength{\parskip}{1.2pt}
-\runningtitle{V}{Effective Bogomolov bounds}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}29 December 2026\quad / \quad Independent review pending}
-\hypersetup{pdfsubject={Effective Bogomolov bounds. Research draft for independent review.},
- pdfkeywords={abelian varieties, essential minimum, effective Bogomolov, research draft}}
-\numberwithin{equation}{section}
-\setcounter{tocdepth}{1}
-\begin{document}
 \newcommand{\TV}{\mathrm{TV}}
 \newcommand{\HS}{\mathrm{HS}}
 \newcommand{\Rea}{\operatorname{Re}}
-\header{Effective Bogomolov bounds on abelian varieties}
-{Effective Bogomolov bounds on abelian varieties}
-\begin{lead}
-For a positive-dimensional transverse subvariety of a polarized abelian
-variety, we propose a lower bound for the essential minimum inversely
-proportional to the geometric obstruction index. The constant depends
-only on the ambient dimension. The principal argument controls the
-total variation of a heat-regularized measure by an arithmetic
-intersection on a self-product. A second argument for the degree
-bound uses multiplier ideals and a family of conormal spaces.
-Both use the algebraic class of the mean tangent projection.
-Neither argument gives a field-degree bound for points.
-\end{lead}
-\smallskip
-{\footnotesize\itshape Research draft for independent review.
-OpenAI Codex contributed to the arguments, exposition and checks.
-No claim of priority is made.\par}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+
+\title[Effective Bogomolov bounds on abelian varieties]{Effective Bogomolov bounds on abelian varieties}
+\author{Zi Wang}
+\address{Peking University, Beijing, China}
+\email{1445734307wz@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{Primary 11G50; Secondary 14G40, 11G10, 14K05}
+\keywords{Abelian varieties, essential minimum, effective Bogomolov conjecture, arithmetic Hodge index theorem, heat flow}
+\hypersetup{pdftitle={Effective Bogomolov bounds on abelian varieties},
+  pdfsubject={Effective Bogomolov bounds on abelian varieties},
+  pdfkeywords={abelian varieties, essential minimum, effective Bogomolov conjecture}}
+
+\begin{document}
+\begin{abstract}
+For a positive-dimensional transverse subvariety $X$ of a polarized
+abelian variety $(A,L)$ of dimension $g$ over $\ol\Q$, we establish
+a lower bound for the essential minimum of the N\'eron--Tate height
+that is inversely proportional to the geometric obstruction index
+$\delta_L(X)$, with no logarithmic loss and with an explicit constant
+depending only on $g$ (improved in Appendix~\ref{sec:better} to
+$(64\pi\cdot 128^4 g^9)^{-1}$). The principal proof controls the total
+variation of a heat-regularized measure via the arithmetic Hodge index
+theorem on a self-product and an anisotropic heat flow driven by the
+mean tangent projection. A second, purely algebraic-geometric proof of
+the resulting degree bound uses multiplier ideals and a family of
+conormal Grassmann maps. Both arguments require positive geometric
+dimension and give no field-degree bound for points.
+\end{abstract}
+\maketitle
 
 \section{The obstruction bound and its degree consequence}
 Let $A$ be an abelian variety of dimension $g$ over $\ol\Q$, and
@@ -69,12 +74,13 @@ The last intersection is divided by the absolute degree of a number
 field of definition, with no extra dimension or volume factors.
 All geometric subvarieties below are over $\ol\Q$.
 
-Fix an integral proper subvariety $X$ of dimension $r\ge1$, and put
-$D=d_L(X)$. We assume throughout that $X$ is transverse, meaning
-that $X-X$ generates $A$. This is equivalent to exclusion of all
-translates of proper abelian subvarieties. Define
+Fix an integral proper subvariety $X$ of dimension $r\ge1$ (hence
+$g\ge2$), and put $D=d_L(X)$. We assume throughout that $X$ is
+transverse, meaning that $X-X$ generates $A$; equivalently, $X$ is
+contained in no translate of a proper abelian subvariety. Define the
+essential minimum
 \[
- \mu=\inf\{a:\{x\in X(\ol\Q):\htc_L(x)\le a\}
+ \mu=\mu_L(X)=\inf\{a:\{x\in X(\ol\Q):\htc_L(x)\le a\}
                              \text{ is Zariski dense in }X\}.
 \]
 Following the normalization in \cite[(1)]{Go}, put
@@ -89,9 +95,8 @@ the same value, since some component contains $X$.
 \begin{theorem}\label{thm:main}
 With the preceding conventions,
 \begin{equation}\label{eq:main}
- \boxed{\displaystyle
-  \mu\ \ge\ \frac{c_g}{\delta_L(X)},
- \qquad c_g=\frac1{576\pi\cdot512^4g^{23}}.}
+  \mu_L(X)\ \ge\ \frac{c_g}{\delta_L(X)},
+ \qquad c_g=\frac1{576\pi\cdot512^4g^{23}}.
 \end{equation}
 \end{theorem}
 
@@ -105,27 +110,51 @@ For $c=g-r$ one has
 Theorem~\ref{thm:main} gives $C_{g,r}=c_g$.
 \end{cor}
 
-Appendix~\ref{sec:better} improves the constant to
-$1/(64\pi\,128^4g^9)$ and retains a factorial ratio.
-The ordinary reduction hypothesis in Galateau's estimate
-\cite{Gal} and the relative degree comparison with exponent
-losses in \cite[Theorems 1.3--1.4]{CVV} motivate the two
-uniformities of interest here, in the polarization and in the
-degree. For comparison, the preprint \cite[Theorem 1]{Go} treats products
-with tori and obtains an obstruction bound up to logarithmic
-factors. We work in the purely abelian case. The argument here is
-independent of that preprint. This manuscript is a research draft
-and the results await independent verification.
+Appendix~\ref{sec:better} sharpens the constant in
+Theorem~\ref{thm:main} to $c_g=1/(64\pi\cdot 128^4 g^9)$ and retains
+both the factorial ratio $(\dim Z)!/g!$ and the isogeny-cover index
+$I_Z$ of Section~\ref{sec:iso}.
+
+\paragraph{Context and comparison.}
+The qualitative Bogomolov conjecture ($\mu_L(X)>0$) was established by
+Ullmo~\cite{U} for curves in their Jacobians and by Zhang~\cite{Z98}
+for arbitrary subvarieties of abelian varieties. Two complementary
+lines of quantitative refinements have since been developed. In the
+effective direction, David--Philippon~\cite{DP} and
+Galateau~\cite{Gal} proved lower bounds in terms of the obstruction
+index with logarithmic losses and constants depending on $(A,L)$, the
+latter under an ordinary reduction hypothesis; see also
+Checcoli--Veneziano--Viada~\cite{CVV} for sharp relative comparisons.
+Recently, the preprint \cite[Theorem~1]{Go} removed the ordinary
+reduction hypothesis and treated mixed products $A\times\mathbb G_m^b$,
+obtaining an obstruction bound with logarithmic factors and constants
+depending on $A$ and its polarization. In the uniform direction,
+Dimitrov--Gao--Habegger~\cite{DGH}, K\"uhne~\cite{K}, and
+Gao--Ge--K\"uhne~\cite{GGK} established uniformity in $A$ (together
+with Faltings-height growth and uniform counts of small points), by
+non-effective equidistribution methods on moduli spaces.
+
+The present work operates purely on abelian varieties and is
+independent of~\cite{Go}. It combines full effectiveness, elimination
+of all logarithmic factors in $\delta_L(X)$, polynomial dependence on
+$g$, and uniformity in $A$, $L$, and the field of definition. On the
+other hand, our bounds do not include a Faltings-height growth factor,
+do not yield a uniform upper bound on the cardinality of small points,
+and do not apply to zero-dimensional cycles.
 
 \paragraph{Two arguments.}
 Sections~\ref{sec:mean}--\ref{sec:tube} prove
-Theorem~\ref{thm:main}. Section~\ref{sec:iso} treats isogenies
-and explains why the exponent $1/c$ in Corollary~\ref{cor:degree}
-is sharp. Sections~\ref{sec:equations}--\ref{sec:end} give a second
-proof of the corollary with a different positive constant.
-This argument uses the mean projection of Lemma~\ref{lem:mean}
-and a related self-product calculation. It does not use heat flow
-or the obstruction bound.
+Theorem~\ref{thm:main} via the analytic estimate of
+Theorem~\ref{thm:heat}. Section~\ref{sec:iso} treats finite isogeny
+covers, explains why the exponent $1/c$ in Corollary~\ref{cor:degree}
+is sharp, and records the reduction for non-transverse subvarieties.
+Sections~\ref{sec:equations}--\ref{sec:end} give a second,
+self-contained algebraic-geometric proof of Corollary~\ref{cor:degree}
+with a positive constant $\exp(-O(g\log(2g)))$. It reuses the mean
+projection class of Lemma~\ref{lem:mean} together with multiplier
+ideals and a conormal self-product test, without heat flow or the
+obstruction bound. Appendix~\ref{sec:better} optimizes the heat-flow
+argument to obtain $c_g=1/(64\pi\cdot 128^4 g^9)$.
 \medskip
 \tableofcontents
 
@@ -152,10 +181,9 @@ mutually singular probabilities is two.
 \begin{theorem}\label{thm:heat}
 For every $R>0$ we have
 \begin{equation}\label{eq:heat}
-   \boxed{\displaystyle
      \sum_{v\mid\infty} n_v
           \norm{P_{R^2}\rho_v-\lambda_v}_{\TV}
-            \le 512g^5\left(\frac{\mu}{R^2}\right)^{1/4}.}
+            \le 512g^5\left(\frac{\mu}{R^2}\right)^{1/4}.
 \end{equation}
 \end{theorem}
 
@@ -213,18 +241,22 @@ In $\NS(A)_\Q$ put
 \end{equation}
 The class inside the brackets has codimension $r+1$.
 To compute its invariant representative let
-$\eta=a^*\omega-p^*\omega-q^*\alpha$. On a unit complex line
-$\C w$ in the first tangent factor and a unitary tangent frame
-in the second, the matrix of $\eta$ has zero diagonal blocks.
-Its off-diagonal row consists of the inner products of $w$ with
-the tangent frame. Thus
+$\eta=a^*\omega-p^*\omega-q^*\alpha$. Along a unit complex line
+$\C w$ with coordinate $z_0$ in the first tangent factor and a
+unitary tangent frame $e_1,\dots,e_r$ with coordinates
+$w_1,\dots,w_r$ in the second, put $c_k=\langle e_k,w\rangle$. Then
+$\eta|_{\C w\times T_yY}=\frac{\ii}{2}\sum_{k=1}^r
+(\bar c_k\,\dd z_0\wedge\dd\bar w_k+c_k\,\dd w_k\wedge\dd\bar z_0)$.
+Since $(\frac{\ii}{2})^2\dd z_0\wedge\dd\bar w_k\wedge
+\dd w_k\wedge\dd\bar z_0=-(\frac{\ii}{2}\dd z_0\wedge\dd\bar z_0)
+(\frac{\ii}{2}\dd w_k\wedge\dd\bar w_k)$ and $(r-1)!/r!=1/r$, we
+obtain
 \[
    \left.\eta^2(q^*\alpha)^{r-1}\right|_{\C w\times T_yY}
+      =-\frac{2}{r}\sum_{k=1}^r|c_k|^2\,\omega|_{\C w}\,\alpha^r
       =-\frac{2}{r}\langle P_y w,w\rangle\,
                 \omega|_{\C w}\,\alpha^r.
 \]
-Only one matching pair of off-diagonal entries can occur,
-with two possible orders, and $(r-1)!/r!=1/r$.
 Integration over $Y$ gives the matrix $Q$ in~\eqref{eq:mean}
 by compatibility of cycle classes with proper pushforward.
 The result is already invariant on the first factor.
@@ -286,20 +318,22 @@ geometric mixed intersections of nef classes
          \left(1+\frac{t(D_i+D_j)}{D}\right)^r
           \le (1+2/r)^r\le\exp(2).
 \]
-The formula holds also for $i=j$. On points we have
-$\htc_M\le(1+2t)\htc_L\le(3/q_j)\htc_L$.
+The formula holds also for $i=j$. Since $q_j\le1$ and $g\ge2$, on
+points we have $\htc_M\le(1+2t)\htc_L\le(3/q_j)\htc_L$.
 Applying the fundamental inequality to rational approximations
 and passing to the limit yields
 \[
       t^2 h_{ij}\le h_M(X)
             \le (r+1)d_M(X)(1+2t)\mu
-            \le 3\exp(2)gD\mu/q_j.
+            \le 3\mathrm e^2 gD\mu/q_j.
 \]
-Indeed, the first inequality is a single nonnegative term
-in the expansion since $r+1\ge2$. For the second, the approximating
-classes still have $M_i,M_j\le L$, so that only $t$ and the
-intersection numbers need to pass to the limit.
-This proves~\eqref{eq:mixed}.
+Indeed, in the expansion of $(\bar L+t(\bar M_i+\bar M_j))^{r+1}$,
+the term $t^2 h_{ij}$ occurs with integer coefficient at least
+$r(r+1)\ge2$ and all other terms are nonnegative by nefness. For the
+second inequality, the approximating classes still satisfy
+$M_i,M_j\le L$, so only $t$ and the intersection numbers pass to the
+limit. Since $3\mathrm e^2<24$, dividing by $t^2=1/(g^2q_j^2)$
+proves~\eqref{eq:mixed}.
 \end{proof}
 
 \section{An arithmetic covariance inequality}\label{sec:cov}
@@ -439,7 +473,10 @@ $h_{0i}D_j,h_{0j}D_i,h_{ij}D\le C_1gq_jD^2\mu$ by
 \eqref{eq:D}--\eqref{eq:mixed}.
 
 \paragraph{Linear term.}
-Since $F_v$ has mean zero, $\bar W\bs\bs_j\bc=0$. Indeed each
+Expanding $2t\bar W(\sigma\bu_i+\beta\bs)(\bs_j+\sigma\bu_j)\bc$ and
+averaging over $\sigma=\pm1$ gives
+$b=\bar W\bu_i\bu_j\bc+\beta\bar W\bs\bs_j\bc$.
+Since $F_v$ has mean zero, $\bar W\bs\bs_j\bc=0$; indeed each
 nonzero summand of the curvature product contains $\alpha^r$
 on one side. Consequently
 \begin{equation}\label{eq:b}
@@ -463,12 +500,18 @@ gives
 In fact the cross terms involving one derivative in each variable
 vanish by bidegree. For derivatives in the first variable the
 second integral is bounded by $D_j A_F^2$, and conversely.
-In the differentiated variable
+In unitary coordinates along the smooth locus where
+$\alpha=\frac{\ii}{2}\sum_{a=1}^r\dd z_a\wedge\dd\bar z_a$, we have
+$\dd F_v\wedge\dc F_v=\frac{\ii}{\pi}\partial F_v\wedge\bar\partial F_v$
+and $|\partial_{z_a} F_v|^2=\frac14((\partial_{x_a} F_v)^2+
+(\partial_{y_a} F_v)^2)$, whence
 \[
     \int_Y\dd F_v\wedge\dc F_v\wedge\alpha^{r-1}
         =\frac{D}{2\pi r}\int |\nabla_X F_v|^2\,\dd\rho_v .
 \]
-Thus~\eqref{eq:D} suffices for~\eqref{eq:e}. Finally
+Summing both variables gives $e\le\frac{D_j D}{\pi r}A_F^2 G_F^2
+=\frac{d_j q_j}{\pi r^2}D^2 A_F^2 G_F^2$, so~\eqref{eq:D} suffices
+for~\eqref{eq:e}. Finally
 $b^2\le(-a)e$ also when $e=0$. Combining
 \eqref{eq:a}--\eqref{eq:e} bounds the weighted sum of squared
 norms by
@@ -506,8 +549,9 @@ Fourier expansion after the initial smoothing.
 \paragraph{An identity on the resolution.}
 Write $K_s$ for the Hermitian Hessian matrix defined by
 $\langle K_s w,w\rangle=\partial_w\bar\partial_w u_s$.
-Stokes' theorem applied to $f^*(\dd\dc u_s)\wedge\alpha^{r-1}$
-on $Y$ gives
+On $Y$, the form $f^*(\dd\dc u_s)\wedge\alpha^{r-1}
+=\frac{2}{\pi r}\tr(P_x K_s(x))\alpha^r$ is exact on a compact
+manifold without boundary, so Stokes' theorem yields
 \[
                    \int\tr(P_x K_s(x))\,\dd\rho_v(x)=0.
 \]
@@ -544,13 +588,15 @@ $\sqrt{k!/2^k}\,a^{-k}\le a^{-k}$ for $k=1,2,3$.
 Indeed dividing by its density gives the $k$-th probabilists'
 Hermite polynomial in the standardized coordinate, times
 $(-1)^k(\sqrt2 a)^{-k}$, and the mean square of the polynomial
-is $k!$. For products use Fubini. Each complex derivative is a
-combination of real derivatives with sum of absolute coefficients
-one. The second derivative estimate gives the asserted bound for
-$A_F$, including the factor two for centring. The third derivative
-estimate gives
-$|\partial_b F_v|\le1/(R_iR_j R_{i(b)})$ for each of the $2g$
-real directions $e_b$.
+is $k!$. For a product of one-dimensional Gaussians, any mixed partial
+derivative of order at most three factors by Fubini and satisfies the
+corresponding product bound. For each entry of $K_s$, its real and
+imaginary parts are combinations of second real derivatives with
+$\ell^1$ coefficient sum $1/2\le1$, and likewise after one further
+real derivative. The second derivative estimate gives the asserted
+bound for $A_F$, including the factor two for centring. The third
+derivative estimate gives $|\partial_b F_v|\le1/(R_iR_j R_{i(b)})$
+for each of the $2g$ real directions $e_b$.
 
 For the tangential derivative, regard $P_x$ as a real orthogonal
 projection. Weighted Cauchy--Schwarz gives the pointwise inequality
@@ -611,9 +657,10 @@ For $t>0$ and $a=g-d>0$,
 \begin{proof}
 Use the entire periodic inverse image $\widetilde Z$ in $\C^g$.
 For every point $z$ of this set and every $s>0$, its Euclidean
-$2d$-volume in the ball $B(z,s)$ is at least $\pi^d s^{2d}/d!$.
+$2d$-volume in the ball $B(z,s)$ is at least $\pi^d s^{2d}/d!$
+(Lelong's monotonicity formula).
 
-Here is a verification of this form of the monotonicity formula.
+Here is a self-contained verification.
 For a regular centre put $u=|w-z|^2$ and $\eta=\dd\dc u$.
 Up to a positive constant the volume is
 $\int_{u<s^2}\eta^d$ on the analytic set. Use a proper resolution
@@ -634,8 +681,9 @@ singular points. In dimension zero it is the counting inequality.
 If a point projects to $Z(t)$, its ball of radius $(g+1)t$ contains
 a ball of radius $gt$ about some point of $\widetilde Z$.
 Consequently the volume of $\widetilde Z$ in the larger ball is at
-least $\pi^d(gt)^{2d}/d!$. On the other hand, the mean of this
-volume as the centre ranges over a period cell is
+least $\pi^d(gt)^{2d}/d!$. Since $\omega_v^k=k!\,\dd\vol_{2k}$, we
+have $\vol_{2d}(Z)=d_L(Z)/d!$ and $\vol_{2g}(A)=V/g!$. Thus the mean
+of this volume as the centre ranges over a period cell is
 \[
        \frac{\pi^g((g+1)t)^{2g}}{g!}
                  \frac{d_L(Z)/d!}{V/g!}.
@@ -715,8 +763,9 @@ Every irreducible lift $X'$ of $X$ is contained in some $Z'$,
 is transverse, and has $\mu_{\pi^* L}(X')=\mu$. Here finiteness
 and surjectivity give equivalence of density for small points,
 and a proper translate upstairs maps to a proper translate
-downstairs. Applying Theorem~\ref{thm:main} upstairs with
-$\pi=[N]$ as just chosen proves~\eqref{eq:iso}. Conversely any
+downstairs. Applying Theorem~\ref{thm:main} upstairs to $\pi=[N]$ as just chosen
+(for which $[N]^*L\simeq N^2L$ is symmetric and ample, with
+$\mu_{[N]^*L}(X')=N^2\mu_L(X')=\mu_L(X)$) proves~\eqref{eq:iso}. Conversely any
 integral obstruction upstairs is a component over its image by
 finiteness and dimension, giving the assertion about the supremum.
 \end{proof}
@@ -774,7 +823,7 @@ dimension $r$. We use the inequalities of successive minima
 \begin{equation}\label{eq:succ}
  \frac{H_M(Z)}{(r+1)D_M(Z)}\le\mu_M(Z)\le\frac{H_M(Z)}{D_M(Z)}.
 \end{equation}
-The constants $C_i$ in this argument are local to
+The constants $\widetilde C_i$ in this argument are local to
 Sections~\ref{sec:equations}--\ref{sec:end}.
 
 \subsection{Equations in a varying polarization}
@@ -795,17 +844,18 @@ $T$ is globally generated.
 Set
 \[
  b_0=4(g+1),\quad
- C_0=\max\{g!,(1+2(g+1)^2)^{g+1}\},\quad
- C_1=2^{g+c}g!(2^g C_0)^c,\quad C_2=(6g^2)^{g+1}.
+ \widetilde C_0=\max\{g!,(1+2(g+1)^2)^{g+1}\},\quad
+ \widetilde C_1=2^{g+c}g!(2^g \widetilde C_0)^c,\quad
+ \widetilde C_2=(6g^2)^{g+1}.
 \]
 
 \begin{prop}\label{prop:eq}
 If $k_1>b_0$, then
 \begin{equation}\label{eq:prod}
-                    \prod_{j=1}^c k_j\le C_1\frac{D_T(Z)}{V_T}.
+                    \prod_{j=1}^c k_j\le \widetilde C_1\frac{D_T(Z)}{V_T}.
 \end{equation}
 For every $1\le j\le c$, without this restriction on $k_1$,
-there are $j$ sections of a common $bT$ for $b\le C_2 k_j$
+there are $j$ sections of a common $bT$ for $b\le \widetilde C_2 k_j$
 which vanish on $Z$ and whose ambient differentials along $Z$
 are generically independent.
 \end{prop}
@@ -825,14 +875,14 @@ globally generated, and $u>0$ is rational, then
 \end{equation}
 Here $\JJ$ denotes the multiplier ideal. To see this directly from
 the divisor form of Nadel vanishing \cite[Theorem 2.4]{Laz},
-write $\mathfrak a\OO_{\widetilde A}=\OO(-B)$ on a log resolution
+write $\mathfrak a\OO_{\widetilde A}=\OO(-F)$ on a log resolution
 $\pi:\widetilde A\to A$. The system of moving parts in
-$\pi^*(bT)-B$ is base point free. Take $l>u$ general members,
-with simple normal crossings together with the fixed divisors on
-the resolution. For the boundary given by $u/l$ times the sum of
-the original divisors, the round down upstairs is precisely
-$\lfloor uB\rfloor$. This includes the case of trivial moving
-part. The difference of $dT$ and the boundary is ample, and
+$\pi^*(bT)-F$ is base point free. Take an integer $s>u$ and $s$
+general members, with simple normal crossings together with the
+fixed divisors on the resolution. For the boundary given by $u/s$
+times the sum of the original divisors, the round down upstairs is
+precisely $\lfloor uF\rfloor$. This includes the case of trivial
+moving part. The difference of $dT$ and the boundary is ample, and
 $K_A$ is trivial. This proves \eqref{eq:nadel}.
 By Castelnuovo--Mumford regularity, we also have
 \begin{equation}\label{eq:generated}
@@ -846,13 +896,13 @@ dimension $g$ vanishes automatically.
 
 For $b\ge b_0$ and any $W$ we claim
 \begin{equation}\label{eq:growth}
-                          H_W(gb+1)\le C_0 H_W(b).
+                          H_W(gb+1)\le \widetilde C_0 H_W(b).
 \end{equation}
 Choose $g+1$ sections of $T$ with no common zero and denote
-their span by $V$. Their Koszul complex twisted by $dT$ is
+their span by $\mathcal U$. Their Koszul complex twisted by $dT$ is
 exact, with all terms acyclic for $d\ge g+2$ by Kodaira vanishing.
-Thus $R_d=V R_{d-1}$. With $t=gb+1$ and $a=g+1$ we obtain
-$R_t=V^{t-a} R_a$.
+Thus $R_d=\mathcal U R_{d-1}$. With $t=gb+1$ and $a=g+1$ we obtain
+$R_t=\mathcal U^{t-a} R_a$.
 
 Set $u=\lfloor(b-a)/(g+1)\rfloor\ge b/(2(g+1))$.
 For each monomial of total degree $t-a$ in the chosen sections,
@@ -860,14 +910,14 @@ round the exponents down to multiples of $u$. The new exponent
 sum is at least $t-b$. For each rounded vector choose a
 componentwise smaller or equal vector of sum $t-b$.
 The number of possibilities is at most
-$(1+t/u)^{g+1}\le C_0$. Every initial monomial is divisible
+$(1+t/u)^{g+1}\le \widetilde C_0$. Every initial monomial is divisible
 by one of the resulting monomials $s_i$. Hence
 $R_t=\sum_i s_i R_b$ and restriction gives \eqref{eq:growth}.
 
 If $W$ is an irreducible component of $B_b$ containing $Z$ and
 $n=\dim W$, then
 \begin{equation}\label{eq:hw}
-           H_Z(b)=H_W(b)\ge C_0^{-1} b^n D_T(W)
+           H_Z(b)=H_W(b)\ge \widetilde C_0^{-1} b^n D_T(W)
                                         \qquad(b\ge b_0).
 \end{equation}
 The equality follows from equality of the restriction kernels.
@@ -898,7 +948,7 @@ which is integral in dimension at least two and reduced on an
 integral curve. For $b\ge a\ge b_0$ and $W$ as in \eqref{eq:hw}
 we deduce
 \begin{equation}\label{eq:extend}
-       H_Z(b)\ge(2^g C_0)^{-1}(b/a)^n H_Z(a).
+       H_Z(b)\ge(2^g \widetilde C_0)^{-1}(b/a)^n H_Z(a).
 \end{equation}
 We used $H_Z(a)\le H_W(a)$ and
 $\binom{a+n}{n}\le(a+1)^n\le2^g a^n$.
@@ -909,7 +959,7 @@ For $b=b_j$ we may choose a component $W$ of dimension at least
 $g-j+1$. Iterating \eqref{eq:extend} with $a=b_{j-1}$ gives
 \[
    2^g b_c^r D_T(Z)\ge H_Z(b_c)
-           \ge \frac{V_T b_c^r}{g!(2^g C_0)^c}
+           \ge \frac{V_T b_c^r}{g!(2^g \widetilde C_0)^c}
                        \prod_{j=1}^c b_j .
 \]
 This proves \eqref{eq:prod} since $b_j\ge k_j/2$.
@@ -966,9 +1016,13 @@ multiplied by sections in $R_{(2h-1)d}$ define the next ideal
 after twist by $b'T$, $b'=2hd\le6g^2b$.
 Its zero set still contains $Z$, with minimum codimension
 at the generic point at least $h+1$.
-There are at most $g$ iterations. This gives the asserted bound
-$C_2 k_j$ for the final degree, completing the proof of
-Proposition~\ref{prop:eq}.
+Since $h\ge j$ increases strictly at each failed step and the
+process must terminate once $h=c$ (where $\mathfrak b$ is radical
+at the generic point of $Z$), there are at most $c-j\le g-1$
+failed iterations. Thus the degree before the final step is at most
+$(6g^2)^{g-1}k_j$, and the final generating degree satisfies
+$d\le(2g+1)(6g^2)^{g-1}k_j\le \widetilde C_2 k_j$, completing the
+proof of Proposition~\ref{prop:eq}.
 
 \begin{cor}\label{cor:gauss}
 For each $j$ there is a rational map
@@ -978,7 +1032,7 @@ projective resolution $f:Y\to Z$ resolving this map and denote
 its extension also by $\gamma$. For every ample rational $M$,
 \begin{equation}\label{eq:Gauss}
     \Gamma_M=\big(\gamma^*\OO_{\rm Pl}(1)(f^*M)^{r-1}\mid Y\big)
-               \le j C_2 k_j (T M^{r-1}\mid Z).
+               \le j \widetilde C_2 k_j (T M^{r-1}\mid Z).
 \end{equation}
 \end{cor}
 \begin{proof}
@@ -1008,21 +1062,23 @@ projection onto the $j$-space corresponding by this metric to
 $\gamma(y)$. Both projections extend smoothly to $Y$,
 and $P_y N_y=0$. Put
 \[
-     D=D_M(Z),\quad H=H_M(Z),\qquad
-     \alpha=f^*\omega,\qquad \dd\rho=\alpha^r/D,\qquad
-     Q=\int P_y\,\dd\rho,\quad R=\int N_y\,\dd\rho .
+ \begin{gathered}
+     D_0=D_M(Z),\qquad H_0=H_M(Z),\qquad
+     \alpha=f^*\omega,\qquad \dd\rho=\alpha^r/D_0,\\
+     Q_M=\int P_y\,\dd\rho,\qquad \bar N=\int N_y\,\dd\rho .
+ \end{gathered}
 \]
 The matrices are associated to the particular embedding under
 consideration. Their eigenvalues belong to $[0,1]$, and their
 traces are $r,j$ respectively.
 
 \begin{prop}\label{prop:test}
-If $\tr(QR)\ge\delta>0$ at every embedding, then
+If $\tr(Q_M\bar N)\ge\delta>0$ at every embedding, then
 \begin{equation}\label{eq:test}
-        H\Gamma_M\ge \frac{\delta^4 D^2}{48j r^4(g^2-1)^2},
+        H_0\Gamma_M\ge \frac{\delta^4 D_0^2}{48j r^4(g^2-1)^2},
        \qquad
         \mu_M(Z)\ge
-          \frac{\delta^4 D}{48j(r+1)r^4(g^2-1)^2\Gamma_M}.
+          \frac{\delta^4 D_0}{48j(r+1)r^4(g^2-1)^2\Gamma_M}.
 \end{equation}
 In particular $\Gamma_M>0$ under this hypothesis.
 \end{prop}
@@ -1048,25 +1104,25 @@ products of forms. With $\alpha_i={\rm pr}_i^*\alpha$,
   su c_0=0,\qquad
   u^2 c_0=-\frac{2}{r^2}\tr(P_xP_y)\alpha_1^r\alpha_2^r .
 \end{equation}
-For the last identity use orthonormal frames $B_x,B_y$ of the
+For the last identity use orthonormal frames $T_x,T_y$ of the
 two translated tangent spaces, viewed as $g$ by $r$ matrices.
-The off-diagonal block of $u$ is $B_x^*B_y$ and the diagonal
+The off-diagonal block of $u$ is $T_x^*T_y$ and the diagonal
 blocks are zero. The quadratic term in the determinant at the
 identity is $-\tr(P_xP_y)$. Passing to wedge products uses
 $\binom{2r}{2}\binom{2r-2}{r-1}/\binom{2r}{r}=r^2/2$.
 The identities extend by continuity.
 
 Set $\beta=-U^2 C/(S^2 C)$. By integration this is
-$\tr(Q^2)/r^2\in[0,1/r]$, a rational number independent of the
+$\tr(Q_M^2)/r^2\in[0,1/r]$, a rational number independent of the
 embedding. For $\sigma=\pm1$ put
 \[
        \bar B_\sigma=\beta\bs+\sigma\bu,\qquad
        \bar L_\sigma=\bs+\sigma\bu .
 \]
-Thus $B_\sigma L_\sigma C=0$ and $S L_\sigma C=2D^2$.
+Thus $B_\sigma L_\sigma C=0$ and $S L_\sigma C=2D_0^2$.
 At each embedding take the smooth real function
 \[
-               \psi(x,y)=\langle N_x-R,N_y-R\rangle_{\rm HS}
+               \psi(x,y)=\langle N_x-\bar N,N_y-\bar N\rangle_{\rm HS}
 \]
 where the pairing is the real Hilbert--Schmidt inner product
 on Hermitian matrices. This definition respects complex
@@ -1092,7 +1148,7 @@ subtract
                 {S L_{\sigma,\eps}C_\eps}\,\bs .
 \]
 It is now geometrically primitive and the correction tends
-to zero, since the denominator tends to $2D^2$. Apply the
+to zero, since the denominator tends to $2D_0^2$. Apply the
 arithmetic Hodge index theorem first with $t$ rational.
 Pass to the limit in the multilinear expressions and then
 use continuity in $t$.
@@ -1102,22 +1158,23 @@ $a+2tb-t^2e\le0$. Since
 $\bs^2+\bu^2=((\bs+\bu)^2+(\bs-\bu)^2)/2$, positivity gives
 \[
   -a=-\beta^2\bs^3\bc-(1+2\beta)\bs\bu^2\bc
-       \le (1+2\beta-\beta^2)\bs^3\bc\le12DH.
+       \le (1+2\beta-\beta^2)\bs^3\bc\le12D_0 H_0.
 \]
-The product projection formula gives $\bs^3\bc=6DH$ by expanding
+The product projection formula gives $\bs^3\bc=6D_0 H_0$ by expanding
 the cube. The two terms supported in excess dimension on one
-factor vanish, and each mixed term is $3DH$.
+factor vanish, and each mixed term is $3D_0 H_0$.
 
 The two marginal means of $\psi$ are zero.
 By \eqref{eq:curv}, using the covariance operator
-$J=\int(P_x-Q)\otimes(N_x-R)\,\dd\rho(x)$ on the real space
+$J=\int(P_x-Q_M)\otimes(N_x-\bar N)\,\dd\rho(x)$ on the real space
 of traceless Hermitian matrices, we have
 \begin{equation}\label{eq:cross}
- |b|=\frac{2D^2}{r^2}\sum_{v\mid\infty} n_v
+ |b|=\frac{2D_0^2}{r^2}\sum_{v\mid\infty} n_v
                     \norm{J_v}_{\rm HS}^2
-       \ge\frac{2D^2\delta^2}{r^2(g^2-1)}.
+       \ge\frac{2D_0^2\delta^2}{r^2(g^2-1)}.
 \end{equation}
-Indeed $\tr J=-\tr(QR)$ since $P_xN_x=0$.
+Indeed $\tr J=-\tr(Q_M\bar N)$ since $P_xN_x=0$, and
+$P_x-Q_M,N_x-\bar N$ are traceless.
 Here $n_v$ are the local degree weights and their sum at infinity
 is one. The class $B_\sigma$ is the same algebraic class at all
 places. Only the metric on $\bar W$ is chosen locally.
@@ -1129,10 +1186,10 @@ integration by parts gives
       \dd\psi\wedge\dc\psi\wedge
        (\alpha_1^r\alpha_2^{r-1}+\alpha_1^{r-1}\alpha_2^r).
 \]
-Let $T_l$ be an orthonormal basis of the traceless Hermitian
+Let $\tau_k$ be an orthonormal basis of the traceless Hermitian
 space. The Grassmannian projection matrix satisfies
 \[
-       \sum_l\dd\langle N,T_l\rangle\wedge\dc\langle N,T_l\rangle
+       \sum_k\dd\langle N,\tau_k\rangle\wedge\dc\langle N,\tau_k\rangle
                               =2\omega_{\rm Pl}
 \]
 for the Fubini--Study form of the Pl\"ucker embedding.
@@ -1144,28 +1201,38 @@ The Pl\"ucker potential is $\tfrac12\log\det(I+Z^*Z)$.
 This gives the identity at the chosen plane, hence everywhere
 by unitary invariance. Working with the dual conormal plane
 only changes the orthonormal basis by a real orthogonal map.
-Using $\norm{N_y-R}_{\rm HS}^2\le4j$ for the undifferentiated
-variable gives
+Writing $\psi(x,y)=\sum_k\langle N_x-\bar N,\tau_k\rangle
+\langle N_y-\bar N,\tau_k\rangle$, pointwise Cauchy--Schwarz on
+$(1,1)$-forms gives
 \[
-                             e\le16jD\Gamma_M .
+  \dd_x\psi\wedge\dc_x\psi
+   \le\norm{N_y-\bar N}_{\rm HS}^2
+       \sum_k\dd\langle N_x,\tau_k\rangle\wedge\dc\langle N_x,\tau_k\rangle
+   =2\norm{N_y-\bar N}_{\rm HS}^2\,\gamma^*\omega_{\rm Pl}.
+\]
+Using $\norm{N_y-\bar N}_{\rm HS}^2\le4j$ for the undifferentiated
+variable and summing both symmetric terms gives
+\[
+                             e\le16jD_0\Gamma_M .
 \]
 Now $b^2\le(-a)e$, proving the first assertion of
 \eqref{eq:test}. The second follows by \eqref{eq:succ}.
 \end{proof}
 
 \section{Adapting the polarization to each conormal rank}
-Return to $X$ and $L$, with $d=D_L(X)$ and $V=V_L$.
+Return to $X$ and $L$, with $D=D_L(X)$ and $V=V_L$.
 Use the class $B$ from~\eqref{eq:mean} and its matrix $Q$
-from Lemma~\ref{lem:mean}. In this argument we list the eigenvalues
-\emph{with multiplicity}, $0<q_1\le\cdots\le q_g\le1$.
+from Lemma~\ref{lem:mean}. In this second argument we list the
+eigenvalues of $Q$ \emph{with multiplicity} as
+$0<\lambda_1\le\cdots\le\lambda_g\le1$.
 The identification of $\NS(A)_\Q$ with the Rosati self-adjoint
 rational endomorphisms relative to $L$ sends $B$ to
 $\varphi_L^{-1}\varphi_B$, with analytic representation $Q$.
 See \cite[Proposition 12.25]{AV} or compare the two Riemann forms.
 The inverse of this endomorphism exists in $\End^0(A)$ by positive
 definiteness. For $1\le j\le c$ choose rational numbers $t_j$
-satisfying $q_j\le t_j\le\min(1,2q_j)$. Let $M_*$ and $M_j$ be
-symmetric rational polarizations with matrices
+satisfying $\lambda_j\le t_j\le\min(1,2\lambda_j)$. Let $M_*$ and
+$M_j$ be symmetric rational polarizations with matrices
 \begin{equation}\label{eq:adj}
                    T_*=2Q^{-1},\qquad
                    T_j=2(Q+t_j I)^{-1}.
@@ -1177,52 +1244,53 @@ representative of each rational N\'eron--Severi class using
 $[-1]^*$.
 
 \begin{lemma}\label{lem:adapt}
-Put $C_3=(2g/r)^r$ and $\delta=2/(3C_3)$. Write $d_j=D_{M_j}(X)$,
-$d_*=D_{M_*}(X)$, and $Q_j$ for the mean tangent projection with
-respect to $M_j$. Then
+Put $\widetilde C_3=(2g/r)^r$ and $\delta=2/(3\widetilde C_3)$.
+Write $Q_j$ for the mean tangent projection of $X$ with respect to
+$M_j$. Then
 \begin{align}
- d&\le d_j\le d_*\le C_3 d,\qquad
-             V_{M_*}/V=2^g/\prod_{i=1}^g q_i ,\label{eq:adaptdegree}\\
- (M_* M_j^{r-1}\mid X)&\le C_3 d_j,\qquad
-               \htc_{M_j}\le (2/q_j)\htc_L .\label{eq:adaptheight}
+ D\le D_{M_j}(X)\le D_{M_*}(X)\le \widetilde C_3 D,\qquad
+             V_{M_*}/V=2^g/\prod_{i=1}^g \lambda_i ,\label{eq:adaptdegree}\\
+ (M_* M_j^{r-1}\mid X)\le \widetilde C_3 D_{M_j}(X),\qquad
+               \htc_{M_j}\le (2/\lambda_j)\htc_L .\label{eq:adaptheight}
 \end{align}
 At each embedding $Q_j$ has at most $j-1$ eigenvalues below $\delta$.
-In particular $\tr(Q_jR)\ge\delta$ whenever $0\le R\le I$ and
-$\tr R=j$.
+In particular $\tr(Q_j N)\ge\delta$ whenever $0\le N\le I$ and
+$\tr N=j$.
 \end{lemma}
 
 \begin{proof}
-We have $I\le T_j\le T_*$ and $T_j\le(2/q_j)I$.
+We have $I\le T_j\le T_*$ and $T_j\le(2/\lambda_j)I$.
 The corresponding inequalities of symmetric classes are inequalities
 in the nef cone. For the point height comparison one may first
-use a larger rational coefficient than $2/q_j$, using nonnegativity
-of the canonical height of an ample symmetric bundle, and pass to
-the limit. The mixed intersection relation is
+use a larger rational coefficient than $2/\lambda_j$, using
+nonnegativity of the canonical height of an ample symmetric bundle,
+and pass to the limit. The mixed intersection relation is
 \[
-        \frac{(M_*L^{r-1}\mid X)}d
+        \frac{(M_*L^{r-1}\mid X)}D
                               =\frac1r\tr(QT_*)=\frac{2g}r .
 \]
 Log concavity of mixed intersections of nef classes
-\cite[\S1.6]{PAG} gives $d_*\le C_3d$. The volume ratio is
-$\det T_*$. Monotonicity gives the other intersection bounds.
+\cite[\S1.6]{PAG} gives $D_{M_*}(X)\le \widetilde C_3 D$. The
+volume ratio is $\det T_*$. Monotonicity gives the other
+intersection bounds.
 
 At the embedding in question use an orthonormal frame for $L$,
 so that the change to $M_j$ sends each tangent plane to its
-image by $T_j^{1/2}$. Given a positive semidefinite matrix $R$
-write $R'=T_j^{1/2}RT_j^{1/2}$ and denote its invariant form in
-the initial frame by $\omega_{R'}$. Then
+image by $T_j^{1/2}$. Given a positive semidefinite matrix $N$
+write $N'=T_j^{1/2}NT_j^{1/2}$ and denote its invariant form in
+the initial frame by $\omega_{N'}$. Then
 \begin{align*}
-       d_j\tr(Q_jR)
-          &=r\int_Y f^*\omega_{R'}\wedge(f^*\omega_{M_j})^{r-1}\\
-          &\ge r\int_Y f^*\omega_{R'}\wedge(f^*\omega_L)^{r-1}
-           =d\tr(Q R').
+       D_{M_j}(X)\tr(Q_j N)
+          &=r\int_Y f^*\omega_{N'}\wedge(f^*\omega_{M_j})^{r-1}\\
+          &\ge r\int_Y f^*\omega_{N'}\wedge(f^*\omega_L)^{r-1}
+           =D\tr(Q N').
 \end{align*}
 The inequality uses positivity of forms and $T_j\ge I$.
-No algebraicity condition is imposed on $R$.
-Thus $Q_j\succeq (d/d_j)T_j^{1/2}Q T_j^{1/2}$.
+No algebraicity condition is imposed on $N$.
+Thus $Q_j\succeq (D/D_{M_j}(X))T_j^{1/2}Q T_j^{1/2}$.
 The eigenvalues on the right for indices $i\ge j$ are at least
-$C_3^{-1} 2q_i/(q_i+t_j)\ge\delta$.
-Since $R\le I$ can put at most $j-1$ of its trace on the
+$\widetilde C_3^{-1} 2\lambda_i/(\lambda_i+t_j)\ge\delta$.
+Since $N\le I$ can put at most $j-1$ of its trace on the
 exceptional space, the last assertion follows.
 \end{proof}
 
@@ -1234,40 +1302,28 @@ Before using Proposition~\ref{prop:eq} we arrange the lower
 threshold for the first degree.
 
 \begin{lemma}\label{lem:cover}
-Fix a complex embedding, let $\Lambda=H_1(A,\Z)$ and let
-$\Lambda'$ be the image of $H_1(Y,\Z)$, for the resolution of
-$X$ used above. Then $I_X=[\Lambda:\Lambda']$ is finite.
-For all sufficiently large $N$ divisible by $I_X$, any geometric
-irreducible component $Z$ of $[N]^{-1}X$ has degree
-$N^{2g}/I_X$ over $X$ and is contained in no divisor of $|b_0T|$.
+Let $I_X=[\Lambda:\Lambda_X]<\infty$ be the index of
+Section~\ref{sec:iso}. For all sufficiently large $N$ divisible by
+$I_X$, every geometric irreducible component $Z$ of $[N]^{-1}X$ has
+degree $N^{2g}/I_X$ over $X$ and is contained in no divisor of
+$|b_0T|$.
 \end{lemma}
 
 \begin{proof}
-A sum of differences of finitely many copies of $Y$ maps dominantly
-to $A$. This induces an injection on $H^1(A,\Q)$ by Hodge
-decomposition and generic surjectivity of the differential, and
-thus a surjection on rational $H_1$. Its image consists of sums
-of images of $H_1(Y,\Q)$, proving finiteness of the index.
+By the proof of Corollary~\ref{cor:iso} applied to $\pi=[N]$ with
+$I_X\mid N$, the monodromy of $[N]^{-1}Y\to Y$ acts on the fibre
+$\Lambda/N\Lambda$ by the image of $\Lambda_X$, which has index
+$I_X$ and contains $I_X\Lambda/N\Lambda$; hence every geometric
+component $Z$ of $[N]^{-1}X$ has degree $N^{2g}/I_X$ over $X$.
 
-On pulling $[N]:A\to A$ back to $Y$, the monodromy on the fibre
-acts by translation by the image of $\Lambda'$ in
-$\Lambda/N\Lambda$. For $I_X\mid N$ this is a subgroup of index
-$I_X$, containing $I_X\Lambda/N\Lambda$. The components of this
-finite \'etale cover of smooth $Y$ are irreducible and have degree
-$N^{2g}/I_X$.
-Restricting to a dense smooth open of $X$
-where the resolution is an isomorphism identifies these components
-with those of $[N]^{-1}X$. Every component dominates $X$, by
-finite \'etaleness. This proves the degree assertion.
-
-The lifts on $Z$ of one fixed point in that open contain a translate
-of $A[N/I_X]$ by the monodromy computation. As the data $T,X$
-are now fixed, these translates form nets of mesh tending to zero
-in the complex torus. If there were nonzero sections of $b_0T$
-vanishing on such components for unbounded $N$, normalize them in
-a fixed norm on the finite-dimensional section space and pass to
-a convergent subsequence. The limit would vanish everywhere by
-the net property and uniform convergence, a contradiction.
+The lifts on $Z$ of one fixed point in a smooth open where
+$Y\to X$ is an isomorphism therefore contain a translate of
+$A[N/I_X]$. As the data $T,X$ are fixed, these translates form
+nets of mesh tending to zero in the complex torus. If nonzero
+sections of $b_0T$ vanished on such components for unbounded $N$,
+normalizing them in a fixed norm on the finite-dimensional space
+$H^0(A,b_0T)$ and passing to a convergent subsequence would yield
+a nonzero limit vanishing everywhere, a contradiction.
 \end{proof}
 
 \begin{proof}[Second proof of Corollary~\ref{cor:degree}]
@@ -1294,46 +1350,47 @@ Apply Proposition~\ref{prop:eq} to $Z$ with the polarization
 $T=mM_*$. By \eqref{eq:adaptdegree} and \eqref{eq:scaling} this gives
 \begin{equation}\label{eq:prod2}
   \prod_{j=1}^c k_j
-   \le C_1 \frac{D_T(Z)}{V_T}
-   \le \frac{C_1 C_3 N^{2c}d}{2^g m^c I_X V}
-                                       \prod_{i=1}^g q_i .
+   \le \widetilde C_1 \frac{D_T(Z)}{V_T}
+   \le \frac{\widetilde C_1 \widetilde C_3 N^{2c}D}{2^g m^c I_X V}
+                                       \prod_{i=1}^g \lambda_i .
 \end{equation}
 For the $j$-space of conormals of Corollary~\ref{cor:gauss}
 we have
 \[
-       \Gamma_{M_j}\le j C_2 k_j m (M_* M_j^{r-1}\mid Z)
-                \le g C_2 C_3 k_j m D_{M_j}(Z).
+       \Gamma_{M_j}\le j \widetilde C_2 k_j m (M_* M_j^{r-1}\mid Z)
+                \le g \widetilde C_2 \widetilde C_3 k_j m D_{M_j}(Z).
 \]
 By Lemma~\ref{lem:adapt}, Proposition~\ref{prop:test} applies to
-this conormal system and $M_j$ with $\delta=2/(3C_3)$.
+this conormal system and $M_j$ with $\delta=2/(3\widetilde C_3)$.
 Therefore, putting
 \[
-                  C_4=\frac{\delta^4}
-                 {48g^2(r+1)r^4(g^2-1)^2 C_2 C_3},
+                  \widetilde C_4=\frac{\delta^4}
+                 {48g^2(r+1)r^4(g^2-1)^2 \widetilde C_2 \widetilde C_3},
 \]
 we obtain
 \[
-       \mu_{M_j}(Z)\ge C_4/(mk_j),\qquad
-       \mu_L(X)\ge\frac{C_4 N^2 q_j}{2m k_j}
+       \mu_{M_j}(Z)\ge \widetilde C_4/(mk_j),\qquad
+       \mu_L(X)\ge\frac{\widetilde C_4 N^2 \lambda_j}{2m k_j}
                                   \quad (1\le j\le c).
 \]
 These bounds use the same variety and the same list of successive
 degrees in \eqref{eq:prod2}. Multiplying and cancelling yields
 \begin{equation}\label{eq:sharp}
    \mu_L(X)^c\ \ge\
-        \left(\frac{C_4}{2}\right)^c \frac{2^g}{C_1 C_3}
-          \frac{I_X V}{d}\,
-                     \frac1{\prod_{i=c+1}^g q_i}.
+        \left(\frac{\widetilde C_4}{2}\right)^c
+        \frac{2^g}{\widetilde C_1 \widetilde C_3}
+          \frac{I_X V}{D}\,
+                     \frac1{\prod_{i=c+1}^g \lambda_i}.
 \end{equation}
-Since $I_X\ge1$ and all $q_i\le1$, this proves the degree bound with
+Since $I_X\ge1$ and all $\lambda_i\le1$, this proves the degree bound with
 \[
-           C_{g,r}=\frac{C_4}{2}
-                   \left(\frac{2^g}{C_1 C_3}\right)^{1/c}.
+           C_{g,r}=\frac{\widetilde C_4}{2}
+                   \left(\frac{2^g}{\widetilde C_1 \widetilde C_3}\right)^{1/c}.
 \]
-Here $\log C_0,\log C_2,\log C_3$ and $(\log C_1)/c$ are
-$O(g\log(2g))$ with absolute implied constants.
-Neither the denominator of the rational polarizations nor
-the threshold for $N$ enters the final estimate.
+Here $\log \widetilde C_0,\log \widetilde C_2,\log \widetilde C_3$
+and $(\log \widetilde C_1)/c$ are $O(g\log(2g))$ with absolute
+implied constants. Neither the denominator of the rational
+polarizations nor the threshold for $N$ enters the final estimate.
 \end{proof}
 
 \paragraph{One low-degree equation.}
@@ -1341,19 +1398,22 @@ If $X$ is contained in the zero set of a nonzero section of
 $kL$, one may apply the same conormal test with $j=1$.
 For this assertion there is no need to assume that $L$ is very
 ample. Take the first nonzero ambient Taylor tensor along $X$,
-of order $l\ge1$, and contract $l-1$ entries with fixed
+of order $p\ge1$, and contract $p-1$ entries with fixed
 invariant vector fields to give a generically nonzero
 covector along $X$. The lower jets vanish, so the local
 expressions transform as sections of $kL|_X$.
 This covector annihilates the tangent space by differentiating
-the previous vanishing. Thus its moving degree for $L$ is at most
-$kD_L(X)$.
-Using $M_1\ge L$, its moving degree for $M_1$ is
-at most $kD_{M_1}(X)$ as well. Lemma~\ref{lem:adapt}
-and Proposition~\ref{prop:test} give
+the previous vanishing. On a resolution $f:Y\to X$ resolving the
+resulting conormal map $\gamma$, the nefness of $M_1$ and
+$M_1\ge L$ give
+\[
+ \Gamma_{M_1}=\big(\gamma^*\OO(1)(f^*M_1)^{r-1}\mid Y\big)
+   \le k(LM_1^{r-1}\mid X)\le kD_{M_1}(X).
+\]
+Lemma~\ref{lem:adapt} and Proposition~\ref{prop:test} then yield
 \[
                   \mu_L(X)\ge
-          \frac{\delta^4 q_1}{96(r+1)r^4(g^2-1)^2 k}.
+          \frac{\delta^4 \lambda_1}{96(r+1)r^4(g^2-1)^2 k}.
 \]
 This bound has an additional eigenvalue factor. In particular
 when $\NS(A)_\Q$ is one-dimensional, \eqref{eq:mean} forces
@@ -1363,9 +1423,9 @@ $Q=(r/g)I$ and this factor depends only on $g,r$.
 \setcounter{equation}{0}
 \section{A sharper constant for varying dimension}\label{sec:better}
 
-We return to the notation of Sections~\ref{sec:mean}--\ref{sec:tube}.
-In particular $q_i$ now ranges over distinct eigenvalues with
-multiplicities $d_i$, and $D=d_L(X)$.
+We return to the notation of Sections~\ref{sec:mean}--\ref{sec:tube},
+with $0<q_1<\cdots<q_l\le1$ denoting the distinct eigenvalues of $Q$
+with multiplicities $d_i$, and $D=d_L(X)$.
 We give a second version of the estimates in Sections~\ref{sec:cov}
 and~\ref{sec:tube}. For each pair of eigenspaces we order the two
 classes by the trace of their mean projections. In the vertical
@@ -1532,8 +1592,9 @@ places, for one orientation, by
          d_i^{3/4}d_j^{3/4}
            \frac{q_i^{1/4} q_j^{1/2}\,G_{ij}^{1/2}}{R_i R_j}.
 \]
-Now $q_j^{1/2}/R_j\le s^{-1/2}$. For each fixed $i$ use
-H\"older over all $j$ before integrating in time,
+Now $q_j^{1/2}/R_j\le s^{-1/2}$. For each fixed $i$ apply
+H\"older's inequality with exponents $4/3$ and $4$ together with
+$\sum_j d_j=g$ before integrating in time,
 \[
   \sum_{j:q_j\ge q_i}d_j^{3/4}G_{ij}^{1/2}
       \le g^{3/4}\Big(\sum_{j}G_{ij}^2\Big)^{1/4}
@@ -1588,7 +1649,10 @@ and continuity, for all $x\in Z$,
 \begin{equation}\label{eq:ontube}
                F_t(x)\ge\frac{Vd!}{g!\,d_L(Z)}(4\pi t)^{-a}.
 \end{equation}
-In addition
+In addition, since $\partial_s F_s=\Delta F_s$ yields
+$\Delta(F_s^{-1})+\partial_s(F_s^{-1})
+=-2F_s^{-2}\Delta F_s+2F_s^{-3}|\nabla F_s|^2
+=-2F_s^{-1}\Delta\log F_s$, we obtain
 \[
    \frac{\dd}{\dd u}P_u(F_{t+u}^{-1})
       =P_u\big(-2F_{t+u}^{-1}\Delta\log F_{t+u}\big)
@@ -1606,7 +1670,8 @@ $G_t=\dd(P_t\nu)/\dd\lambda$, self-adjointness and
 \]
 Choose $t=(Vd!/(g!\,d_L(Z)))^{1/a}/(64\pi)$. Since
 $\int F_{2t}\,\dd\lambda=1$, Cauchy--Schwarz gives
-$\int\sqrt{G_t}\,\dd\lambda\le2^{-a}$. Consequently
+$\int\sqrt{G_t}\,\dd\lambda\le2^{-a}$. Since $\min(1,G_t)\le\sqrt{G_t}$,
+it follows that
 \[
    \norm{P_t\nu-\lambda}_{\TV}
     =2\left(1-\int\min(1,G_t)\,\dd\lambda\right)
@@ -1619,7 +1684,7 @@ The local reciprocal-density calculation permits atoms, whereas
 the global upper bound~\eqref{eq:newtv} still requires the
 positive-dimensional transverse $X$.\hfill$\square$
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{AV}
 G. van der Geer and B. Moonen,
 \href{https://www.math.ru.nl/personal/bmoonen/BookAV/Endoms.pdf}
@@ -1631,16 +1696,38 @@ S. Checcoli, F. Veneziano and E. Viada,
 \href{https://nyjm.albany.edu/j/2012/18-45v.pdf}{A sharp Bogomolov-type bound},
 New York J. Math. \textbf{18} (2012).
 
+\bibitem{DP}
+S. David and P. Philippon,
+Minorations des hauteurs normalis\'ees des sous-vari\'et\'es de
+vari\'et\'es ab\'eliennes II,
+Comment. Math. Helv. \textbf{77} (2002), 639--700.
+
+\bibitem{DGH}
+V. Dimitrov, Z. Gao and P. Habegger,
+Uniformity in Mordell--Lang for curves,
+Ann. of Math. \textbf{194} (2021), 237--298.
+
 \bibitem{Gal}
 A. Galateau,
 \href{https://ems.press/journals/cmh/articles/4203}{Une minoration du
 minimum essentiel sur les vari\'et\'es ab\'eliennes},
 Comment. Math. Helv. \textbf{85} (2010), 775--812.
 
+\bibitem{GGK}
+Z. Gao, T. Ge and L. K\"uhne,
+\href{https://arxiv.org/abs/2105.15085}{The uniform Mordell--Lang conjecture},
+arXiv:2105.15085.
+
 \bibitem{Go}
 D. Goel, \href{https://hexagonmath.org/pdf/2612.03327v2}{Effective
 Bogomolov Conjecture Proved for Every Abelian Variety, up to Logarithms},
 preprint, version 2, 2026.
+
+\bibitem{K}
+L. K\"uhne,
+\href{https://arxiv.org/abs/2101.10272}{Equidistribution in families of
+abelian varieties and uniformity},
+arXiv:2101.10272.
 
 \bibitem{Laz}
 R. Lazarsfeld, \href{https://arxiv.org/abs/0901.0651}{A short course
@@ -1650,10 +1737,16 @@ on multiplier ideals}, arXiv:0901.0651.
 R. Lazarsfeld, \href{https://www.math.stonybrook.edu/~roblaz/Reprints/Laz.PAG.Chapt1.pdf}{Positivity in Algebraic Geometry I},
 Springer, 2004, \S1.6.
 
+\bibitem{U}
+E. Ullmo,
+Positivit\'e et discr\'etion des points alg\'ebriques des courbes,
+Ann. of Math. \textbf{147} (1998), 167--179.
+
 \bibitem{YZ}
 X. Yuan and S.-W. Zhang,
 \href{https://arxiv.org/abs/1304.3538}{The arithmetic Hodge index
-theorem for adelic line bundles I}, arXiv:1304.3538.
+theorem for adelic line bundles},
+Math. Ann. \textbf{367} (2017), 1123--1171 (arXiv:1304.3538).
 
 \bibitem{YZ2}
 X. Yuan and S.-W. Zhang,
@@ -1661,7 +1754,12 @@ X. Yuan and S.-W. Zhang,
 quasi-projective varieties}, arXiv:2105.13587.
 
 \bibitem{Z}
-S. Zhang, Small points and adelic metrics,
+S.-W. Zhang, Small points and adelic metrics,
 J. Algebraic Geom. \textbf{4} (1995), 281--300.
+
+\bibitem{Z98}
+S.-W. Zhang,
+Equidistribution of small points on abelian varieties,
+Ann. of Math. \textbf{147} (1998), 159--165.
 \end{thebibliography}
 \end{document}

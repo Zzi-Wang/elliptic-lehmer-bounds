@@ -1,6 +1,5 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper,reqno]{amsart}
 \usepackage{elliptic}
-\setlength{\parskip}{.85pt}
 \newcommand{\ab}{\mathrm{ab}}
 \newcommand{\GL}{\operatorname{GL}}
 \newcommand{\SL}{\operatorname{SL}}
@@ -10,11 +9,18 @@
 \newcommand{\Zset}{\mathcal Z}
 \newcommand{\Xset}{\mathcal X}
 \newcommand{\dd}{\mathrm{d}}
-\runningtitle{II}{Affine inertia}
+
+\title[Affine inertia and a relative height bound]{Affine inertia and a relative height bound\\for elliptic curves}
+\author{Zi Wang}
+\address{Peking University, Beijing, China}
+\email{1445734307wz@gmail.com}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 11G50; Secondary 11G05, 11S15}
+\keywords{Elliptic curves, N\'eron--Tate height, Lehmer problem, supersingular reduction, affine inertia}
+\hypersetup{pdftitle={Affine inertia and a relative height bound for elliptic curves}}
+
 \begin{document}
-\header{Affine inertia and a relative height bound for elliptic curves}
-{Affine inertia and a relative height bound\\for elliptic curves}
-\begin{lead}
+\begin{abstract}
 We study points of infinite order over the compositum of the maximal
 abelian extension and the full torsion field of an elliptic curve.
 Under the single-place hypotheses of Goel's Theorem B we obtain
@@ -28,7 +34,8 @@ of partners. This gives a row estimate after actual multiplication
 and all resulting identifications. A second bound uses the quadratic
 transport cost of the original orbit. Both bounds leave open a uniform
 positive lower bound for $D\htc(P)$.
-\end{lead}
+\end{abstract}
+\maketitle
 
 \section{One place and one relative degree}
 
@@ -56,9 +63,7 @@ $\log^+ u=\max(0,\log u)$.
 \begin{theorem}\label{thm:height}
 Assume \eqref{eq:hyp}. For all $P\in E(\overline K)$ of infinite order,
 \[
- \boxed{\qquad
   \log^+(1/\mu)\ll_{E,K,v}\sqrt{\log(3D)} .
- \qquad}
 \]
 No normality of $\calF(P)/\calF$ is required.
 \end{theorem}
@@ -377,9 +382,8 @@ $(b_T a_{\chi,j}/d_\chi)_j$ is integral and equivariant, hence
 belongs to $\mathcal L$. Multiplying by $\pi_* d_\chi$ and
 summing over the characters yields the lattice inclusion
 \begin{equation}\label{eq:lattices}
-          \boxed{\quad
           \pi_* b_T\,\oK_{L_0}[(z_j)_j]\ \subseteq\
-                                 \oK_{L_0}[(\pi_j)_j].\quad}
+                                 \oK_{L_0}[(\pi_j)_j].
 \end{equation}
 We have used the same denominator for every monomial, and can now
 take arbitrary $\oK_{L_0}$-linear combinations. Taking powers of
@@ -1005,12 +1009,12 @@ The residue disc gain just used admits a stronger form.
 Let $n$ be the level in \eqref{eq:orbit} after removal of the
 complete fibres. For all $P$ as in \eqref{eq:hyp} we have
 \begin{equation}\label{eq:active}
- \boxed{\begin{aligned}
+ \begin{aligned}
   \log^+(1/\mu)&\ll_{E,K,v}
        1+\log\log(3D)+p^{-n/2}\sqrt{\log(3D)},\\
   \log^+(1/\mu)&\ll_{E,K,v}
        1+\log(2+K_H)+p^{-n}K_H .
- \end{aligned}}
+ \end{aligned}
 \end{equation}
 For the deep branches these estimates follow directly from the
 negative powers of $R$. In the shallow branch set $B=p^{n-s}$.

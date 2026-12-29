@@ -1,4 +1,4 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper,reqno]{amsart}
 \usepackage{elliptic}
 \newcommand{\dd}{\,\mathrm d}
 \newcommand{\volset}{\mathcal V}
@@ -7,11 +7,18 @@
 \newcommand{\evrow}{\operatorname{ev}}
 \newcommand{\plh}{h_{\mathrm{Pl}}}
 \newcommand{\diamx}{\operatorname{diam}}
-\runningtitle{F}{Evaluation spaces}
+
+\title[Heights of evaluation spaces on an elliptic curve]{Heights of evaluation spaces\\on an elliptic curve}
+\author{Zi Wang}
+\address{Peking University, Beijing, China}
+\email{1445734307wz@gmail.com}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 11G50; Secondary 11G05, 14G40}
+\keywords{Elliptic curves, Pl\"ucker height, evaluation spaces, variational energy, Arakelov theory}
+\hypersetup{pdftitle={Heights of evaluation spaces on an elliptic curve}}
+
 \begin{document}
-\header{Heights of evaluation spaces on an elliptic curve}
-{Heights of evaluation spaces\\on an elliptic curve}
-\begin{lead}
+\begin{abstract}
 We compute the quadratic leading term of the Pl\"ucker height of a
 space spanned by jets of sections of a high power of the origin
 bundle. The answer consists of a N\'eron--Tate term and variational
@@ -22,7 +29,8 @@ divisors of complementary degree. The approximation is qualitative
 and allows real weights. We also compare the energy with quadratic
 transport and compute the limit of the height difference for two
 disjoint divisors as the ambient degree increases.
-\end{lead}
+\end{abstract}
+\maketitle
 
 \section{Notation and the height formula}
 
@@ -93,9 +101,8 @@ The bars denote mass. The kernels are bounded below. Infinite positive
 integrals in the objective give the value \(-\infty\). Testing with
 \(b\omega_v\) gives \(G_{v,b}\ge0\). Our main function is
 \begin{equation}\label{eq:f}
- \boxed{\displaystyle
      f_A(Z)=bH_Z+\htc(T_Z)
-                 +\sum_{v\in\volset} n_v G_{v,b}(\nu_{Z,v}).}
+                 +\sum_{v\in\volset} n_v G_{v,b}(\nu_{Z,v}).
 \end{equation}
 
 Use a rational basis of \(H^0(E,\Theta^{\otimes N})\) in each
