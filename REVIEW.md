@@ -6,24 +6,24 @@ All claims in this edition are research claims. A reference to a companion draft
 
 ## Effective Bogomolov bounds
 
-[B1](papers/bogomolov-heat.pdf) and [B2](papers/bogomolov-degree.pdf) are separate arguments with shared inputs. Both use absolute heights, geometric intersection degrees without factorials and the same symmetric polarization for the height and degree. Their claims concern the threshold for Zariski density. A single small point need not meet that threshold.
+[Paper V](papers/effective-bogomolov.pdf) has two arguments for Corollary 2. Only the heat argument proves the stronger Theorem 1. Both use absolute heights, geometric intersection degrees without factorials and the same symmetric polarization for the height and degree. Their claims concern the threshold for Zariski density. A single small point need not meet that threshold.
 
 ### Shared checks
 
-1. In B1 §2 and B2 §4, verify the pushforward on the product with a resolution. The factor $-r/(2\deg_L X)$ converts the mixed square into the mean orthogonal tangent projection. Transversality gives positive definiteness. The polarization identifies this class with a Rosati self-adjoint endomorphism. B1 approximates its real spectral projectors by rational polynomials at all embeddings simultaneously.
-2. In both §3 arguments, check the hypotheses of [Yuan and Zhang, Theorem 1.3](https://arxiv.org/pdf/1304.3538#page=4) on the smooth self-product of dimension $2r$. There are $2r-1$ nef factors. Adding a small multiple of the big and nef sum to each one changes the orthogonality equation. Recompute the primitive coefficient before taking limits. Only the inequality part is used.
+1. In §2 and its application in §9, verify the pushforward on the product with a resolution. The factor $-r/(2\deg_L X)$ converts the mixed square into the mean orthogonal tangent projection. Transversality gives positive definiteness. The polarization identifies this class with a Rosati self-adjoint endomorphism. Section 2 approximates its real spectral projectors by rational polynomials at all embeddings simultaneously.
+2. In §§3 and 8, check the hypotheses of [Yuan and Zhang, Theorem 1.3](https://arxiv.org/pdf/1304.3538#page=4) on the smooth self-product of dimension $2r$. There are $2r-1$ nef factors. Adding a small multiple of the big and nef sum to each one changes the orthogonality equation. Recompute the primitive coefficient before taking limits. Only the inequality part is used.
 3. In the quadratic inequality for the vertical metric, verify the two signs, the local degree weights and the coefficient $-2/r^2$ in the curvature product. A normalization error here could affect both papers.
 
 ### Separate checks
 
-- **B1 §§3–5.** For $q_i\le q_j$, retain the factor $q_iq_j^2$ before taking the fourth root. In the time integral use the larger eigenvalue first and rescale by the smaller one. Check the tube volume on the entire periodic lift, including when the injectivity radius is small. The main bound does not need Appendix A.
-- **B1 Appendix A.** The stronger constant uses a new ordering by block traces, a regularized inverse square root and a lower bound on heat density. Check the reversal of the ordering when block dimensions differ and the conversion from Euclidean to intersection volume.
-- **B2 §§2 and 5.** Check the radical multiplier ideal near the generic point, enlargement of the codimension by minors, and growth of the restriction spaces. Use one irreducible component of one division cover for all conormal ranks. Its monodromy index enters the degree formula once.
+- **Sections 3–5.** For $q_i\le q_j$, retain the factor $q_iq_j^2$ before taking the fourth root. In the time integral use the larger eigenvalue first and rescale by the smaller one. Check the tube volume on the entire periodic lift, including when the injectivity radius is small. The main bound does not need Appendix A.
+- **Appendix A.** The stronger constant uses a new ordering by block traces, a regularized inverse square root and a lower bound on heat density. Check the reversal of the ordering when block dimensions differ and the conversion from Euclidean to intersection volume.
+- **Sections 7–10.** Check the radical multiplier ideal near the generic point, enlargement of the codimension by minors, and growth of the restriction spaces. Use one irreducible component of one division cover for all conormal ranks. Its monodromy index enters the degree formula once.
 - **Scaling test.** On an irreducible component of a sufficiently divisible inverse image under multiplication by $N$, the essential minimum scales by $N^{-2}$. The degree scales by $N^{2(g-r)}$ divided by the component count. This tests the exponent and the direction of the index factor.
 
 ### Literature for comparison
 
-[Galateau](https://ems.press/journals/cmh/articles/4203) uses an ordinary reduction hypothesis. [Checcoli, Veneziano and Viada, Theorems 1.3–1.4](https://nyjm.albany.edu/j/2012/18-45v.pdf#page=3) give the relative degree comparison with exponent losses. [Gao, Ge and Kühne, Theorem 1.3](https://arxiv.org/pdf/2105.15085#page=4) also control the number of small points outside the special locus for bounded degree. [Goel, Theorem 1](https://hexagonmath.org/pdf/2612.03327v2#page=2) gives the obstruction estimate with logarithmic factors and treats products with tori. B1 uses the normalization in Goel's equation (1). This comparison does not establish priority.
+[Galateau](https://ems.press/journals/cmh/articles/4203) uses an ordinary reduction hypothesis. [Checcoli, Veneziano and Viada, Theorems 1.3–1.4](https://nyjm.albany.edu/j/2012/18-45v.pdf#page=3) give the relative degree comparison with exponent losses. [Gao, Ge and Kühne, Theorem 1.3](https://arxiv.org/pdf/2105.15085#page=4) also control the number of small points outside the special locus for bounded degree. [Goel, Theorem 1](https://hexagonmath.org/pdf/2612.03327v2#page=2) gives the obstruction estimate with logarithmic factors and treats products with tori. Theorem 1 uses the normalization in Goel's equation (1). This comparison does not establish priority.
 
 ## Which argument to check first
 

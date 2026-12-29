@@ -4,7 +4,7 @@
 
 The elliptic papers study how the Galois group of a point field affects lower bounds for the Néron–Tate height. They also study relative heights over torsion fields and on powers of an elliptic curve. **The unrestricted elliptic Lehmer conjecture remains open in this work.**
 
-[Effective Bogomolov drafts](#effective-bogomolov-bounds) · [Start with Paper I](papers/alternating-factors.pdf) · [Hypotheses and proof dependencies](REVIEW.md) · [All PDFs](papers/) · [LaTeX sources](tex/)
+[Effective Bogomolov paper](#effective-bogomolov-bounds) · [Start with Paper I](papers/alternating-factors.pdf) · [Hypotheses and proof dependencies](REVIEW.md) · [All PDFs](papers/) · [LaTeX sources](tex/)
 
 ## Main manuscripts
 
@@ -52,18 +52,17 @@ The error factor still tends to zero. Paper III treats fixed powers of one non-C
 
 **29 December 2026 · Research drafts for independent review**
 
-These two papers study the essential minimum of a positive-dimensional subvariety $X$ of a polarized abelian variety $(A,L)$ over the algebraic numbers. Assume that $X$ is integral, proper in $A$, and contained in no translate of a proper abelian subvariety. Write $g=\dim A$ and $r=\dim X$. Both papers propose the estimate
+[Paper V · Effective Bogomolov bounds on abelian varieties](papers/effective-bogomolov.pdf) · [LaTeX](tex/effective-bogomolov.tex) · [Review guide](REVIEW.md#effective-bogomolov-bounds)
+
+This paper studies the essential minimum of a positive-dimensional subvariety $X$ of a polarized abelian variety $(A,L)$ over the algebraic numbers. Assume that $X$ is integral, proper in $A$, and contained in no translate of a proper abelian subvariety. Write $g=\dim A$ and $r=\dim X$. The degree consequence of Theorem 1 is
 
 $$
 \mu_L(X)\ge C_{g,r}\left(\frac{\deg_L A}{\deg_L X}\right)^{1/(g-r)}.
 $$
 
-| Draft | Approach | Source |
-|---|---|---|
-| [B1 · Heat flow and a geometric obstruction bound on abelian varieties](papers/bogomolov-heat.pdf) | Optimizes over all proper subvarieties containing $X$. Appendix A gives a stronger dimension constant. | [TeX](tex/bogomolov-heat.tex) |
-| [B2 · A degree bound for the essential minimum on abelian varieties](papers/bogomolov-degree.pdf) | Uses multiplier ideals, conormal spaces and a change of polarization to obtain the degree estimate directly. | [TeX](tex/bogomolov-degree.tex) |
+Theorem 1 bounds the essential minimum by the reciprocal geometric obstruction index times a constant depending only on $g$. Taking $X$ itself as the obstruction gives Corollary 2. Sections 7–10 give another proof of the degree estimate using multiplier ideals and conormal spaces. Appendix A sharpens the constant in the heat argument.
 
-The two arguments share an arithmetic intersection calculation. Neither gives a field-degree lower bound for a single point. See the [review guide](REVIEW.md#effective-bogomolov-bounds) for the common steps and separate checks.
+This paper supersedes [drafts B1 and B2](https://github.com/Zzi-Wang/elliptic-lehmer-bounds/tree/a42887b050eac73d4a5ca69617904d5f3f3581ef/papers). Both arguments require positive geometric dimension. The pointwise elliptic Lehmer problem remains separate.
 
 ## Supporting notes
 
