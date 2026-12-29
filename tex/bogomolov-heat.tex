@@ -1,0 +1,1025 @@
+\documentclass[11pt]{article}
+\usepackage{elliptic}
+\usepackage{mathrsfs}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\HH}{\mathfrak h}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ess}{\mathrm{ess}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\FS}{\mathrm{FS}}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ol}{\overline}
+\newcommand{\bs}{\bar S}
+\newcommand{\bu}{\bar U}
+\newcommand{\bc}{\bar C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\JJ}{\mathcal J}
+\setlength{\parskip}{1.2pt}
+\runningtitle{B1}{Heat flow and geometric obstructions}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}29 December 2026\quad / \quad Independent review pending}
+\hypersetup{pdfsubject={Effective Bogomolov bounds. Research draft for independent review.},
+ pdfkeywords={abelian varieties, essential minimum, effective Bogomolov, research draft}}
+\begin{document}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Rea}{\operatorname{Re}}
+\header{Heat flow and a geometric obstruction bound on abelian varieties}
+{Heat flow and a geometric obstruction bound\\on abelian varieties}
+\begin{lead}
+We give an argument for a lower bound for the essential minimum of
+a positive-dimensional transverse subvariety of an abelian variety.
+The bound is inverse linear in the geometric obstruction index,
+with a constant polynomial in the dimension and independent of the
+polarization. The main estimate bounds the total variation after
+heat smoothing at any scale. We apply the arithmetic Hodge index
+theorem on a self-product to two spectral projections of the mean
+tangent plane. Their eigenvalue weights compensate for arbitrarily
+slow directions in a second heat flow. A volume estimate on the
+universal cover then detects any proper subvariety containing the
+original one. This argument requires positive geometric dimension
+and gives no field-degree bound for points.
+\end{lead}
+\smallskip
+{\footnotesize\itshape Research draft for independent review.
+OpenAI Codex contributed to the arguments, exposition and checks.
+No claim of priority is made.\par}
+
+\section{Statement}
+
+Let $A$ be an abelian variety of dimension $g$ over $\ol\Q$, and
+let $L$ be a rational symmetric ample line bundle. We use its
+canonical adelic metric and absolute N\'eron--Tate height $\htc_L$.
+For any closed integral $W\subset A$ write
+\[
+ d_L(W)=(L^{\dim W}\mid W),\quad V=d_L(A),\quad
+ h_L(W)=(\bar L^{\dim W+1}\mid W).
+\]
+The last intersection is divided by the absolute degree of a number
+field of definition, with no extra dimension or volume factors.
+All geometric subvarieties below are over $\ol\Q$.
+
+Fix an integral proper subvariety $X$ of dimension $r\ge1$, and put
+$D=d_L(X)$. We assume throughout that $X$ is transverse, meaning
+that $X-X$ generates $A$. This is equivalent to exclusion of all
+translates of proper abelian subvarieties. Define
+\[
+ \mu=\inf\{a:\{x\in X(\ol\Q):\htc_L(x)\le a\}
+                             \text{ is Zariski dense in }X\}.
+\]
+Following the normalization in \cite[(1)]{Go}, put
+\[
+ \delta_L(X)=
+ \min_{X\subseteq Z\subsetneq A}
+         \left(\frac{d_L(Z)}{V}\right)^{1/(g-\dim Z)},
+\]
+where $Z$ is integral. Allowing equidimensional closed sets gives
+the same value, since some component contains $X$.
+
+\begin{theorem}\label{thm:main}
+Under these assumptions,
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+  \mu\ \ge\ \frac{c_g}{\delta_L(X)}
+     \ \ge\ c_g\left(\frac V D\right)^{1/(g-r)},
+ \qquad c_g=\frac1{576\pi\cdot512^4g^{23}}.}
+\end{equation}
+\end{theorem}
+
+Appendix~\ref{sec:better} improves the constant to
+$1/(64\pi\,128^4g^9)$ and retains a factorial ratio.
+For comparison, the preprint \cite[Theorem 1]{Go} treats products
+with tori and obtains an obstruction bound up to logarithmic
+factors. We work in the purely abelian case. The argument here is
+independent of that preprint. This manuscript is a research draft
+and the results await independent verification.
+
+\subsection{The analytic estimate}
+
+Choose a number field of definition $K$ and use the weights
+$n_v=[K_v:\Q_v]/[K:\Q]$ at its archimedean places.
+At such a place use the invariant K\"ahler form
+$\omega_v=c_1(\bar L_v)$, normalized in a unitary frame by
+$\omega_v=(\ii/2)\sum_{k=1}^g\dd z_k\wedge\dd\bar z_k$.
+Write $\lambda_v$ for the Haar probability and $\rho_v$ for
+the probability on $X_v$ viewed as a measure on $A_v$,
+\[
+       \dd\lambda_v=\omega_v^g/V,\qquad
+       \dd\rho_v=[X_v]\wedge\omega_v^r/D .
+\]
+Let $P_{R^2}$ be convolution on $A_v$ with the pushforward of a
+centred Euclidean Gaussian of variance $2R^2$ per real coordinate.
+For signed measures set
+$\norm{\nu}_{\TV}=\sup_{|f|\le1}|\int f\,\dd\nu|$ with $f$ real
+and Borel measurable. In this convention the distance between
+mutually singular probabilities is two.
+
+\begin{theorem}\label{thm:heat}
+For every $R>0$ we have
+\begin{equation}\label{eq:heat}
+   \boxed{\displaystyle
+     \sum_{v\mid\infty} n_v
+          \norm{P_{R^2}\rho_v-\lambda_v}_{\TV}
+            \le 512g^5\left(\frac{\mu}{R^2}\right)^{1/4}.}
+\end{equation}
+\end{theorem}
+
+Appendix~\ref{sec:better} allows the coefficient $128g^2$ in this estimate.
+Extension of the ground field preserves both sides. We can
+therefore enlarge $K$ at any stage, and take it totally imaginary
+when choosing test functions. The estimate is an average over
+archimedean places. It gives no independent uniform estimate
+at a specified place of arbitrarily small weight.
+
+\paragraph{Outline.}
+The tangent spaces of $X_v$ give a random projection $P_x$ of
+mean $Q$. Its covariance with real functions will be controlled
+by a global arithmetic intersection on a self-product. Some
+eigenvalues of $Q$ can be arbitrarily small. To retain their
+effect we realize the spectral projections simultaneously at
+all embeddings and test them in pairs. We then solve an
+anisotropic heat equation with coefficient matrix $Q$. The
+two weights in the arithmetic estimate and one tangential
+derivative allow the time integral to be bounded without a
+condition number. Finally the regularized measure of $X_v$
+is concentrated near every geometric obstruction $Z_v$.
+An elementary tube estimate gives~\eqref{eq:main}.
+
+\section{Spectral classes over a common number field}\label{sec:mean}
+
+Take a smooth projective resolution $f:Y\to X\subset A$. Use
+$\alpha=f^*\omega_v$ and regard $\rho_v$ as the pushforward of
+$\alpha^r/D$. We suppress $v$ in local computations. At a general
+point of $Y$ let $P_x$ be the Hermitian orthogonal projection onto
+the translated tangent space of $X$ at $f(x)$. Its value on the
+exceptional locus has no effect. Set $Q=\int P_x\,\dd\rho(x)$.
+Then $0\le Q\le I$ and $\tr Q=r$.
+
+\begin{lemma}\label{lem:mean}
+At every embedding $Q$ is positive definite and represents the
+same rational N\'eron--Severi class relative to $L$. In particular
+its eigenvalues with multiplicities are independent of the embedding.
+\end{lemma}
+\begin{proof}
+If a nonzero vector belongs to the kernel, it is orthogonal to
+the tangent spaces almost everywhere, hence on a dense open set
+by continuity. The corresponding invariant holomorphic one-form
+on $A$ vanishes upon pullback to $Y$. Some finite sum of differences
+of copies of $Y$ maps dominantly to $A$. Indeed, the sums of $X-X$
+are nested irreducible closed sets and stabilize at the generated
+subgroup. The one-form would pull back to zero under a dominant
+map in characteristic zero, a contradiction.
+
+Let $p,q$ be the projections on $A\times Y$ and $a(z,y)=z+f(y)$.
+In $\NS(A)_\Q$ put
+\begin{equation}\label{eq:mean}
+  B=-\frac{r}{2D}\,p_*\left[
+       (a^*L-p^*L-q^*f^*L)^2(q^*f^*L)^{r-1}\right].
+\end{equation}
+The class inside the brackets has codimension $r+1$.
+To compute its invariant representative let
+$\eta=a^*\omega-p^*\omega-q^*\alpha$. On a unit complex line
+$\C w$ in the first tangent factor and a unitary tangent frame
+in the second, the matrix of $\eta$ has zero diagonal blocks.
+Its off-diagonal row consists of the inner products of $w$ with
+the tangent frame. Thus
+\[
+   \left.\eta^2(q^*\alpha)^{r-1}\right|_{\C w\times T_yY}
+      =-\frac{2}{r}\langle P_y w,w\rangle\,
+                \omega|_{\C w}\,\alpha^r.
+\]
+Only one matching pair of off-diagonal entries can occur,
+with two possible orders, and $(r-1)!/r!=1/r$.
+Integration over $Y$ gives the matrix $Q$ in~\eqref{eq:mean}
+by compatibility of cycle classes with proper pushforward.
+The result is already invariant on the first factor.
+Finally $(L+tB)^g/V=\det(I+tQ)$ is independent of the embedding.
+\end{proof}
+
+Write $0<q_1<\cdots<q_l\le1$ for the distinct eigenvalues,
+$d_i$ for the multiplicities, and $E_i$ for the orthogonal
+projections. We use $E_0=I$. Under the Rosati identification
+\cite[Proposition 12.25]{AV}, $B$ corresponds to the rational
+self-adjoint endomorphism $\varphi_L^{-1}\varphi_B$ whose
+analytic representation is $Q$. Each $E_i$ is the same real
+polynomial in this endomorphism at every embedding. It represents
+a class $M_i\in\NS(A)_\R$. No individual eigenspace is required
+to come from an abelian subvariety.
+
+Take symmetric representatives by averaging with $[-1]^*$
+and extend the canonical metric linearly from rational classes.
+This is well defined since the symmetric lift of a rational
+N\'eron--Severi class is unique modulo torsion. Put $M_0=L$.
+In the nef order $0\le\bar M_i\le\bar L$. In detail, deform
+the spectral polynomial to have values in $(0,1)$ on the finite
+spectrum and approximate its coefficients by rational numbers.
+Both resulting matrices, the approximation and its complement,
+are positive definite. They represent ample rational symmetric
+classes, whose canonical adelic metrics are nef. We only use real
+intersection products as continuous limits within a fixed
+finite-dimensional space of metrized classes.
+
+\subsection{Mixed intersections}
+
+Set $D_i=(M_i L^{r-1}\mid X)$ and
+$h_{ij}=(\bar M_i\bar M_j\bar L^{r-1}\mid X)$.
+Restricting the invariant forms to the tangent space gives
+\begin{equation}\label{eq:D}
+ D_0=D,\qquad
+ D_i=\frac{D}{r}\tr(E_iQ)=\frac{d_i q_i}{r}D
+                                \quad(1\le i\le l).
+\end{equation}
+Nonnegativity of intersections of nef adelic classes and the
+fundamental inequality \cite[Theorem 5.3.2]{YZ2} imply
+\begin{equation}\label{eq:fund}
+  0\le h_{ij}\le h_{00}=h_L(X)\le (r+1)D\mu\le gD\mu .
+\end{equation}
+We need to retain one more small factor.
+
+\begin{lemma}\label{lem:mixed}
+For $1\le i\le j\le l$ one has
+\begin{equation}\label{eq:mixed}
+                 h_{ij}\le C_1 q_j D\mu,\qquad C_1=24g^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $t=1/(g q_j)$ and $M=L+t(M_i+M_j)$. Log concavity of
+geometric mixed intersections of nef classes
+\cite[\S1.6]{PAG} gives
+\[
+   \frac{d_M(X)}D\le
+         \left(1+\frac{t(D_i+D_j)}{D}\right)^r
+          \le (1+2/r)^r\le\exp(2).
+\]
+The formula holds also for $i=j$. On points we have
+$\htc_M\le(1+2t)\htc_L\le(3/q_j)\htc_L$.
+Applying the fundamental inequality to rational approximations
+and passing to the limit yields
+\[
+      t^2 h_{ij}\le h_M(X)
+            \le (r+1)d_M(X)(1+2t)\mu
+            \le 3\exp(2)gD\mu/q_j.
+\]
+Indeed, the first inequality is a single nonnegative term
+in the expansion since $r+1\ge2$. For the second, the approximating
+classes still have $M_i,M_j\le L$, so that only $t$ and the
+intersection numbers need to pass to the limit.
+This proves~\eqref{eq:mixed}.
+\end{proof}
+
+\section{An arithmetic covariance inequality}\label{sec:cov}
+
+Give each archimedean place a real smooth function $F_v$ on $A_v$
+of $\rho_v$-mean zero. Use conjugate choices at conjugate embeddings.
+To this collection we associate the matrix and two norms below.
+\[
+ J_v(F)=\int F_v(x)P_x\,\dd\rho_v(x),\quad
+ A_F=\max_v\norm{F_v}_\infty,\quad
+ G_F^2=\sum_{v\mid\infty}n_v\int |\nabla_X F_v|^2\,\dd\rho_v .
+\]
+The gradient is taken along the smooth locus with the induced
+metric. Pullbacks of the functions to $Y$ will use the same symbols.
+
+\begin{prop}\label{prop:cov}
+For $1\le i\le j\le l$ one has
+\begin{equation}\label{eq:cov}
+  \sum_{v\mid\infty}n_v\norm{E_i J_v(F)E_j}_{\HS}
+    \le \sqrt{3g}\,r\,C_1^{1/4}
+        (q_i q_j^2\mu)^{1/4} A_F^{1/2}G_F^{1/2}.
+\end{equation}
+Here $\HS$ denotes the Hilbert--Schmidt norm. The transpose block
+has the same norm.
+\end{prop}
+
+\begin{proof}
+Write $f_k=f\circ{\rm pr}_k$ on $Y^2$. We use the following
+classes and product.
+\[
+ \begin{gathered}
+  \bar A_{i,k}=f_k^*\bar M_i,\qquad
+  \bs_i=\bar A_{i,1}+\bar A_{i,2},\qquad
+  \bu_i=(f_1+f_2)^*\bar M_i-\bs_i,\\
+  \bs=\bs_0,\qquad
+  \bc=\bar A_{0,1}^{r-1}\bar A_{0,2}^{r-1}.
+ \end{gathered}
+\]
+Rigidify the symmetric bundles at the origin before pulling back.
+The theorem of the cube and functoriality of canonical metrics
+for homomorphisms give the parallelogram identity
+$\bs_i\pm\bu_i=(f_1\pm f_2)^*\bar M_i$. Both signs are nef.
+
+\paragraph{Local curvature.}
+Denote the corresponding curvature forms by $s_i,u_i,c_0$,
+where $c_0$ denotes the product for $\bc$. Write $\alpha_x,\alpha_y$
+for the two pullbacks of $\alpha$. At regular points of full rank,
+\begin{align}
+       u_i s_j c_0&=0,\label{eq:diag}\\
+       u_i u_j c_0&=-\frac{2}{r^2}
+          \Rea\tr(E_i P_x E_j P_y)\,\alpha_x^r\alpha_y^r .
+                                                 \label{eq:block}
+\end{align}
+In unitary tangent frames $T_x,T_y$ the matrix of $u_i$ has
+off-diagonal block $T_x^* E_i T_y$, its adjoint, and zero diagonal
+blocks. Wedging two copies with $c_0$ gives the negative of the
+squared Hilbert--Schmidt norm of this block times $2/r^2$.
+Here each factor contributes $(r-1)!/r!$ and the two orders
+contribute the factor two. Polarizing gives~\eqref{eq:block}.
+One off-diagonal block alone gives zero. All integrated identities
+extend over $Y^2$ by pullback of smooth forms.
+
+\paragraph{Primitive classes.}
+For $\sigma=\pm1$ set
+\[
+  \beta=\frac{\tr(E_i Q E_j Q)}{r\tr(E_jQ)}
+        =\begin{cases} q_i/r&i=j,\\0&i\ne j,\end{cases}
+  \qquad
+  \bar B_\sigma=\sigma\bu_i+\beta\bs,\qquad
+  \bar L_\sigma=\bs_j+\sigma\bu_j .
+\]
+By~\eqref{eq:D} and~\eqref{eq:block},
+\[
+ B_\sigma L_\sigma C=0,\qquad
+ S L_\sigma C=S S_j C=2D D_j>0.
+\]
+Let $\bar W$ be the trivial line bundle with finite weights zero
+and with $-\log\norm{1}=\phi_v(x,y)=F_v(x)F_v(y)$ at infinity.
+It is integrable. For example, add a sufficiently large multiple
+of an ample model with positive smooth metrics to dominate the
+curvatures, shifting its archimedean weights by constants so
+that both metrized models are nef. Their difference is $\bar W$.
+
+For all $t\in\R$ we obtain
+\begin{equation}\label{eq:index}
+               (\bar B_\sigma+t\bar W)^2\bar L_\sigma\bc\le0 .
+\end{equation}
+We spell out the limit involved. The variety $Y^2$ is smooth,
+geometrically connected and projective of dimension $2r$.
+First use rational spectral approximations as above and add
+$\eps\bs$ to $\bar L_\sigma$ and to each of the $2r-2$ factors
+of $\bc$, with rational $\eps>0$. The resulting factors are nef
+with big underlying classes, since $S$ is nef and big by the
+birational map to $X^2$. With $L'_\sigma C'$ denoting the modified
+product and $U'_i$ the rational approximation, replace $\beta$ by
+\[
+        -\frac{\sigma U'_i L'_\sigma C'}{S L'_\sigma C'}.
+\]
+It is rational and tends to $\beta$, because the limiting
+denominator is $2D D_j$. The modified testing bundle is integrable
+and exactly orthogonal on the generic fibre. Apply the inequality
+part of the arithmetic Hodge index theorem
+\cite[Theorem 1.3]{YZ} with rational $t$. Pass to the limit for
+the fixed variety and then use continuity in $t$. No bound for
+the rate of approximation, or for $1/D_j$, enters~\eqref{eq:index}.
+
+\paragraph{Constant term.}
+Average~\eqref{eq:index} over the signs to get $a+2tb-t^2 e\le0$,
+where
+\[
+  a=\big(\bu_i^2\bs_j+\beta^2\bs^2\bs_j+
+                         2\beta\bs\bu_i\bu_j\big)\bc .
+\]
+Nefness of $\bs_i\pm\bu_i$ gives $-\bu_i^2\bs_j\bc\le\bs_i^2\bs_j\bc$
+by summing the two squares. Nefness with both indices gives
+$|\bs\bu_i\bu_j\bc|\le\bs\bs_i\bs_j\bc$ by expanding both
+sign pairs. Hence
+\begin{equation}\label{eq:a}
+  0\le-a\le \bs_i^2\bs_j\bc+2\beta\bs\bs_i\bs_j\bc
+                  \le18 C_1 g q_i q_j D^2\mu .
+\end{equation}
+For the last estimate the product formula for intersections
+under projection gives
+\[
+    \bs_k\bs_l\bs_m\bc=
+            2(h_{kl}D_m+h_{km}D_l+h_{lm}D_k).
+\]
+Of the three additional factors, two on one side give an arithmetic
+height and one on the other gives a geometric degree. All three
+on one side give zero by dimension. This follows by projection
+to the factor carrying the two additional classes and the formula
+for pushforward in relative dimension $r$.
+Now $h_{ii}D_j$ and $h_{ij}D_i$ are each bounded by
+$C_1gq_iq_jD^2\mu$ by~\eqref{eq:mixed}. In the term with $\beta$
+use $\beta\le q_i$ and
+$h_{0i}D_j,h_{0j}D_i,h_{ij}D\le C_1gq_jD^2\mu$ by
+\eqref{eq:D}--\eqref{eq:mixed}.
+
+\paragraph{Linear term.}
+Since $F_v$ has mean zero, $\bar W\bs\bs_j\bc=0$. Indeed each
+nonzero summand of the curvature product contains $\alpha^r$
+on one side. Consequently
+\begin{equation}\label{eq:b}
+ b=\bar W\bu_i\bu_j\bc=-\frac{2D^2}{r^2}
+          \sum_{v\mid\infty} n_v\norm{E_iJ_v(F)E_j}_{\HS}^2 .
+\end{equation}
+This uses~\eqref{eq:block}, Fubini and
+$\tr(E_i J E_j J)=\norm{E_i J E_j}_{\HS}^2$ for Hermitian $J$.
+The same sign results at every archimedean place, including for
+off-diagonal blocks.
+
+\paragraph{Quadratic term.}
+Use $\dd\dc=(\ii/\pi)\partial\bar\partial$. Integration by parts
+gives
+\begin{equation}\label{eq:e}
+ e=-\bar W^2\bs_j\bc
+ =\sum_{v\mid\infty} n_v
+     \int_{Y_v^2}\dd\phi_v\wedge\dc\phi_v\wedge s_j c_0
+ \le 2gq_jD^2 A_F^2G_F^2 .
+\end{equation}
+In fact the cross terms involving one derivative in each variable
+vanish by bidegree. For derivatives in the first variable the
+second integral is bounded by $D_j A_F^2$, and conversely.
+In the differentiated variable
+\[
+    \int_Y\dd F_v\wedge\dc F_v\wedge\alpha^{r-1}
+        =\frac{D}{2\pi r}\int |\nabla_X F_v|^2\,\dd\rho_v .
+\]
+Thus~\eqref{eq:D} suffices for~\eqref{eq:e}. Finally
+$b^2\le(-a)e$ also when $e=0$. Combining
+\eqref{eq:a}--\eqref{eq:e} bounds the weighted sum of squared
+norms by
+$3gr^2 C_1^{1/2}(q_i q_j^2\mu)^{1/2}A_FG_F$.
+Cauchy--Schwarz proves~\eqref{eq:cov}.
+\end{proof}
+
+\section{Cancellation of the spectral weights}
+
+\begin{proof}[Proof of Theorem~\ref{thm:heat}]
+After extension take $K$ totally imaginary. Choose a representative
+of each pair of conjugate embeddings and at that representative
+a unitary eigenframe for $Q$. Write $i(k)$ for the index of its
+$k$-th complex coordinate. Fix bounded real Borel functions $f_v$
+on the respective complex tori with $|f_v|\le1$.
+In this section $f_v$ denotes a test function, unrelated to the
+resolution. Define
+\[
+ \mathcal D_Q=4\sum_{k=1}^g q_{i(k)}
+                         \partial_{z_k}\partial_{\bar z_k},
+ \qquad
+ u_s=\exp(s\mathcal D_Q)P_{R^2} f_v\qquad(s\ge0).
+\]
+On the universal cover this is convolution with a product Gaussian
+of variances $2R_i^2$ per real coordinate in block $i$, where
+\[
+                          R_i=(R^2+s q_i)^{1/2}.
+\]
+The periodic function is lifted to the entire covering space, so
+no splitting of the period lattice is assumed. For each fixed
+instance $Q>0$ gives uniform convergence of $u_s$ to
+$\int f_v\,\dd\lambda_v$ as $s\to\infty$, for instance by the
+Fourier expansion after the initial smoothing.
+
+\paragraph{An identity on the resolution.}
+Write $K_s$ for the Hermitian Hessian matrix defined by
+$\langle K_s w,w\rangle=\partial_w\bar\partial_w u_s$.
+Stokes' theorem applied to $f^*(\dd\dc u_s)\wedge\alpha^{r-1}$
+on $Y$ gives
+\[
+                   \int\tr(P_x K_s(x))\,\dd\rho_v(x)=0.
+\]
+Thus integration of $\partial_s u_s=4\tr(QK_s)$ yields
+\begin{equation}\label{eq:flow}
+ \int P_{R^2} f_v\,\dd\rho_v-\int f_v\,\dd\lambda_v
+    =4\int_0^\infty\!\int
+              \tr((P_x-Q)K_s(x))\,\dd\rho_v(x)\,\dd s.
+\end{equation}
+One can first integrate up to finite time and use the integrable
+bound below. In particular no rate of convergence depending
+on the period lattice will be needed.
+
+\paragraph{Bounds for one Hessian entry.}
+Fix an ordered pair of coordinates and let $i,j$ denote the two
+blocks, relabelled so $q_i\le q_j$. Centre the real or imaginary
+part of the corresponding entry of $K_s$ with respect to $\rho_v$.
+Use this as $F_v$ in Proposition~\ref{prop:cov}. For conjugate
+embeddings use the conjugate pullback of the chosen real function.
+The imaginary component can change sign upon conjugating the frame,
+which does not change the norm estimate. The centring is allowed
+because $\int(P_x-Q)\,\dd\rho_v=0$. Each real component paired
+with a matrix entry of $P_x-Q$ is therefore bounded in absolute
+value by $\norm{E_i J_v(F)E_j}_{\HS}$.
+
+We claim that for $s>0$,
+\begin{equation}\label{eq:grad}
+           A_F\le\frac2{R_iR_j},\qquad
+           G_F^2\le\frac{(2g)^2}{s R_i^2 R_j^2}.
+\end{equation}
+For a real Gaussian of variance $2a^2$, the $L^1$ norm of its
+$k$-th derivative is at most
+$\sqrt{k!/2^k}\,a^{-k}\le a^{-k}$ for $k=1,2,3$.
+Indeed dividing by its density gives the $k$-th probabilists'
+Hermite polynomial in the standardized coordinate, times
+$(-1)^k(\sqrt2 a)^{-k}$, and the mean square of the polynomial
+is $k!$. For products use Fubini. Each complex derivative is a
+combination of real derivatives with sum of absolute coefficients
+one. The second derivative estimate gives the asserted bound for
+$A_F$, including the factor two for centring. The third derivative
+estimate gives
+$|\partial_b F_v|\le1/(R_iR_j R_{i(b)})$ for each of the $2g$
+real directions $e_b$.
+
+For the tangential derivative, regard $P_x$ as a real orthogonal
+projection. Weighted Cauchy--Schwarz gives the pointwise inequality
+\[
+ |\nabla_X F_v|^2\le
+       \left(\sum_b R_{i(b)}^2|\partial_b F_v|^2\right)
+       \left(\sum_b\frac{\norm{P_x e_b}^2}{R_{i(b)}^2}\right).
+\]
+Use the derivative bound on the first factor. For the second use
+$\int\norm{P_x e_b}^2\,\dd\rho_v=q_{i(b)}$ and
+$q_k/R_k^2\le 1/s$. This proves~\eqref{eq:grad} even though the
+gradient depends on the tangent plane through the base point.
+
+\paragraph{The time integral.}
+Combining~\eqref{eq:grad} with~\eqref{eq:cov}, the weighted sum
+of the absolute values of one real component paired as above
+is at most
+\[
+   2\sqrt{3}\,g r C_1^{1/4}\mu^{1/4}
+        \frac{(q_i q_j^2)^{1/4}s^{-1/4}}
+             {(R^2+s q_i)^{1/2}(R^2+s q_j)^{1/2}} .
+\]
+Use $(R^2+s q_j)^{1/2}\ge\sqrt{s q_j}$ and $z=s q_i/R^2$.
+The remaining integral satisfies
+\begin{equation}\label{eq:integral}
+ \int_0^\infty\frac{(q_i q_j^2)^{1/4}s^{-1/4}}{R_iR_j}\,\dd s
+ \le \frac1{\sqrt R}\int_0^\infty
+            \frac{z^{-3/4}}{\sqrt{1+z}}\,\dd z
+ \le\frac8{\sqrt R}.
+\end{equation}
+Splitting at one gives the last inequality. The larger eigenvalue
+has cancelled in the first step and the smaller one in the change
+of variables. Summing over real and imaginary parts and all $g^2$
+ordered pairs, including the factor four in~\eqref{eq:flow},
+gives the coefficient
+\[
+        128\sqrt3\,g^3 r C_1^{1/4}\le512g^5.
+\]
+Finally the $f_v$ can be chosen independently at the representative
+embeddings, since only a vertical metric was chosen locally.
+Taking the supremum and using the symmetry of Gaussian
+convolution proves~\eqref{eq:heat}.
+\end{proof}
+
+\section{Detecting a geometric obstruction}\label{sec:tube}
+
+For a complex subvariety $Z$ of dimension $d$ let $Z(t)$ be the
+closed $t$-neighbourhood for the quotient Euclidean metric defined
+by $\omega_v$. We keep the degree convention of Section~1.
+
+\begin{lemma}\label{lem:tube}
+For $t>0$ and $a=g-d>0$,
+\[
+           \lambda_v(Z(t))
+             \le \exp(2)(\pi g^2t^2)^a\frac{d_L(Z)}{V}.
+\]
+\end{lemma}
+\begin{proof}
+Use the entire periodic inverse image $\widetilde Z$ in $\C^g$.
+For every point $z$ of this set and every $s>0$, its Euclidean
+$2d$-volume in the ball $B(z,s)$ is at least $\pi^d s^{2d}/d!$.
+
+Here is a verification of this form of the monotonicity formula.
+For a regular centre put $u=|w-z|^2$ and $\eta=\dd\dc u$.
+Up to a positive constant the volume is
+$\int_{u<s^2}\eta^d$ on the analytic set. Use a proper resolution
+of the analytic set, obtained also by pulling back a resolution
+of $Z$ along the cover. For regular radii Stokes' theorem gives
+\[
+ \frac1{s^{2d}}\int_{u<s^2}\eta^d
+   =\int_{u=s^2}\dc\log u\wedge(\dd\dc\log u)^{d-1}.
+\]
+On the boundary the terms involving $\dd u$ vanish after
+restriction. The right hand side is nondecreasing by Stokes on
+an annulus and semipositivity of $\dd\dc\log u$ away from the
+centre. The limiting volume ratio at a regular point is that
+of a complex plane. Approximation by smaller regular radii and
+nearby regular centres gives the asserted lower bound also at
+singular points. In dimension zero it is the counting inequality.
+
+If a point projects to $Z(t)$, its ball of radius $(g+1)t$ contains
+a ball of radius $gt$ about some point of $\widetilde Z$.
+Consequently the volume of $\widetilde Z$ in the larger ball is at
+least $\pi^d(gt)^{2d}/d!$. On the other hand, the mean of this
+volume as the centre ranges over a period cell is
+\[
+       \frac{\pi^g((g+1)t)^{2g}}{g!}
+                 \frac{d_L(Z)/d!}{V/g!}.
+\]
+This is Fubini applied to the periodic volume measure with all
+its translates retained. Divide by the lower bound and use
+$(1+1/g)^{2g}\le\exp(2)$. In particular this proof requires no
+lower bound on the injectivity radius.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose any $Z\supseteq X$ in the definition of $\delta_L(X)$.
+For $a=g-\dim Z$ take
+\[
+          t^2=\frac1{36\pi g^2}
+                \left(\frac V{d_L(Z)}\right)^{1/a},
+      \qquad R^2=\frac{t^2}{16g}.
+\]
+Lemma~\ref{lem:tube} gives $\lambda_v(Z(t))\le\exp(2)/36^a<1/4$.
+A Gaussian displacement in the universal cover has mean squared
+length $4gR^2=t^2/4$. By Markov's inequality, starting from
+$\rho_v$ at least $3/4$ of the mass stays in $Z(t)$ at time $R^2$.
+The test $2\mathbf 1_{Z(t)}-1$ shows that the left hand side of
+\eqref{eq:heat} is at least one. Hence $\mu\ge R^2/(512g^5)^4$.
+Optimizing over $Z$ proves~\eqref{eq:main}.
+\end{proof}
+
+\section{Isogenies, translates and the point boundary}
+
+\paragraph{All finite isogeny covers.}
+There is a refinement in which a component count is retained
+for \emph{every} obstruction. Fix a complex embedding. For integral
+$Z\supseteq X$ proper in $A$, take a smooth projective resolution
+$Y_Z\to Z$ and put
+\[
+ \Lambda=H_1(A(\C),\Z),\quad
+ \Lambda_Z=\operatorname{im}\big(H_1(Y_Z(\C),\Z)\to\Lambda\big),
+       \qquad I_Z=[\Lambda:\Lambda_Z].
+\]
+
+\begin{cor}\label{cor:iso}
+With the same constant as in Theorem~\ref{thm:main},
+\begin{equation}\label{eq:iso}
+   \mu\ \ge\ c_g\sup_{X\subseteq Z\subsetneq A}
+                        \left(\frac{I_Z V}{d_L(Z)}\right)^{1/(g-\dim Z)}.
+\end{equation}
+The supremum equals the best reciprocal obstruction index on
+all isogeny covers with the pulled-back polarization, allowing
+any irreducible lift of $X$.
+\end{cor}
+\begin{proof}
+Every such $Z$ is transverse. A sum of differences from $Y_Z$
+dominates $A$, inducing an injection on $H^1(A,\Q)$ by Hodge
+decomposition and generic surjectivity of the differential.
+Dually, the image of rational homology is full, proving $I_Z<\infty$.
+
+For an isogeny $\pi:A'\to A$ let $\Lambda_\pi\subset\Lambda$
+be the image of the period lattice. The pullback to $Y_Z$ is
+a finite \'{e}tale cover with fibre $\Lambda/\Lambda_\pi$.
+Its monodromy acts by translations by the image of $\Lambda_Z$.
+Thus it has $m=[\Lambda:\Lambda_Z+\Lambda_\pi]\le I_Z$
+components of equal degree $\deg(\pi)/m$ over $Y_Z$.
+These are irreducible since $Y_Z$ is smooth. Restricting over
+a smooth dense open on which the resolution is an isomorphism
+identifies them with the components of $\pi^{-1}Z$. Every
+component dominates $Z$ by finite flatness. This also shows
+that $I_Z$ is intrinsic, since $m=I_Z$ for $\pi=[N]$ whenever
+$I_Z$ divides $N$. In particular it does not depend on the
+resolution or the embedding.
+
+If $Z'$ is one such component, the projection formula gives
+\[
+  \frac{d_{\pi^*L}(A')}{d_{\pi^*L}(Z')}
+           =\frac{mV}{d_L(Z)}.
+\]
+Every irreducible lift $X'$ of $X$ is contained in some $Z'$,
+is transverse, and has $\mu_{\pi^* L}(X')=\mu$. Here finiteness
+and surjectivity give equivalence of density for small points,
+and a proper translate upstairs maps to a proper translate
+downstairs. Applying Theorem~\ref{thm:main} upstairs with
+$\pi=[N]$ as just chosen proves~\eqref{eq:iso}. Conversely any
+integral obstruction upstairs is a component over its image by
+finiteness and dimension, giving the assertion about the supremum.
+\end{proof}
+
+\paragraph{Scaling and sharpness of the exponent.}
+Replacing $L$ by $bL$ for $b>0$ scales the two sides of
+\eqref{eq:main} and \eqref{eq:iso} by $b$. For any component $X_N$
+of $[N]^{-1}X$ and $I_X\mid N$ one has
+\[
+   \mu_L(X_N)=\mu/N^2,\qquad
+   d_L(X_N)=N^{2(g-r)}D/I_X .
+\]
+Thus even on a fixed abelian variety a lower bound by a positive
+constant times $d_L(X_N)^{-\theta}$ cannot hold along this
+sequence for $\theta<1/(g-r)$. Furthermore, if $X$ lies in
+a divisor in $|bL|$, then $\mu\ge c_g/b$ by choosing a component
+of the divisor. No simple vanishing along $X$ is required.
+
+\paragraph{Inside a translate.}
+If the smallest translate containing an integral $X$ is $B+t$
+of dimension $b>\dim X$, choose $t$ in the polarization
+complement of $B$, using that addition from $B$ times its
+complement is an isogeny. Orthogonality of the height pairing gives
+\[
+        \mu_L(X)=\htc_L(t)+\mu_{L|_B}(X-t)
+           \ge \htc_L(t)+c_b/\delta_{L|_B}(X-t).
+\]
+The refinement~\eqref{eq:iso} applies within $B$ as well.
+The successive minima inequalities \cite[Theorem 1.10]{Z}
+and nonnegativity give $h_L(X)/D\ge\mu_L(X)$, so these
+lower bounds also hold for the indicated height ratio.
+
+\paragraph{Why a Galois orbit is different.}
+For a point the tangent projection is zero. There are neither
+the factors with exponent $r-1$ in the index theorem nor a
+positive definite $Q$ forcing the second heat flow to tend to
+Haar measure. A finite orbit, of whatever cardinality, has the
+same defect on each geometric component. The smallest translate
+of a point is the point itself. In particular \eqref{eq:main}
+does not establish the elliptic Lehmer conjecture.
+
+
+\appendix
+\section{A sharper constant for varying dimension}\label{sec:better}
+
+We give a second version of the estimates in Sections~\ref{sec:cov}
+and~\ref{sec:tube}. For each pair of eigenspaces we order the two
+classes by the trace of their mean projections. In the vertical
+metric we normalize by a matrix square root of the second moment
+of the test functions. This allows a simultaneous estimate on a
+complete block of the Hessian. We then use stationarity of
+analytic sets to detect the obstruction without enlarging balls.
+
+\begin{theorem}\label{thm:better}
+In the setting and conventions of Theorems~\ref{thm:main}
+and~\ref{thm:heat} one has
+\begin{align}
+ \sum_{v\mid\infty}n_v\norm{P_{R^2}\rho_v-\lambda_v}_{\TV}
+         &\le 128g^2(\mu/R^2)^{1/4},\label{eq:newtv}\\
+ \mu &\ge \frac{1}{64\pi\,128^4 g^8}
+     \sup_{X\subseteq Z\subsetneq A}
+            \left(\frac{(\dim Z)!\,I_Z V}{g!\,d_L(Z)}
+                         \right)^{1/(g-\dim Z)} .\label{eq:newdeg}
+\end{align}
+In particular one may take $c_g=1/(64\pi\,128^4g^9)$
+in~\eqref{eq:main} and~\eqref{eq:iso}.
+\end{theorem}
+
+\subsection{Keeping the trace weights}
+
+Put $p_i=d_iq_i$, so $\sum_i p_i=r$. All block indices below
+are positive. The argument of Lemma~\ref{lem:mixed} with
+$L+M_i/p_i$ and $L+M_i/p_i+M_j/p_j$ gives
+\begin{align}
+ h_{0i}&\le \mathrm e(1+p_i)D\mu,\qquad
+ h_{ii}\le\frac{2\mathrm e}r p_i(1+p_i)D\mu,\notag\\
+ h_{ij}&\le\frac{\mathrm e^2}r(p_i p_j+p_i+p_j)D\mu
+                                  \qquad(i\ne j).\label{eq:mix2}
+\end{align}
+Indeed the geometric degree ratios are at most $\mathrm e$ and
+$\mathrm e^2$, respectively, by~\eqref{eq:D} and log concavity.
+Use the exact coefficients $(r+1)/p_i$, $\binom{r+1}2/p_i^2$
+and $r(r+1)/(p_i p_j)$ in the arithmetic expansions.
+As before one can first approximate by rational polarizations.
+
+For each pair relabel so that $p_i\le p_j$, independently of the
+order of the eigenvalues. Place $\bu_i$ in $\bar B_\sigma$ and
+$\bs_j+\sigma\bu_j$ in $\bar L_\sigma$. The coefficient $\beta$
+is unchanged. For the constant term in~\eqref{eq:a} we now get
+\begin{equation}\label{eq:a2}
+       0\le-a\le\frac{80}{r^2}
+                     p_i p_j(1+p_i) D^2\mu .
+\end{equation}
+For distinct indices the upper bound before using~\eqref{eq:mix2}
+is $2h_{ii}D_j+4h_{ij}D_i$. Use $4\mathrm e+8\mathrm e^2<80$.
+On the diagonal it is
+$6h_{ii}D_i+2(q_i/r)(2h_{ii}D+4h_{0i}D_i)$.
+Here $q_i\le p_i$ and $28\mathrm e<80$ suffice.
+
+\subsection{Normalizing the vertical test}
+
+Write $b_x$ for the real vector consisting of the real and
+imaginary parts of the block $E_i P_x E_j$ in unitary frames.
+Its length is the Hilbert--Schmidt norm of the block. Its
+dimension is $m=2d_i d_j$, allowing redundant coordinates.
+At the chosen representatives let $F_v$ be real smooth vector
+functions of this dimension, centred for $\rho_v$. Put
+\[
+ \begin{gathered}
+  C_v=\int b_x F_v(x)^{\mathsf t}\,\dd\rho_v(x),\qquad
+  \dd\nu_{j,v}=\frac{f^*c_1(\bar M_{j,v})\wedge\alpha^{r-1}}{D_j},
+  \qquad B_v=\int F_v F_v^{\mathsf t}\,\dd\nu_{j,v},\\
+  (H_v)_{ab}=\int
+    \langle\nabla_X F_{v,a},\nabla_X F_{v,b}\rangle\,\dd\rho_v,\quad
+  G^2=\sum_{v\mid\infty} n_v \tr H_v,\qquad
+  A_F=\max_v\sup_x\norm{F_v(x)}.
+ \end{gathered}
+\]
+The notation $B_v$ here denotes a positive semidefinite matrix.
+For arbitrary positive definite real symmetric matrices $W_v$
+use the single vertical weight
+$\phi_v(x,y)=F_v(x)^{\mathsf t}W_v F_v(y)$,
+with conjugate pullback on the other embedding of each pair.
+The same primitive classes and approximation as in~\eqref{eq:index}
+apply. By bilinearity in~\eqref{eq:b} and~\eqref{eq:e} one gets
+\[
+    |b|=\frac{2D^2}{r^2}\sum_v n_v\tr(C_v W_v C_v^{\mathsf t}),
+       \qquad
+    e=\frac{p_jD^2}{\pi r^2}\sum_v n_v\tr(W_v B_v W_v H_v)
+\]
+with both sums at infinity. Indeed the undifferentiated variable
+has measure $\nu_{j,v}$ and contributes $D_j B_v$. The other
+variable contributes $D H_v/(2\pi r)$. There are two equal terms.
+
+Now take $W_v=(B_v+\eps I)^{-1/2}$ for $\eps>0$.
+We have $W_v B_v W_v\le I$, and hence
+\[
+    \sum_v n_v\tr(C_v W_v C_v^{\mathsf t})
+      \le (20/\pi)^{1/2}\big(p_i p_j^2(1+p_i)\mu\big)^{1/2}G
+\]
+by~\eqref{eq:a2} and $b^2\le(-a)e$.
+Cauchy--Schwarz for $C_v W_v^{1/2}$ and $W_v^{-1/2}$
+then gives
+\begin{equation}\label{eq:normalized}
+   \sum_v n_v|\tr C_v|
+   \le (20/\pi)^{1/4}
+       \big(m p_i p_j^2(1+p_i)\mu\big)^{1/4}\sqrt{A_F G}.
+\end{equation}
+Indeed $\tr W_v^{-1}\le\sqrt{m(\tr B_v+m\eps)}$,
+$\tr B_v\le A_F^2$ and we let $\eps$ decrease to zero.
+In particular only $m^{1/4}$ is lost in passing to the trace.
+The matrices are chosen at the archimedean places of the same
+global test. Realifying the transpose block changes the frames
+by a real orthogonal transformation, so either block orientation
+can be used.
+
+\subsection{All the Hessian blocks}
+
+Return to $u_s,K_s$ of~\eqref{eq:flow}. On each real coordinate
+put $\mathscr D_b=R_{i(b)}\partial_b$. At every point
+\begin{equation}\label{eq:bessel}
+ \sum_{b_1,\ldots,b_h}
+     |\mathscr D_{b_1}\cdots\mathscr D_{b_h}u_s|^2\le h!/2^h
+                                    \qquad(h=2,3).
+\end{equation}
+Indeed for multi-index $\alpha$ of order $h$ the coefficient is
+$2^{-h/2}$ times the expectation of the translated test function
+against the product Hermite polynomial $H_\alpha$ for the standard
+real Gaussian. Each index occurs $h!/\alpha!$ times in the sum.
+The family $H_\alpha/\sqrt{\alpha!}$ is orthonormal, so Bessel's
+inequality gives~\eqref{eq:bessel} because $|f_v|\le1$.
+The computation is on the universal cover with periodic data.
+
+For the ordered pair $i,j$ let $F_{ij,v}$ be the realification
+of the block $E_i K_s E_j$ multiplied by $R_iR_j$ and centred
+by subtracting its $\rho_v$-mean. Let $G_{ij}$ be the corresponding
+$G$ in~\eqref{eq:normalized}. The two transformations to complex
+derivatives have orthogonal rows of norm $1/\sqrt2$ each.
+Thus the bound for the squared norm of the whole scaled complex
+Hessian is $1/8$ before centring, with the analogous bound $3/16$
+for its scaled real derivative. It follows that
+\begin{equation}\label{eq:jointG}
+       A_{F_{ij}}\le1/\sqrt2,\qquad
+                    \sum_{i,j}G_{ij}^2\le\frac{3g}{8s}.
+\end{equation}
+For the second inequality use the tangential Cauchy--Schwarz
+calculation following~\eqref{eq:grad}, summed over all entries.
+The derivative factor is now $3/16$, and the integrated projection
+factor is $\sum_i 2d_i q_i/R_i^2\le 2g/s$.
+
+In the following summation take $q_i\le q_j$ and count the
+two orientations by a factor two. In applying~\eqref{eq:normalized}
+the roles may still be switched to put the smaller $p$ first.
+The trace of $C_v$ divided by $R_iR_j$ is the integral of the
+real Hilbert--Schmidt pairing of the corresponding blocks of
+$P_x-Q$ and $K_s(x)$. In either orientation,
+\[
+    \min(p_i,p_j)\max(p_i,p_j)^2(1+\min(p_i,p_j))
+                                  \le2d_i p_i p_j^2 .
+\]
+For $p_i\le p_j$ this uses $1+p_i\le2d_i$. Otherwise the ratio
+of the left side to $p_i p_j^2$ is $p_i/p_j+p_i$, which is at
+most $d_i/d_j+d_i\le2d_i$ since $q_i\le q_j$.
+Using $m=2d_i d_j$,~\eqref{eq:normalized} and~\eqref{eq:jointG}
+bounds the sum of these pairings in absolute value over the
+places, for one orientation, by
+\[
+     (40/\pi)^{1/4}\mu^{1/4}
+         d_i^{3/4}d_j^{3/4}
+           \frac{q_i^{1/4} q_j^{1/2}\,G_{ij}^{1/2}}{R_i R_j}.
+\]
+Now $q_j^{1/2}/R_j\le s^{-1/2}$. For each fixed $i$ use
+H\"older over all $j$ before integrating in time,
+\[
+  \sum_{j:q_j\ge q_i}d_j^{3/4}G_{ij}^{1/2}
+      \le g^{3/4}\Big(\sum_{j}G_{ij}^2\Big)^{1/4}
+      \le (3/8)^{1/4}g\,s^{-1/4}.
+\]
+As in~\eqref{eq:integral}, integrating
+$q_i^{1/4}s^{-3/4}/R_i$ costs at most $8/\sqrt R$.
+Since $\sum_i d_i^{3/4}\le g$, including both orientations and
+the factor four in~\eqref{eq:flow} gives the coefficient
+$64(15/\pi)^{1/4}g^2\le128g^2$. This proves~\eqref{eq:newtv}.
+
+\subsection{The reciprocal heat density of an obstruction}
+
+Let $Z\supseteq X$ have complex dimension $d$ and codimension
+$a=g-d$. Suppress the place and put
+\[
+  \dd\rho_Z=[Z]\omega^d/d_L(Z),\qquad
+  F_t=\frac{\dd(P_t\rho_Z)}{\dd\lambda}.
+\]
+On the universal cover with $dS$ the Euclidean $2d$-volume
+of the entire periodic inverse image $\widetilde Z$,
+\[
+  F_t(z)=\frac{Vd!}{g!\,d_L(Z)}(4\pi t)^{-g}
+             \int_{\widetilde Z}\exp(-|w-z|^2/(4t))\,\dd S(w).
+\]
+At fixed $z,t$ use the normalized measure inside the integral
+for expectations. Write $\Pi_w$ for the real tangent projection
+and $m=\bbE w$. We have
+\[
+        \bbE\,\Pi_w(w-z)=0,\qquad
+        \bbE\,|\Pi_w(w-z)|^2=4dt.
+\]
+Indeed $\int_{\widetilde Z}\tr(\Pi_w\,\dd B_w)\,\dd S(w)=0$
+for any compactly supported smooth vector field $B$.
+On a complex tangent plane the integrand times volume is
+the restriction of the Lie derivative of $\omega^d/d!$ along $B$,
+since a single normal entry gives zero. This derivative is exact,
+so one can apply Stokes on the lifted resolution. The same
+formula holds with a Gaussian times a constant field and with
+a Gaussian times $w-z$ by cutoff and polynomial volume growth.
+These two choices give the displayed identities.
+
+Therefore $\bbE\langle w-m,\Pi_w(w-z)\rangle=4dt$, so
+$\bbE|w-m|^2\ge4dt$ by Cauchy--Schwarz. Differentiation gives
+\[
+             \Delta\log F_t=-g/t+\bbE|w-m|^2/(4t^2)\ge-a/t .
+\]
+Since $\partial_t\log F_t=\Delta\log F_t+|\nabla\log F_t|^2$,
+$t^a F_t$ is nondecreasing. Its limit at a regular point of $Z$
+is obtained by scaling the complex tangent plane. By density
+and continuity, for all $x\in Z$,
+\begin{equation}\label{eq:ontube}
+               F_t(x)\ge\frac{Vd!}{g!\,d_L(Z)}(4\pi t)^{-a}.
+\end{equation}
+In addition
+\[
+   \frac{\dd}{\dd u}P_u(F_{t+u}^{-1})
+      =P_u\big(-2F_{t+u}^{-1}\Delta\log F_{t+u}\big)
+      \le\frac{2a}{t+u}P_u(F_{t+u}^{-1}).
+\]
+Integrate from zero to $t$, using positivity on the compact
+torus. For any probability $\nu$ supported on $Z$, writing
+$G_t=\dd(P_t\nu)/\dd\lambda$, self-adjointness and
+\eqref{eq:ontube} yield
+\[
+ \int G_t/F_{2t}\,\dd\lambda
+   =\int P_t(F_{2t}^{-1})\,\dd\nu
+    \le 4^a\int F_t^{-1}\,\dd\nu
+    \le (16\pi t)^a\,\frac{g!\,d_L(Z)}{Vd!}.
+\]
+Choose $t=(Vd!/(g!\,d_L(Z)))^{1/a}/(64\pi)$. Since
+$\int F_{2t}\,\dd\lambda=1$, Cauchy--Schwarz gives
+$\int\sqrt{G_t}\,\dd\lambda\le2^{-a}$. Consequently
+\[
+   \norm{P_t\nu-\lambda}_{\TV}
+    =2\left(1-\int\min(1,G_t)\,\dd\lambda\right)
+                         \ge2(1-2^{-a})\ge1.
+\]
+Use $\nu=\rho_v$ at every place,~\eqref{eq:newtv} at $R^2=t$
+and the same covering argument as in Corollary~\ref{cor:iso}.
+This proves~\eqref{eq:newdeg}. Finally $(d!/g!)^{1/a}\ge1/g$.
+The local reciprocal-density calculation permits atoms, whereas
+the global upper bound~\eqref{eq:newtv} still requires the
+positive-dimensional transverse $X$.\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{AV}
+G. van der Geer and B. Moonen,
+\href{https://www.math.ru.nl/personal/bmoonen/BookAV/Endoms.pdf}
+{Abelian varieties, Chapter XII. The endomorphism ring},
+book draft, Proposition 12.25.
+
+\bibitem{Go}
+D. Goel, \href{https://hexagonmath.org/pdf/2612.03327v2}{Effective
+Bogomolov Conjecture Proved for Every Abelian Variety, up to Logarithms},
+preprint, version 2, 2026.
+
+\bibitem{PAG}
+R. Lazarsfeld, \href{https://www.math.stonybrook.edu/~roblaz/Reprints/Laz.PAG.Chapt1.pdf}{Positivity in Algebraic Geometry I},
+Springer, 2004, \S1.6.
+
+\bibitem{YZ}
+X. Yuan and S.-W. Zhang,
+\href{https://arxiv.org/abs/1304.3538}{The arithmetic Hodge index
+theorem for adelic line bundles I}, arXiv:1304.3538.
+
+\bibitem{YZ2}
+X. Yuan and S.-W. Zhang,
+\href{https://arxiv.org/abs/2105.13587}{Adelic line bundles on
+quasi-projective varieties}, arXiv:2105.13587.
+
+\bibitem{Z}
+S. Zhang, Small points and adelic metrics,
+J. Algebraic Geom. \textbf{4} (1995), 281--300.
+\end{thebibliography}
+\end{document}

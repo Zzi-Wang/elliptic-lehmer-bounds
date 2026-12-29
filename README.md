@@ -1,10 +1,10 @@
 # Elliptic Lehmer bounds
 
-**Research drafts · 27 December 2026 · Independent review pending**
+**Research drafts · Updated 29 December 2026 · Independent review pending**
 
-These manuscripts study how the Galois group of a point field affects lower bounds for the Néron–Tate height. They also study relative heights over torsion fields and on powers of an elliptic curve. **The unrestricted elliptic Lehmer conjecture remains open in this work.**
+The elliptic papers study how the Galois group of a point field affects lower bounds for the Néron–Tate height. They also study relative heights over torsion fields and on powers of an elliptic curve. **The unrestricted elliptic Lehmer conjecture remains open in this work.**
 
-[Start with Paper I](papers/alternating-factors.pdf) · [Hypotheses and proof dependencies](REVIEW.md) · [All PDFs](papers/) · [LaTeX sources](tex/)
+[Effective Bogomolov drafts](#effective-bogomolov-bounds) · [Start with Paper I](papers/alternating-factors.pdf) · [Hypotheses and proof dependencies](REVIEW.md) · [All PDFs](papers/) · [LaTeX sources](tex/)
 
 ## Main manuscripts
 
@@ -48,6 +48,23 @@ $$
 
 The error factor still tends to zero. Paper III treats fixed powers of one non-CM elliptic curve over $\mathbb Q$. It uses the joint degree over $\mathbb Q(E_{\mathrm{tors}})$ for independent points and an obstruction index for subvarieties.
 
+## Effective Bogomolov bounds
+
+**29 December 2026 · Research drafts for independent review**
+
+These two papers study the essential minimum of a positive-dimensional subvariety $X$ of a polarized abelian variety $(A,L)$ over the algebraic numbers. Assume that $X$ is integral, proper in $A$, and contained in no translate of a proper abelian subvariety. Write $g=\dim A$ and $r=\dim X$. Both papers propose the estimate
+
+$$
+\mu_L(X)\ge C_{g,r}\left(\frac{\deg_L A}{\deg_L X}\right)^{1/(g-r)}.
+$$
+
+| Draft | Approach | Source |
+|---|---|---|
+| [B1 · Heat flow and a geometric obstruction bound on abelian varieties](papers/bogomolov-heat.pdf) | Optimizes over all proper subvarieties containing $X$. Appendix A gives a stronger dimension constant. | [TeX](tex/bogomolov-heat.tex) |
+| [B2 · A degree bound for the essential minimum on abelian varieties](papers/bogomolov-degree.pdf) | Uses multiplier ideals, conormal spaces and a change of polarization to obtain the degree estimate directly. | [TeX](tex/bogomolov-degree.tex) |
+
+The two arguments share an arithmetic intersection calculation. Neither gives a field-degree lower bound for a single point. See the [review guide](REVIEW.md#effective-bogomolov-bounds) for the common steps and separate checks.
+
 ## Supporting notes
 
 |   | Note | Role | Source |
@@ -61,7 +78,7 @@ The error factor still tends to zero. Paper III treats fixed powers of one non-C
 
 ## Building the papers
 
-The PDFs are already included. To rebuild them, use Python 3.10 or later and a TeX installation with pdfLaTeX. The [shared style](tex/elliptic.sty) uses the New TX fonts, `mathtools`, `amsthm`, `microtype`, `booktabs`, `enumitem`, `geometry`, `xcolor`, `hyperref`, `fancyhdr` and `lastpage`. No additional Python libraries are needed.
+The PDFs are already included. To rebuild them, use Python 3.10 or later and a TeX installation with pdfLaTeX. The [shared style](tex/elliptic.sty) uses the New TX fonts, `mathtools`, `amsthm`, `microtype`, `booktabs`, `enumitem`, `geometry`, `xcolor`, `hyperref`, `fancyhdr`, `mathrsfs` and `lastpage`. No additional Python libraries are needed.
 
 ```sh
 python scripts/build.py
