@@ -1,6 +1,6 @@
 # Verification records
 
-From the project root, run `lake build` to compile the full development and check all 5,712 local public theorem and lemma reports. The commands below provide additional checks on the ten entry points listed in [the root module](../EffectiveBogomolov.lean).
+From the root of the `elliptic-lehmer-bounds` repository, enter `EffectiveBogomolov/` and follow the [build instructions](../README.md#reproduce-the-build). The default `lake build` compiles the full development and checks all 5,712 local public theorem and lemma reports. The commands below provide additional checks on the ten entry points listed in [the root module](../EffectiveBogomolov.lean).
 
 ## Build environment
 
@@ -29,7 +29,7 @@ All ten targets use exactly `propext`, `Classical.choice` and `Quot.sound`. The 
 
 ## Reproduce the additional checks
 
-Run these commands from the repository root after `lake build`. The first two inspect the statements and replay the proofs using the Lean kernel supplied by the pinned toolchain.
+After `lake build`, stay in `elliptic-lehmer-bounds/EffectiveBogomolov/` for all commands below. The first two inspect the statements and replay the proofs using the Lean kernel supplied by the pinned toolchain.
 
 ```sh
 lake env lean -j1 -DwarningAsError=true Audit/Inspect.lean
