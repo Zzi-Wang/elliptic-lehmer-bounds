@@ -1,0 +1,358 @@
+class AlgebraicGeometry.IsAbelianVariety.{u} (k : Type u) [Field k]
+  (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧k)) [CategoryTheory.GrpObj A] : Prop
+number of parameters: 4
+parents:
+  AlgebraicGeometry.IsAbelianVariety.toIsProperVariety : AlgebraicGeometry.IsProperVariety k A.hom
+  AlgebraicGeometry.IsAbelianVariety.toGeometricallyIntegral : AlgebraicGeometry.GeometricallyIntegral A.hom
+fields:
+  AlgebraicGeometry.IsSeparated.isClosedImmersion_diagonal : AlgebraicGeometry.IsClosedImmersion
+      (CategoryTheory.Limits.pullback.diagonal A.hom) := by
+    infer_instance
+  AlgebraicGeometry.LocallyOfFiniteType.finiteType_appLE : ∀ {U : (AlgebraicGeometry.Spec ↧k).Opens},
+      AlgebraicGeometry.IsAffineOpen U →
+        ∀ {V : A.left.Opens},
+          AlgebraicGeometry.IsAffineOpen V →
+            ∀ (e : V ≤ (TopologicalSpace.Opens.map A.hom.base).obj U),
+              (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appLE A.hom U V e)).FiniteType
+  AlgebraicGeometry.QuasiCompact.isCompact_preimage : ∀ (U : Set ↥(AlgebraicGeometry.Spec ↧k)),
+      IsOpen U → IsCompact U → IsCompact (⇑A.hom ⁻¹' U)
+  AlgebraicGeometry.IsVariety.toIsIntegral : AlgebraicGeometry.IsIntegral A.left
+  AlgebraicGeometry.UniversallyClosed.universally_isClosedMap : (AlgebraicGeometry.topologically
+          @IsClosedMap).universally
+      A.hom
+  AlgebraicGeometry.GeometricallyIntegral.geometrically_isIntegral : AlgebraicGeometry.geometrically
+      AlgebraicGeometry.IsIntegral A.hom
+constructor:
+  AlgebraicGeometry.IsAbelianVariety.mk.{u} {k : Type u} [Field k] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧k)}
+    [CategoryTheory.GrpObj A] [toIsProperVariety : AlgebraicGeometry.IsProperVariety k A.hom]
+    [toGeometricallyIntegral : AlgebraicGeometry.GeometricallyIntegral A.hom] : AlgebraicGeometry.IsAbelianVariety k A
+field notation resolution order:
+  AlgebraicGeometry.IsAbelianVariety, AlgebraicGeometry.IsProperVariety, AlgebraicGeometry.GeometricallyIntegral, AlgebraicGeometry.IsVariety, AlgebraicGeometry.IsProper, AlgebraicGeometry.IsSeparated, AlgebraicGeometry.UniversallyClosed, AlgebraicGeometry.LocallyOfFiniteType, AlgebraicGeometry.QuasiCompact
+@[reducible] def SchemeBridge.Points.{u} : {K : Type u} →
+  [inst : Field K] → CategoryTheory.Over (AlgebraicGeometry.Spec ↧K) → Type u :=
+fun {K} [Field K] A =>
+  Additive (CategoryTheory.Over.mk (CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec ↧K)) ⟶ A)
+def SchemeBridge.asSection.{u} : {K : Type u} →
+  [inst : Field K] →
+    (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)) →
+      Points A ≃
+        { p //
+          CategoryTheory.CategoryStruct.comp p A.hom = CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec ↧K) } :=
+fun {K} [Field K] A =>
+  { toFun := fun p => ⟨CategoryTheory.Over.Hom.left (Additive.toMul p), ⋯⟩,
+    invFun := fun p => Additive.ofMul (CategoryTheory.Over.homMk ↑p ⋯), left_inv := ⋯, right_inv := ⋯ }
+def SchemeBridge.atPoint.{u} : {K : Type u} →
+  [inst : Field K] →
+    [IsAlgClosed K] →
+      (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)) →
+        [inst_2 : CategoryTheory.GrpObj A] → [AlgebraicGeometry.IsAbelianVariety K A] → Points A → ↥A.left :=
+fun {K} [Field K] [IsAlgClosed K] A [CategoryTheory.GrpObj A] [AlgebraicGeometry.IsAbelianVariety K A] p =>
+  ↑((closedEquiv A) p)
+def SchemeBridge.dim.{u} : AlgebraicGeometry.Scheme → ℕ :=
+fun X => (WithBot.unbotD 0 (topologicalKrullDim ↥X)).toNat
+def SchemeBridge.proper.{u} : {K : Type u} →
+  [inst : Field K] → (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)) → Subvar A.left → Prop :=
+fun {K} [Field K] A Z => ↑(↑Z).support ≠ Set.univ
+def SchemeBridge.containedIn.{u} : {K : Type u} →
+  [inst : Field K] → (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)) → Subvar A.left → Subvar A.left → Prop :=
+fun {K} [Field K] A X Z => (↑X).support ≤ (↑Z).support
+def Faltings.IsAmpleClass.{u} : {k : Type u} →
+  [inst : Field k] →
+    {X : AlgebraicGeometry.Scheme} →
+      (f : X ⟶ AlgebraicGeometry.Spec ↧k) →
+        [AlgebraicGeometry.IsProjectiveVariety k f] → TensorProduct ℤ X.picardGroup ℚ → Prop :=
+fun {k} [Field k] {X} f [AlgebraicGeometry.IsProjectiveVariety k f] c =>
+  ∃ e L, ∃ (x : Stacks.Ample.IsInvertibleModule X L), 1 ≤ e ∧ Faltings.IsAmple f L ∧ e • c = X.picardClass L x ⊗ₜ[ℤ] 1
+def Faltings.IsEvenClass.{u} : (k : Type u) →
+  [inst : Field k] →
+    (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧k)) →
+      [inst_1 : CategoryTheory.GrpObj A] →
+        [AlgebraicGeometry.IsAbelianVariety k A] → TensorProduct ℤ ℚ (Stacks.Picard.ofScheme A.left) → Prop :=
+fun k [Field k] A [CategoryTheory.GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A] c =>
+  (LinearMap.baseChange ℚ
+        (Stacks.Picard.schemePullbackClassHom (CategoryTheory.Over.Hom.left CategoryTheory.GrpObj.inv)).toIntLinearMap)
+      c =
+    c
+structure SchemeBridge.Polarization.{u} {K : Type u} [Field K] (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K))
+  [CategoryTheory.GrpObj A] : Type (u + 1)
+number of parameters: 4
+fields:
+  SchemeBridge.Polarization.bundle : A.left.Modules
+  SchemeBridge.Polarization.invertible : Stacks.SheafOfModules.IsInvertible A.left.presheaf ⋯ self.bundle
+  SchemeBridge.Polarization.ample : AlgebraicGeometry.Scheme.Modules.IsAmple A.left self.bundle
+  SchemeBridge.Polarization.symmetric : Stacks.SheafOfModules.pullbackPicardClass
+        (CategoryTheory.Over.Hom.left CategoryTheory.GrpObj.inv) self.bundle ⋯ =
+      A.left.picardClass self.bundle ⋯
+  SchemeBridge.Polarization.denominator : ℕ
+  SchemeBridge.Polarization.positive : 0 < self.denominator
+constructor:
+  SchemeBridge.Polarization.mk.{u} {K : Type u} [Field K] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)}
+    [CategoryTheory.GrpObj A] (bundle : A.left.Modules)
+    (invertible : Stacks.SheafOfModules.IsInvertible A.left.presheaf ⋯ bundle)
+    (ample : AlgebraicGeometry.Scheme.Modules.IsAmple A.left bundle)
+    (symmetric :
+      Stacks.SheafOfModules.pullbackPicardClass (CategoryTheory.Over.Hom.left CategoryTheory.GrpObj.inv) bundle
+          invertible =
+        A.left.picardClass bundle invertible)
+    (denominator : ℕ) (positive : 0 < denominator) : Polarization A
+def SchemeBridge.Subvar.{u} : AlgebraicGeometry.Scheme → Type (max 0 u) :=
+fun Y => { I // AlgebraicGeometry.IsIntegral I.subscheme }
+def SchemeBridge.schemeTransverse.{u} : {K : Type u} →
+  [inst : Field K] →
+    [IsAlgClosed K] →
+      (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)) →
+        [inst_2 : CategoryTheory.GrpObj A] → [AlgebraicGeometry.IsAbelianVariety K A] → Subvar A.left → Prop :=
+fun {K} [Field K] [IsAlgClosed K] A [CategoryTheory.GrpObj A] [AlgebraicGeometry.IsAbelianVariety K A] Z =>
+  Dense (atPoint A '' ↑(AddSubgroup.closure (pointsOn A Z - pointsOn A Z)))
+def SchemeBridge.Polarization.height.{u} : {K : Type u} →
+  [inst : Field K] →
+    {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)} →
+      [inst_1 : CategoryTheory.GrpObj A] →
+        [AlgebraicGeometry.IsAbelianVariety K A] →
+          [IsAlgClosed K] → Polarization A → [inst_4 : CharZero K] → [Algebra.IsAlgebraic ℚ K] → Points A → ℝ :=
+fun {K} [Field K] {A} [CategoryTheory.GrpObj A] [AlgebraicGeometry.IsAbelianVariety K A] [IsAlgClosed K] L [CharZero K]
+    [Algebra.IsAlgebraic ℚ K] p =>
+  ⋯.choose ((asSection A) p)
+def Faltings.IsNeronTateHeight.{u} : {k : Type u} →
+  [inst : Field k] →
+    [inst_1 : Algebra ℚ k] →
+      [Algebra.IsAlgebraic ℚ k] →
+        (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧k)) →
+          [inst_3 : CategoryTheory.GrpObj A] →
+            [AlgebraicGeometry.IsAbelianVariety k A] →
+              TensorProduct ℤ ℚ (Stacks.Picard.ofScheme A.left) →
+                ({ p //
+                      CategoryTheory.CategoryStruct.comp p A.hom =
+                        CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec ↧k) } →
+                    ℝ) →
+                  Prop :=
+fun {k} [Field k] [Algebra ℚ k] [Algebra.IsAlgebraic ℚ k] A [CategoryTheory.GrpObj A]
+    [AlgebraicGeometry.IsAbelianVariety k A] c f =>
+  (∃ h,
+      Faltings.IsHeightOfClass A.hom ((TensorProduct.comm ℤ ℚ A.left.picardGroup) c) h ∧
+        ∃ C,
+          ∀
+            (x :
+              { p //
+                CategoryTheory.CategoryStruct.comp p A.hom =
+                  CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec ↧k) }),
+            |f x - h x| ≤ C) ∧
+    ∃ b,
+      (∀ (x y : Additive (CategoryTheory.Over.mk (CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec ↧k)) ⟶ A)),
+          (b x) y = (b y) x) ∧
+        ∃ ℓ,
+          ∀
+            (p :
+              { p //
+                CategoryTheory.CategoryStruct.comp p A.hom =
+                  CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec ↧k) }),
+            f p =
+              (b (Additive.ofMul (CategoryTheory.Over.homMk ↑p ⋯))) (Additive.ofMul (CategoryTheory.Over.homMk ↑p ⋯)) /
+                  2 +
+                ℓ (Additive.ofMul (CategoryTheory.Over.homMk ↑p ⋯))
+def SchemeBridge.schemeMinimum.{u} : {K : Type u} →
+  [inst : Field K] →
+    [IsAlgClosed K] →
+      (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)) →
+        [inst_2 : CategoryTheory.GrpObj A] →
+          [AlgebraicGeometry.IsAbelianVariety K A] → Subvar A.left → (Points A → ℝ) → ℝ :=
+fun {K} [Field K] [IsAlgClosed K] A [CategoryTheory.GrpObj A] [AlgebraicGeometry.IsAbelianVariety K A] Z h =>
+  sInf {t | closure (underlyingMap A Z '' {x | h ↑x ≤ t}) = ↑(↑Z).support}
+def SchemeBridge.Polarization.volume.{u} : {K : Type u} →
+  [inst : Field K] →
+    {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)} →
+      [inst_1 : CategoryTheory.GrpObj A] → [AlgebraicGeometry.IsAbelianVariety K A] → Polarization A → ℝ :=
+fun {K} [Field K] {A} [CategoryTheory.GrpObj A] [AlgebraicGeometry.IsAbelianVariety K A] L =>
+  L.degreeAt (CategoryTheory.CategoryStruct.id A.left) (dim A.left) ⋯
+def SchemeBridge.Polarization.degree.{u} : {K : Type u} →
+  [inst : Field K] →
+    {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)} →
+      [inst_1 : CategoryTheory.GrpObj A] →
+        [AlgebraicGeometry.IsAbelianVariety K A] → Polarization A → Subvar A.left → ℝ :=
+fun {K} [Field K] {A} [CategoryTheory.GrpObj A] [AlgebraicGeometry.IsAbelianVariety K A] L Z =>
+  L.degreeAt (↑Z).subschemeι (dim (↑Z).subscheme) ⋯
+def SchemeBridge.Polarization.degreeAt.{u} : {K : Type u} →
+  [inst : Field K] →
+    {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)} →
+      [inst_1 : CategoryTheory.GrpObj A] →
+        [AlgebraicGeometry.IsAbelianVariety K A] →
+          Polarization A →
+            {X : AlgebraicGeometry.Scheme} →
+              (i : X ⟶ A.left) → [AlgebraicGeometry.IsClosedImmersion i] → (d : ℕ) → topologicalKrullDim ↥X = ↑d → ℝ :=
+fun {K} [Field K] {A} [CategoryTheory.GrpObj A] [AlgebraicGeometry.IsAbelianVariety K A] L {X} i
+    [AlgebraicGeometry.IsClosedImmersion i] d hd =>
+  ↑(AlgebraicGeometry.degreeWithRespectTo K A.hom i d hd L.bundle ⋯) / ↑L.denominator ^ d
+def SchemeBridge.Polarization.obstructionRatio.{u} : {K : Type u} →
+  [inst : Field K] →
+    {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)} →
+      [inst_1 : CategoryTheory.GrpObj A] →
+        [AlgebraicGeometry.IsAbelianVariety K A] → Polarization A → Subvar A.left → ℝ :=
+fun {K} [Field K] {A} [CategoryTheory.GrpObj A] [AlgebraicGeometry.IsAbelianVariety K A] L Z =>
+  Bogomolov.ratio L.volume (L.degree Z) (dim A.left - dim (↑Z).subscheme)
+def SchemeBridge.Obstructions.{u} : {K : Type u} →
+  [inst : Field K] → (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)) → Subvar A.left → Type (max 0 u) :=
+fun {K} [Field K] A X => { Y // containedIn A X Y ∧ proper A Y }
+def SchemeBridge.Polarization.obstruction.{u} : {K : Type u} →
+  [inst : Field K] →
+    {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)} →
+      [inst_1 : CategoryTheory.GrpObj A] →
+        [AlgebraicGeometry.IsAbelianVariety K A] → Polarization A → Subvar A.left → ℝ :=
+fun {K} [Field K] {A} [CategoryTheory.GrpObj A] [AlgebraicGeometry.IsAbelianVariety K A] L X =>
+  ⨅ Z, L.obstructionRatio ↑Z
+def Bogomolov.ratio : ℝ → ℝ → ℕ → ℝ :=
+fun V d a => (d / V) ^ (↑a)⁻¹
+def Bogomolov.baseConstant : ℝ → ℝ :=
+fun g => 1 / (576 * Real.pi * 512 ^ 4 * g ^ 23)
+def SchemeBridge.PaperVBound.{u} : {K : Type u} →
+  [inst : Field K] →
+    [IsAlgClosed K] →
+      (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)) →
+        [inst_2 : CategoryTheory.GrpObj A] →
+          [AlgebraicGeometry.IsAbelianVariety K A] →
+            [inst_4 : CharZero K] → [Algebra.IsAlgebraic ℚ K] → Polarization A → Subvar A.left → Prop :=
+fun {K} [Field K] [IsAlgClosed K] A [CategoryTheory.GrpObj A] [AlgebraicGeometry.IsAbelianVariety K A] [CharZero K]
+    [Algebra.IsAlgebraic ℚ K] L X =>
+  Bogomolov.baseConstant ↑(dim A.left) / L.obstruction X ≤ L.minimum X
+def SchemeBridge.PaperVDegreeBound.{u} : {K : Type u} →
+  [inst : Field K] →
+    [IsAlgClosed K] →
+      (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)) →
+        [inst_2 : CategoryTheory.GrpObj A] →
+          [AlgebraicGeometry.IsAbelianVariety K A] →
+            [inst_4 : CharZero K] → [Algebra.IsAlgebraic ℚ K] → Polarization A → Subvar A.left → Prop :=
+fun {K} [Field K] [IsAlgClosed K] A [CategoryTheory.GrpObj A] [AlgebraicGeometry.IsAbelianVariety K A] [CharZero K]
+    [Algebra.IsAlgebraic ℚ K] L X =>
+  Bogomolov.baseConstant ↑(dim A.left) * (L.volume / L.degree X) ^ (↑(dim A.left - dim (↑X).subscheme))⁻¹ ≤ L.minimum X
+def SchemeBridge.PaperV.{u} : {K : Type u} →
+  [inst : Field K] →
+    [IsAlgClosed K] →
+      (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)) →
+        [inst_2 : CategoryTheory.GrpObj A] →
+          [AlgebraicGeometry.IsAbelianVariety K A] → [inst_4 : CharZero K] → [Algebra.IsAlgebraic ℚ K] → Prop :=
+fun {K} [Field K] [IsAlgClosed K] A [CategoryTheory.GrpObj A] [AlgebraicGeometry.IsAbelianVariety K A] [CharZero K]
+    [Algebra.IsAlgebraic ℚ K] =>
+  ∀ (L : Polarization A) (X : Subvar A.left),
+    proper A X → 0 < dim (↑X).subscheme → schemeTransverse A X → PaperVBound A L X
+def Bogomolov.EffectiveBogomolov.{u_1, u_2, u_3} : {F : Type u_1} →
+  {A : Type u_2} →
+    {I : Type u_3} →
+      [inst : Field F] →
+        [AddCommGroup A] → [Fintype I] → [inst_3 : CharZero F] → [Algebra.IsAlgebraic ℚ F] → (A → I → F) → Prop :=
+fun {F} {A} {I} [Field F] [AddCommGroup A] [Fintype I] [CharZero F] [Algebra.IsAlgebraic ℚ F] P =>
+  ∀ (x : Bogomolov.PolarizedModel P) (m : ℕ),
+    0 < m →
+      ∀ (S : Set A),
+        Bogomolov.IntegralProper P S →
+          0 < Bogomolov.dimension P S → Bogomolov.transverse P S → Bogomolov.ObstructionBound P m S
+@polarization_rational_iff : ∀ {K : Type u_1} [inst : Field K] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)}
+  [inst_1 : CategoryTheory.GrpObj A] [inst_2 : AlgebraicGeometry.IsAbelianVariety K A]
+  [inst_3 : AlgebraicGeometry.IsProjectiveVariety K A.hom] (c : TensorProduct ℤ ℚ (Stacks.Picard.ofScheme A.left)),
+  (∃ L, L.rational = c) ↔
+    Faltings.IsAmpleClass A.hom ((TensorProduct.comm ℤ ℚ A.left.picardGroup) c) ∧ Faltings.IsEvenClass K A c
+@Polarization.height_congr : ∀ {K : Type u_1} [inst : Field K] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)}
+  [inst_1 : CategoryTheory.GrpObj A] [inst_2 : AlgebraicGeometry.IsAbelianVariety K A] {L M : Polarization A}
+  [inst_3 : IsAlgClosed K] [inst_4 : CharZero K] [inst_5 : Algebra.IsAlgebraic ℚ K],
+  L.rational = M.rational → L.height = M.height
+@Polarization.degree_congr : ∀ {K : Type u_1} [inst : Field K] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)}
+  [inst_1 : CategoryTheory.GrpObj A] [inst_2 : AlgebraicGeometry.IsAbelianVariety K A] {L M : Polarization A}
+  [IsAlgClosed K], L.rational = M.rational → L.degree = M.degree
+@covariance_unconditional : ∀ {A : Type u_1} {I : Type u_2} {F : Type u_3} [inst : AddCommGroup A] [inst_1 : Fintype I]
+  [inst_2 : DecidableEq I] [inst_3 : Field F] [inst_4 : IsAlgClosed F] [inst_5 : CharZero F]
+  [inst_6 : Algebra.IsAlgebraic ℚ F] {P : A → I → F} {K : IntermediateField ℚ F} {m : ℕ} [inst_7 : NumberField ↥K]
+  {S : Set A} {r : ℕ} [NumberField.IsTotallyComplex ↥K] (D : Bogomolov.ProjectiveMetricModel P K m)
+  (H : Bogomolov.PolarizedModel P) (hs : Bogomolov.IntegralProper P S) (w : NumberField.InfinitePlace ↥K),
+  Bogomolov.ActionField H K →
+    Bogomolov.ConeOver (fun x => P ↑x) K →
+      Bogomolov.dimension P S = 1 + r →
+        Bogomolov.transverse P S →
+          ∀ {μ : ℝ},
+            μ ∈ Bogomolov.thresholds P 1 S →
+              Bogomolov.PlaceCovariance (D.sample H hs) Bogomolov.archWeight (meanSpectrum D H hs w)
+                (↑(Bogomolov.ambientDim P)) (↑(Bogomolov.dimension P S)) μ
+@Polarization.height_spec : ∀ {K : Type u_1} [inst : Field K] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)}
+  [inst_1 : CategoryTheory.GrpObj A] [inst_2 : AlgebraicGeometry.IsAbelianVariety K A] [inst_3 : IsAlgClosed K]
+  (L : Polarization A) [inst_4 : CharZero K] [inst_5 : Algebra.IsAlgebraic ℚ K],
+  Faltings.IsNeronTateHeight A L.rational (L.height ∘ ⇑(asSection A).symm)
+@Polarization.obstruction_attained : ∀ {K : Type u_1} [inst : Field K] [IsAlgClosed K] [inst_2 : CharZero K]
+  [Algebra.IsAlgebraic ℚ K] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)} [inst_4 : CategoryTheory.GrpObj A]
+  [inst_5 : AlgebraicGeometry.IsAbelianVariety K A] (L : Polarization A) (X : Subvar A.left),
+  proper A X → ∃ Z, L.obstruction X = L.obstructionRatio ↑Z
+@effective_bogomolov : ∀ {K : Type u_1} [inst : Field K] [inst_1 : IsAlgClosed K] [inst_2 : CharZero K]
+  [inst_3 : Algebra.IsAlgebraic ℚ K] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)}
+  [inst_4 : CategoryTheory.GrpObj A] [inst_5 : AlgebraicGeometry.IsAbelianVariety K A] (L : Polarization A)
+  (X : Subvar A.left),
+  proper A X → 0 < dim (↑X).subscheme → schemeTransverse A X → PaperVBound A L X ∧ PaperVDegreeBound A L X
+@paperV : ∀ {K : Type u_1} [inst : Field K] [inst_1 : IsAlgClosed K] [inst_2 : CharZero K]
+  [inst_3 : Algebra.IsAlgebraic ℚ K] (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K))
+  [inst_4 : CategoryTheory.GrpObj A] [inst_5 : AlgebraicGeometry.IsAbelianVariety K A], PaperV A
+@paperV_explicit : ∀ {K : Type u_1} [inst : Field K] [inst_1 : IsAlgClosed K] [inst_2 : CharZero K]
+  [inst_3 : Algebra.IsAlgebraic ℚ K] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)}
+  [inst_4 : CategoryTheory.GrpObj A] [inst_5 : AlgebraicGeometry.IsAbelianVariety K A] (L : Polarization A)
+  (X : Subvar A.left),
+  proper A X →
+    0 < dim (↑X).subscheme →
+      schemeTransverse A X →
+        have g := ↑(dim A.left);
+        have c := 1 / (576 * Real.pi * 512 ^ 4 * g ^ 23);
+        c / L.obstruction X ≤ schemeMinimum A X L.height ∧
+          c * (L.volume / L.degree X) ^ (↑(dim A.left - dim (↑X).subscheme))⁻¹ ≤ schemeMinimum A X L.height
+paperV_Qbar : ∀ (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧(AlgebraicClosure ℚ)))
+  [inst : CategoryTheory.GrpObj A] [inst_1 : AlgebraicGeometry.IsAbelianVariety (AlgebraicClosure ℚ) A], PaperV A
+'Bogomolov.geo_select_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bogomolov.geo_select_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchemeBridge.orbitCutMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchemeBridge.squareCutMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchemeBridge.covariance_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchemeBridge.effective_bogomolov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchemeBridge.paperV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchemeBridge.paperV_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchemeBridge.paperV_Qbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@effective_projective : ∀ {F : Type u_1} {A : Type u_2} {I : Type u_3} [inst : Field F] [IsAlgClosed F]
+  [inst_2 : CharZero F] [inst_3 : Algebra.IsAlgebraic ℚ F] [inst_4 : AddCommGroup A] [inst_5 : Fintype I]
+  (P : A → I → F), Bogomolov.EffectiveBogomolov P
+@paperV_rational : ∀ {K : Type u_1} [inst : Field K] [inst_1 : IsAlgClosed K] [inst_2 : CharZero K]
+  [inst_3 : Algebra.IsAlgebraic ℚ K] (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K))
+  [inst_4 : CategoryTheory.GrpObj A] [inst_5 : AlgebraicGeometry.IsAbelianVariety K A],
+  have x := ⋯;
+  ∀ (c : TensorProduct ℤ ℚ (Stacks.Picard.ofScheme A.left)),
+    Faltings.IsAmpleClass A.hom ((TensorProduct.comm ℤ ℚ A.left.picardGroup) c) →
+      Faltings.IsEvenClass K A c →
+        ∃ L,
+          L.rational = c ∧
+            ∀ (X : Subvar A.left),
+              proper A X → 0 < dim (↑X).subscheme → schemeTransverse A X → PaperVBound A L X ∧ PaperVDegreeBound A L X
+@Polarization.minimum_isGLB : ∀ {K : Type u_1} [inst : Field K] [inst_1 : IsAlgClosed K] [inst_2 : CharZero K]
+  [inst_3 : Algebra.IsAlgebraic ℚ K] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)}
+  [inst_4 : CategoryTheory.GrpObj A] [inst_5 : AlgebraicGeometry.IsAbelianVariety K A] (L : Polarization A)
+  (X : Subvar A.left),
+  proper A X → IsGLB {a | closure (underlyingMap A X '' {x | L.height ↑x ≤ a}) = ↑(↑X).support} (L.minimum X)
+@Polarization.obstruction_isLeast : ∀ {K : Type u_1} [inst : Field K] [IsAlgClosed K] [inst_2 : CharZero K]
+  [Algebra.IsAlgebraic ℚ K] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)} [inst_4 : CategoryTheory.GrpObj A]
+  [inst_5 : AlgebraicGeometry.IsAbelianVariety K A] (L : Polarization A) (X : Subvar A.left),
+  proper A X → IsLeast (Set.range fun Z => L.obstructionRatio ↑Z) (L.obstruction X)
+@paperV_dense_threshold : ∀ {K : Type u_1} [inst : Field K] [inst_1 : IsAlgClosed K] [inst_2 : CharZero K]
+  [inst_3 : Algebra.IsAlgebraic ℚ K] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)}
+  [inst_4 : CategoryTheory.GrpObj A] [inst_5 : AlgebraicGeometry.IsAbelianVariety K A] (L : Polarization A)
+  (X : Subvar A.left),
+  proper A X →
+    0 < dim (↑X).subscheme →
+      schemeTransverse A X →
+        ∀ {a : ℝ},
+          closure (underlyingMap A X '' {x | L.height ↑x ≤ a}) = ↑(↑X).support →
+            Bogomolov.baseConstant ↑(dim A.left) / L.obstruction X ≤ a
+@paperV_height : ∀ {K : Type u_1} [inst : Field K] [inst_1 : IsAlgClosed K] [inst_2 : CharZero K]
+  [inst_3 : Algebra.IsAlgebraic ℚ K] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)}
+  [inst_4 : CategoryTheory.GrpObj A] [inst_5 : AlgebraicGeometry.IsAbelianVariety K A] (L : Polarization A)
+  (X : Subvar A.left),
+  proper A X →
+    0 < dim (↑X).subscheme →
+      schemeTransverse A X →
+        ∀ (f : Points A → ℝ),
+          Faltings.IsNeronTateHeight A L.rational (f ∘ ⇑(asSection A).symm) →
+            Bogomolov.baseConstant ↑(dim A.left) / L.obstruction X ≤ schemeMinimum A X f
+'SchemeBridge.effective_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchemeBridge.paperV_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchemeBridge.Polarization.minimum_isGLB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchemeBridge.Polarization.obstruction_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchemeBridge.paperV_dense_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchemeBridge.paperV_height' depends on axioms: [propext, Classical.choice, Quot.sound]

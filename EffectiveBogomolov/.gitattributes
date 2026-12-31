@@ -1,0 +1,4 @@
+# Preserve the exact bytes recorded in FILES.sha256 on every checkout.
+* -text !eol
+Dependencies/Stacks/** linguist-vendored
+Dependencies/Mordell/** linguist-vendored

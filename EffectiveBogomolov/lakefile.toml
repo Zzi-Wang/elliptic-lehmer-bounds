@@ -1,0 +1,53 @@
+name = "EffectiveBogomolov"
+version = "1.0.0"
+defaultTargets = ["EffectiveBogomolov"]
+# The local proofs use conventional imports alongside module-based upstream libraries.
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "StacksCore"
+srcDir = "Dependencies/Stacks"
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+leanOptions.maxSynthPendingDepth = 3
+leanOptions.maxHeartbeats = 2000000
+moreLeanArgs = ["-j1", "-DElab.async=false"]
+
+[[lean_lib]]
+name = "StacksFrontier"
+srcDir = "Dependencies/Stacks"
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+leanOptions.maxSynthPendingDepth = 3
+leanOptions.maxHeartbeats = 2000000
+moreLeanArgs = ["-j1", "-DElab.async=false"]
+
+[[lean_lib]]
+name = "Mordell"
+srcDir = "Dependencies/Mordell"
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+leanOptions.maxSynthPendingDepth = 3
+leanOptions.maxHeartbeats = 2000000
+moreLeanArgs = ["-j1", "-DElab.async=false"]
+
+[[lean_lib]]
+name = "Bogomolov"
+leanOptions.warningAsError = true
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "SchemeBridge"
+leanOptions.warningAsError = true
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "EffectiveBogomolov"
+leanOptions.warningAsError = true
+moreLeanArgs = ["-j1"]
+

@@ -1,0 +1,10 @@
+/.lake/
+/PaperV.jsonl
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.ir.sig
+
+# Keep the published audit records under the parent repository's log policy.
+!/Audit/*.log

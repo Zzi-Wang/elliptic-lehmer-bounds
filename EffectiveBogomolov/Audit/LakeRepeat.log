@@ -1,0 +1,699 @@
+⚠ [23271/23357] Replayed Mordell.Algebra.BiprojectiveNormality
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:70:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.castE_apply`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:72:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.castE_injective`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:83:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.emb_coeff_of_notMem`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:97:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.mon_add`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:100:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.mon_zero`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:108:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.coeff_mon_mul`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:118:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.emb_monomial`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:149:74: `Finsupp.coe_finsetSum` has been deprecated: Use `FunLike.coe_sum` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_8} {α : Type u_9} {ι : Type u_10} {β : α → Type u_11} [inst : DFunLike F α β]
+    [inst_1 : (a : α) → AddCommMonoid (β a)] [inst_2 : AddCommMonoid F] [IsZeroApply F] [IsAddApply F] (s : Finset ι)
+    (f : ι → F), ⇑(∑ i ∈ s, f i) = ∑ i ∈ s, ⇑(f i)
+instead of
+  ∀ {α : Type u_1} {ι : Type u_2} {N : Type u_10} [inst : AddCommMonoid N] (S : Finset ι) (f : ι → α →₀ N),
+    ⇑(∑ i ∈ S, f i) = ∑ i ∈ S, ⇑(f i)
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_finsetSum` to `FunLike.coe_sum x`).
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:165:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.degG_apply`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:167:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.degG_fst`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:170:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.degG_snd`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:182:62: `Finsupp.coe_add` has been deprecated: Use `FunLike.coe_add` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_2} {α : Type u_4} {β : α → Type u_5} [inst : DFunLike F α β] [inst_1 : Add F]
+    [inst_2 : (a : α) → Add (β a)] [IsAddApply F] (f g : F), ⇑(f + g) = ⇑f + ⇑g
+instead of
+  ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (f g : ι →₀ M), ⇑(f + g) = ⇑f + ⇑g
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coe_add` to `FunLike.coe_add x`).
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:190:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.mul_mem_homL`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:205:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:201:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.mon_mem_homL`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:255:39: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:263:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:264:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:266:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:267:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:297:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:298:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:300:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:301:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:307:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:309:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:312:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:314:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:322:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:365:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.expo_nonneg`:
+  [LinearOrder V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:371:47: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:373:47: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:383:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.expo_empty`:
+  [LinearOrder V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:500:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.exists_nonneg_chart`:
+  [Fintype V]
+  [LinearOrder V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [LinearOrder V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:526:3: `Finsupp.applyAddHom` has been deprecated: Use `FunLike.evalAddMonoidHom` instead
+
+Note: The updated constant has a different type:
+  (F : Type u_1) →
+    {α : Type u_2} →
+      {β : α → Type u_3} →
+        [inst : DFunLike F α β] →
+          [inst_1 : AddZero F] →
+            [inst_2 : (a : α) → AddZeroClass (β a)] → [IsZeroApply F] → [IsAddApply F] → (x : α) → F →+ β x
+instead of
+  {ι : Type u_1} → {M : Type u_3} → [inst : AddZeroClass M] → ι → (ι →₀ M) →+ M
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.applyAddHom` to `FunLike.evalAddMonoidHom x`).
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:529:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.evC_apply`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:532:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.dif_zero'`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:607:32: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:625:32: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:669:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:680:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:681:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:695:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:735:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:737:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:800:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.phiL_apply`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:804:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.phiL_emb`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:810:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.phiL_mon_mul`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:894:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.homog_comap`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:1076:75: `Finsupp.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
+    {inst_1 : (a : α) → Zero (β a)} {inst_2 : Zero F} [self : IsZeroApply F] (x : α), 0 x = 0
+instead of
+  ∀ {α : Type u_1} {M : Type u_4} [inst : Zero M] {a : α}, 0 a = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+warning: Dependencies/Mordell/Mordell/Algebra/BiprojectiveNormality.lean:1135:8: automatically included section variable(s) unused in theorem `_private.Mordell.Algebra.BiprojectiveNormality.0.Faltings.degG_expo_singleton`:
+  [LinearOrder V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [24317/24423] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.SheafFlatCover
+warning: Dependencies/Stacks/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/SheafFlatCover.lean:437:21: Overlapping instance parameters in `moduleSheafification`:
+
+⚠️ There are 2 `[J.HasSheafCompose (forget₂ CommRingCat RingCat)]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: Dependencies/Stacks/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/SheafFlatCover.lean:450:21: Overlapping instance parameters in `ringSheafCompare`:
+
+⚠️ There are 2 `[J.HasSheafCompose (forget₂ CommRingCat RingCat)]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: Dependencies/Stacks/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/SheafFlatCover.lean:474:21: Overlapping instance parameters in `tensorRightOf`:
+
+⚠️ There are 2 `[J.HasSheafCompose (forget₂ CommRingCat RingCat)]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: Dependencies/Stacks/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/SheafFlatCover.lean:581:21: Overlapping instance parameters in `sheafFreeCover`:
+
+⚠️ There are 2 `[J.HasSheafCompose (forget₂ CommRingCat RingCat)]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: Dependencies/Stacks/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/SheafFlatCover.lean:681:18: Overlapping instance parameters in `tensorRightComplex`:
+
+⚠️ There are 2 `[J.HasSheafCompose (forget₂ CommRingCat RingCat)]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+⚠ [26973/27029] Replayed Mordell.Height.Weil.PointField
+warning: Dependencies/Mordell/Mordell/Height/Weil/PointField.lean:90:41: `Projectivization.rep_nonzero` has been deprecated: Use `Projectivization.rep_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  r̵e̵p̵_̵n̵o̵n̵z̵e̵r̵o̵r̲e̲p̲_̲n̲e̲_̲z̲e̲r̲o̲
+warning: Dependencies/Mordell/Mordell/Height/Weil/PointField.lean:95:53: `Projectivization.rep_nonzero` has been deprecated: Use `Projectivization.rep_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  r̵e̵p̵_̵n̵o̵n̵z̵e̵r̵o̵r̲e̲p̲_̲n̲e̲_̲z̲e̲r̲o̲
+⚠ [26993/27043] Replayed Mordell.Height.Weil.LocalHeight
+warning: Dependencies/Mordell/Mordell/Height/Weil/LocalHeight.lean:204:16: This simp argument is unused:
+  Real.zero_rpow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj, Module.finrank_pos.ne', InfinitePlace.mult_ne_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dependencies/Mordell/Mordell/Height/Weil/LocalHeight.lean:204:32: This simp argument is unused:
+  Module.finrank_pos.ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj, Real.zero_rpow, InfinitePlace.mult_ne_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Dependencies/Mordell/Mordell/Height/Weil/LocalHeight.lean:204:56: This simp argument is unused:
+  InfinitePlace.mult_ne_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj, Real.zero_rpow, Module.finrank_pos.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [26995/27043] Replayed Mordell.Height.Weil.Basic
+warning: Dependencies/Mordell/Mordell/Height/Weil/Basic.lean:53:43: `Projectivization.rep_nonzero` has been deprecated: Use `Projectivization.rep_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  r̵e̵p̵_̵n̵o̵n̵z̵e̵r̵o̵r̲e̲p̲_̲n̲e̲_̲z̲e̲r̲o̲
+⚠ [27003/27043] Replayed Mordell.AlgebraicGeometry.ProjectiveSpace.Segre.Basic
+warning: Dependencies/Mordell/Mordell/AlgebraicGeometry/ProjectiveSpace/Segre/Basic.lean:82:43: `Projectivization.rep_nonzero` has been deprecated: Use `Projectivization.rep_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  r̵e̵p̵_̵n̵o̵n̵z̵e̵r̵o̵r̲e̲p̲_̲n̲e̲_̲z̲e̲r̲o̲
+warning: Dependencies/Mordell/Mordell/AlgebraicGeometry/ProjectiveSpace/Segre/Basic.lean:83:43: `Projectivization.rep_nonzero` has been deprecated: Use `Projectivization.rep_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  r̵e̵p̵_̵n̵o̵n̵z̵e̵r̵o̵r̲e̲p̲_̲n̲e̲_̲z̲e̲r̲o̲
+warning: Dependencies/Mordell/Mordell/AlgebraicGeometry/ProjectiveSpace/Segre/Basic.lean:94:59: `Projectivization.rep_nonzero` has been deprecated: Use `Projectivization.rep_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  Projectivization.rep_no̵n̵e̲_̲zero
+warning: Dependencies/Mordell/Mordell/AlgebraicGeometry/ProjectiveSpace/Segre/Basic.lean:96:59: `Projectivization.rep_nonzero` has been deprecated: Use `Projectivization.rep_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  Projectivization.rep_no̵n̵e̲_̲zero
+⚠ [27083/27183] Replayed Mordell.BombieriVojta.Representative.BasicSystem
+warning: Dependencies/Mordell/Mordell/BombieriVojta/Representative/BasicSystem.lean:629:31: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Dependencies/Mordell/Mordell/BombieriVojta/Representative/BasicSystem.lean:630:18: Variable name `hPclosed` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hPclosed
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Dependencies/Mordell/Mordell/BombieriVojta/Representative/BasicSystem.lean:631:5: Variable name `hP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Dependencies/Mordell/Mordell/BombieriVojta/Representative/BasicSystem.lean:632:14: Variable name `hsB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Dependencies/Mordell/Mordell/BombieriVojta/Representative/BasicSystem.lean:632:37: Variable name `hN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Dependencies/Mordell/Mordell/BombieriVojta/Representative/BasicSystem.lean:632:74: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Dependencies/Mordell/Mordell/BombieriVojta/Representative/BasicSystem.lean:637:5: Variable name `hφB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hφB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Dependencies/Mordell/Mordell/BombieriVojta/Representative/BasicSystem.lean:640:31: Variable name `hd₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Dependencies/Mordell/Mordell/BombieriVojta/Representative/BasicSystem.lean:640:46: Variable name `hd₂` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd₂
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Dependencies/Mordell/Mordell/BombieriVojta/Representative/BasicSystem.lean:640:61: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Dependencies/Mordell/Mordell/BombieriVojta/Representative/BasicSystem.lean:641:5: Variable name `hδd₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδd₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Dependencies/Mordell/Mordell/BombieriVojta/Representative/BasicSystem.lean:641:35: Variable name `hδd₂` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδd₂
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Dependencies/Mordell/Mordell/BombieriVojta/Representative/BasicSystem.lean:642:5: Variable name `hδ₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδ₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [27107/27183] Replayed Mordell.AlgebraicGeometry.ProjectiveSpace.Segre.Pullback
+warning: Dependencies/Mordell/Mordell/AlgebraicGeometry/ProjectiveSpace/Segre/Pullback.lean:123:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [27123/27203] Replayed Mordell.NumberField.Place.LocalDegreeSum
+warning: Dependencies/Mordell/Mordell/NumberField/Place/LocalDegreeSum.lean:379:6: `Ideal.FinrankQuotientMap.linearIndependent_of_nontrivial` has been deprecated: Use results of RingTheory.RamificationInertia.Basic
+warning: Dependencies/Mordell/Mordell/NumberField/Place/LocalDegreeSum.lean:385:53: `Ideal.finrank_quotient_map` has been deprecated: Use results of RingTheory.RamificationInertia.Basic
+⚠ [27145/27235] Replayed Mordell.NumberField.NormalizedAbv.Integer
+warning: Dependencies/Mordell/Mordell/NumberField/NormalizedAbv/Integer.lean:38:33: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Dependencies/Mordell/Mordell/NumberField/NormalizedAbv/Integer.lean:141:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [27171/27243] Replayed Mordell.Height.Weil.Representative
+warning: Dependencies/Mordell/Mordell/Height/Weil/Representative.lean:46:64: `Projectivization.rep_nonzero` has been deprecated: Use `Projectivization.rep_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  r̵e̵p̵_̵n̵o̵n̵z̵e̵r̵o̵r̲e̲p̲_̲n̲e̲_̲z̲e̲r̲o̲
+warning: Dependencies/Mordell/Mordell/Height/Weil/Representative.lean:76:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [27175/27243] Replayed StacksFrontier.AlgebraicGeometry.AmpleDegreeCriterion.Basic
+warning: Dependencies/Stacks/StacksFrontier/AlgebraicGeometry/AmpleDegreeCriterion/Basic.lean:118:15: Overlapping instance parameters in `exists_sections_mem_isAffineOpen_nonvanishingOpen`:
+
+⚠️ `[SheafOfModules.IsInvertible X.toRingedSpace.presheaf ⋯
+   P]` and `[IsInvertible X.toRingedSpace.presheaf ⋯ P]` each imply `[IsInvertible X.toRingedSpace.presheaf ⋯ P]`.
+💡️ Of these, `[SheafOfModules.IsInvertible X.toRingedSpace.presheaf ⋯
+   P]` and `[IsInvertible X.toRingedSpace.presheaf ⋯ P]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+⚠ [27207/27269] Replayed Mordell.Height.Weil.Segre
+warning: Dependencies/Mordell/Mordell/Height/Weil/Segre.lean:79:52: `Projectivization.rep_nonzero` has been deprecated: Use `Projectivization.rep_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  r̵e̵p̵_̵n̵o̵n̵z̵e̵r̵o̵r̲e̲p̲_̲n̲e̲_̲z̲e̲r̲o̲
+warning: Dependencies/Mordell/Mordell/Height/Weil/Segre.lean:80:50: `Projectivization.rep_nonzero` has been deprecated: Use `Projectivization.rep_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  r̵e̵p̵_̵n̵o̵n̵z̵e̵r̵o̵r̲e̲p̲_̲n̲e̲_̲z̲e̲r̲o̲
+warning: Dependencies/Mordell/Mordell/Height/Weil/Segre.lean:82:32: `Projectivization.rep_nonzero` has been deprecated: Use `Projectivization.rep_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  r̵e̵p̵_̵n̵o̵n̵z̵e̵r̵o̵r̲e̲p̲_̲n̲e̲_̲z̲e̲r̲o̲
+warning: Dependencies/Mordell/Mordell/Height/Weil/Segre.lean:82:46: `Projectivization.rep_nonzero` has been deprecated: Use `Projectivization.rep_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  r̵e̵p̵_̵n̵o̵n̵z̵e̵r̵o̵r̲e̲p̲_̲n̲e̲_̲z̲e̲r̲o̲
+warning: Dependencies/Mordell/Mordell/Height/Weil/Segre.lean:84:47: `Projectivization.rep_nonzero` has been deprecated: Use `Projectivization.rep_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  r̵e̵p̵_̵n̵o̵n̵z̵e̵r̵o̵r̲e̲p̲_̲n̲e̲_̲z̲e̲r̲o̲
+warning: Dependencies/Mordell/Mordell/Height/Weil/Segre.lean:85:30: `Projectivization.rep_nonzero` has been deprecated: Use `Projectivization.rep_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  r̵e̵p̵_̵n̵o̵n̵z̵e̵r̵o̵r̲e̲p̲_̲n̲e̲_̲z̲e̲r̲o̲
+warning: Dependencies/Mordell/Mordell/Height/Weil/Segre.lean:99:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [27211/27269] Replayed Mordell.Height.Weil.LinearMapLower
+warning: Dependencies/Mordell/Mordell/Height/Weil/LinearMapLower.lean:146:15: Variable name `hN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Dependencies/Mordell/Mordell/Height/Weil/LinearMapLower.lean:261:8: `finsum_le_finsum'` has been deprecated: Use `finsum_le_finsum` instead
+
+Hint: Replace the deprecated name:
+  finsum_le_finsum'̵
+⚠ [27287/27349] Replayed Mordell.AlgebraicGeometry.ProjectiveSpace.KPointCoordinates
+warning: Dependencies/Mordell/Mordell/AlgebraicGeometry/ProjectiveSpace/KPointCoordinates.lean:44:2: `@[expose]` has no effect; this declaration would be exposed by default
+⚠ [27485/27585] Replayed StacksFrontier.AlgebraicGeometry.ProjAmple.Basic
+warning: Dependencies/Stacks/StacksFrontier/AlgebraicGeometry/ProjAmple/Basic.lean:125:15: Overlapping instance parameters in `isAmple_of_forall_exists_affine_nonvanishingOpen`:
+
+⚠️ `[SheafOfModules.IsInvertible X.toRingedSpace.presheaf ⋯
+   L]` and `[Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf ⋯
+   L]` each imply `[Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf ⋯ L]`.
+💡️ Of these, `[SheafOfModules.IsInvertible X.toRingedSpace.presheaf ⋯
+   L]` and `[Stacks.SheafOfModules.IsInvertible X.toRingedSpace.presheaf ⋯ L]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+⚠ [30320/30434] Replayed Mordell.Height.Weil.SubVector
+warning: Dependencies/Mordell/Mordell/Height/Weil/SubVector.lean:71:8: `finsum_le_finsum'` has been deprecated: Use `finsum_le_finsum` instead
+
+Hint: Replace the deprecated name:
+  finsum_le_finsum'̵
+⚠ [30322/30434] Replayed Mordell.Height.Weil.Nonneg
+warning: Dependencies/Mordell/Mordell/Height/Weil/Nonneg.lean:47:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [30324/30434] Replayed Mordell.Height.Polynomial.Basic
+warning: Dependencies/Mordell/Mordell/Height/Polynomial/Basic.lean:125:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Dependencies/Mordell/Mordell/Height/Polynomial/Basic.lean:126:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [30326/30434] Replayed Mordell.Height.Polynomial.Local.Eval
+warning: Dependencies/Mordell/Mordell/Height/Polynomial/Local/Eval.lean:43:64: Variable name `hN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [30340/30434] Replayed Mordell.Algebra.Quadratic.Bounded
+warning: Dependencies/Mordell/Mordell/Algebra/Quadratic/Bounded.lean:66:5: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [30358/30434] Replayed Mordell.Height.Polynomial.Eval
+warning: Dependencies/Mordell/Mordell/Height/Polynomial/Eval.lean:115:9: `finsum_le_finsum'` has been deprecated: Use `finsum_le_finsum` instead
+
+Hint: Replace the deprecated name:
+  finsum_le_finsum'̵
+warning: Dependencies/Mordell/Mordell/Height/Polynomial/Eval.lean:146:33: `Projectivization.rep_nonzero` has been deprecated: Use `Projectivization.rep_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  r̵e̵p̵_̵n̵o̵n̵z̵e̵r̵o̵r̲e̲p̲_̲n̲e̲_̲z̲e̲r̲o̲
+⚠ [30360/30434] Replayed Mordell.Height.Weil.LinearMapUpper
+warning: Dependencies/Mordell/Mordell/Height/Weil/LinearMapUpper.lean:65:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Dependencies/Mordell/Mordell/Height/Weil/LinearMapUpper.lean:65:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Dependencies/Mordell/Mordell/Height/Weil/LinearMapUpper.lean:66:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Height/Weil/LinearMapUpper.lean:66:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Height/Weil/LinearMapUpper.lean:79:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Dependencies/Mordell/Mordell/Height/Weil/LinearMapUpper.lean:128:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [30382/30434] Replayed Mordell.Height.Machine.IsomorphicPullbacks
+warning: Dependencies/Mordell/Mordell/Height/Machine/IsomorphicPullbacks.lean:209:2: `@[expose]` has no effect; this declaration would be exposed by default
+warning: Dependencies/Mordell/Mordell/Height/Machine/IsomorphicPullbacks.lean:376:2: `@[expose]` has no effect; this declaration would be exposed by default
+ℹ [30432/30434] Replayed EffectiveBogomolov
+info: EffectiveBogomolov.lean:7:0: SchemeBridge.paperV_Qbar : ∀ (A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧(AlgebraicClosure ℚ)))
+  [inst : CategoryTheory.GrpObj A] [inst_1 : AlgebraicGeometry.IsAbelianVariety (AlgebraicClosure ℚ) A],
+  SchemeBridge.PaperV A
+info: EffectiveBogomolov.lean:8:0: @SchemeBridge.paperV_explicit : ∀ {K : Type u_1} [inst : Field K] [inst_1 : IsAlgClosed K] [inst_2 : CharZero K]
+  [inst_3 : Algebra.IsAlgebraic ℚ K] {A : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)}
+  [inst_4 : CategoryTheory.GrpObj A] [inst_5 : AlgebraicGeometry.IsAbelianVariety K A] (L : SchemeBridge.Polarization A)
+  (X : SchemeBridge.Subvar A.left),
+  SchemeBridge.proper A X →
+    0 < SchemeBridge.dim (↑X).subscheme →
+      SchemeBridge.schemeTransverse A X →
+        have g := ↑(SchemeBridge.dim A.left);
+        have c := 1 / (576 * Real.pi * 512 ^ 4 * g ^ 23);
+        c / L.obstruction X ≤ SchemeBridge.schemeMinimum A X L.height ∧
+          c * (L.volume / L.degree X) ^ (↑(SchemeBridge.dim A.left - SchemeBridge.dim (↑X).subscheme))⁻¹ ≤
+            SchemeBridge.schemeMinimum A X L.height
+info: EffectiveBogomolov.lean:10:0: 'SchemeBridge.effective_bogomolov' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EffectiveBogomolov.lean:11:0: 'SchemeBridge.paperV' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EffectiveBogomolov.lean:12:0: 'SchemeBridge.paperV_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EffectiveBogomolov.lean:13:0: 'SchemeBridge.paperV_Qbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EffectiveBogomolov.lean:14:0: 'SchemeBridge.effective_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EffectiveBogomolov.lean:15:0: 'SchemeBridge.paperV_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EffectiveBogomolov.lean:16:0: 'SchemeBridge.Polarization.minimum_isGLB' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EffectiveBogomolov.lean:17:0: 'SchemeBridge.Polarization.obstruction_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EffectiveBogomolov.lean:18:0: 'SchemeBridge.paperV_dense_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EffectiveBogomolov.lean:19:0: 'SchemeBridge.paperV_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (30434 jobs).

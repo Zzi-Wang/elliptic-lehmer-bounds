@@ -1,0 +1,34 @@
+Lean 4.37.0
+Reading EffectiveBogomolov with private proof terms
+Target SchemeBridge.effective_bogomolov
+Target SchemeBridge.paperV
+Target SchemeBridge.paperV_explicit
+Target SchemeBridge.paperV_Qbar
+Target SchemeBridge.effective_projective
+Target SchemeBridge.paperV_rational
+Target SchemeBridge.Polarization.minimum_isGLB
+Target SchemeBridge.Polarization.obstruction_isLeast
+Target SchemeBridge.paperV_dense_threshold
+Target SchemeBridge.paperV_height
+Axiom propext
+Axiom Classical.choice
+Axiom Quot.sound
+Visited 25000
+Visited 50000
+Visited 75000
+Visited 100000
+Visited 125000
+Visited 150000
+Visited 175000
+Checking 180643 declarations with Lean.Kernel.Environment.replay
+Replayed SchemeBridge.effective_bogomolov
+Replayed SchemeBridge.paperV
+Replayed SchemeBridge.paperV_explicit
+Replayed SchemeBridge.paperV_Qbar
+Replayed SchemeBridge.effective_projective
+Replayed SchemeBridge.paperV_rational
+Replayed SchemeBridge.Polarization.minimum_isGLB
+Replayed SchemeBridge.Polarization.obstruction_isLeast
+Replayed SchemeBridge.paperV_dense_threshold
+Replayed SchemeBridge.paperV_height
+Completed in 1769091 ms

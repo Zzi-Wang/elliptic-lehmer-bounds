@@ -1,0 +1,230 @@
+[
+  {
+    "module": "Mordell.Algebra.BiprojectiveNormality",
+    "source": "Mordell.Algebra.BiprojectiveNormality",
+    "initial": "583ccbd68c1126710fb469693c9d3a4cdddb9c48fcb77117ca14b6f00e8fc85c",
+    "final": "092cc41503e092d7e2ca0c004fa0fdabb212c7b7483fc38792dd4a8c570b297e",
+    "changes": [
+      [
+        1,
+        1,
+        "-- Adapted for Lean 4.37.0 in EffectiveBogomolov from Mordell.Algebra.BiprojectiveNormality. See Dependencies/CHANGES.md.\n"
+      ],
+      [
+        151,
+        152,
+        "    · exact fun b _ hb => by simp [Ne.symm hb]\n"
+      ]
+    ]
+  },
+  {
+    "module": "Mordell.BombieriVojta.Representative.BasicSystem",
+    "source": "Mordell.BombieriVojta.Representative.BasicSystem",
+    "initial": "237ac05800e590e437d06601753a3f96a70be62e0000027650f3f78d9a6b48df",
+    "final": "ad1856efd2750927a64e89d7fb66235046ef89029e91c9182d6f5b9f62e82305",
+    "changes": [
+      [
+        1,
+        1,
+        "-- Adapted for Lean 4.37.0 in EffectiveBogomolov from Mordell.BombieriVojta.Representative.BasicSystem. See Dependencies/CHANGES.md.\n"
+      ],
+      [
+        674,
+        674,
+        "    letI : IsIntegral C := (inferInstance : IsVariety k f).toIsIntegral\n"
+      ],
+      [
+        697,
+        697,
+        "  have : IsIntegral C := (inferInstance : IsVariety k f).toIsIntegral\n"
+      ],
+      [
+        699,
+        700,
+        ""
+      ]
+    ]
+  },
+  {
+    "module": "Mordell.General.FormRestriction",
+    "source": "Mordell.CurveProduct.FormRestriction",
+    "initial": "73370b6fd5dc8257c8aeab252d10aec1bbacb109263839de185a21ddaacdbe95",
+    "final": "0cbaf080ca2c1a0730ba9aabf9aa1dfcedfebb944d5c07379f9f7db659662db3",
+    "changes": [
+      [
+        1,
+        1,
+        "-- Adapted for Lean 4.37.0 in EffectiveBogomolov from Mordell.CurveProduct.FormRestriction. See Dependencies/CHANGES.md.\n"
+      ],
+      [
+        3,
+        4,
+        "public import StacksFrontier.AlgebraicGeometry.Segre.ChartAffine\npublic import StacksFrontier.AlgebraicGeometry.Segre.ChartRing\npublic import StacksFrontier.AlgebraicGeometry.Constructions.ProjectiveSpaceGeneratingSections\n"
+      ],
+      [
+        10,
+        80,
+        "General high-bidegree restriction theorem from AxiomMath/Mordell\nMordell/CurveProduct/FormRestriction.lean (5678849972bbad0fb58362c61b553f413a33c86a).\nThe specialization to a curve with a degree one divisor and the import\nused just for that specialization have been removed.\n"
+      ],
+      [
+        1702,
+        1808,
+        ""
+      ],
+      [
+        1809,
+        1809,
+        "end\n"
+      ]
+    ]
+  },
+  {
+    "module": "Mordell.Height.Weil.LinearMapUpper",
+    "source": "Mordell.Height.Weil.LinearMapUpper",
+    "initial": "0db4434d319630408eed495a3f214010af9f654dbab35c01c5b15ca859ab629f",
+    "final": "f564c0475a63fda605230855fedb0c8019782fc3ed8f8f7c1d590955f24e0eb5",
+    "changes": [
+      [
+        1,
+        1,
+        "-- Adapted for Lean 4.37.0 in EffectiveBogomolov from Mordell.Height.Weil.LinearMapUpper. See Dependencies/CHANGES.md.\n"
+      ],
+      [
+        60,
+        62,
+        "  simp only [linForm, coeff_sum, coeff_C_mul, coeff_X, mul_ite, mul_one, mul_zero]\n  exact Finset.sum_congr rfl fun i _ => by\n    by_cases h : I = Finsupp.single i 1\n    · rw [if_pos h, if_pos h.symm]\n    · rw [if_neg h, if_neg (Ne.symm h)]\n"
+      ]
+    ]
+  },
+  {
+    "module": "StacksFrontier.AlgebraicGeometry.TwistGluedProduct.Comparison",
+    "source": "StacksFrontier.AlgebraicGeometry.TwistGluedProduct.Comparison",
+    "initial": "7222c88a71c2ed6e66fc69167d8048cf218dceb70fa4d90759762ebf23554b7d",
+    "final": "9a7d48126550ee6addd30968680b9022e1960bf37602de69f65691bf397dff45",
+    "changes": [
+      [
+        1,
+        1,
+        "-- Adapted for Lean 4.37.0 in EffectiveBogomolov from StacksFrontier.AlgebraicGeometry.TwistGluedProduct.Comparison. See Dependencies/CHANGES.md.\n\n/- Paper V compatibility change. The comparison is read on sections through\nchartLeg, which unfolds to the same application. The transpose equation\nis typed before composing the equalities, reducing kernel memory usage. -/\n"
+      ],
+      [
+        325,
+        329,
+        "/-- Read a section of the preimage in the domain of chartLeg. -/\nprivate theorem chartLeg_eq_transpose {X Y : Scheme.{u}} (p : Y ⟶ X)\n    [IsOpenImmersion p] {M : X.Modules} {N : Y.Modules}\n    (φ : (Scheme.Modules.pullback p).obj M ⟶ N)\n    (e : (Scheme.Modules.restrictFunctor p).obj M ≅ N)\n    (he : e.hom = ((Scheme.Modules.restrictFunctorIsoPullback p).app M).hom ≫ φ)\n    (T₀ : X.Opens) (i : p ''ᵁ (p ⁻¹ᵁ T₀) ⟶ T₀) (s : M.val.obj (op T₀)) :\n    chartLeg p e i s = (transpose p M φ).val.app (op T₀) s :=\n  (chartLeg_apply p e i s).trans (restrict_val_app_eq_transpose p φ e.hom he T₀ i s)\n\n/-- **The pointwise value of one leg of Tag 01NO's chart comparison, over the preimage of an open\nof the larger chart.** Read through `Stacks.AlgebraicGeometry.NestedCocycleTail.chartLeg`, which\nis the form `…ChartTransRelativeProj.cmpNested` is computed in and the form every statement below\nuses: `chartLeg` has the restricted sections as its *declared* domain, so no statement below asks\nthe kernel to identify the two readings of them. -/\n"
+      ],
+      [
+        338,
+        341,
+        "    (chartLeg (projInclusionMap A W U h hW hU)\n          (restrictTwistIso A W U h hW hU n) i s).val y\n"
+      ],
+      [
+        343,
+        345,
+        "  have h1 := chartLeg_eq_transpose (projInclusionMap A W U h hW hU)\n    (projInclusionTwistIso A W U h hW hU n).hom (restrictTwistIso A W U h hW hU n)\n"
+      ],
+      [
+        346,
+        346,
+        "  have ht :\n      transpose (projInclusionMap A W U h hW hU) (twistingSheaf (A.grading U) n)\n          (projInclusionTwistIso A W U h hW hU n).hom =\n        twistTranspose (projInclusionTopSection A W U h hW hU)\n          (Stacks.AlgebraicGeometry.ProjTwistChain.mapHom (A.grading U) (A.grading W) (A.res h))\n          (mapDomain (A.grading U) (A.grading W) (A.res h)).ι\n          (projInclusionMap A W U h hW hU) (projInclusionMap_eq_comp A W U h hW hU)\n          (projInclusionTopSection_ι A W U h hW hU)\n          (twistingSheaf (A.grading U) n) (twistingSheaf (A.grading W) n)\n          (twistMap (A.grading U) (A.grading W) (A.res h) n) :=\n    transpose_projInclusionTwistIso A W U h hW hU n\n"
+      ],
+      [
+        347,
+        348,
+        "    ht T₀ s\n"
+      ],
+      [
+        372,
+        382,
+        "  exact restrictTwistIso_val_app_preimage A W U h hW hU n T₀ i s y hm hbp\n"
+      ]
+    ]
+  },
+  {
+    "module": "StacksFrontier.AlgebraicGeometry.Variety.NumericalIntersections.DegreeExpansion",
+    "source": "StacksFrontier.AlgebraicGeometry.Variety.NumericalIntersections.AsymptoticRiemannRoch",
+    "initial": "a7f511d1c609e84f8d64f8b01ed8922438fb92921788158f13843292e8cbf072",
+    "final": "8cd0f8c882244e2860d9df53fa782fe7e51a50657edbe36e6b942c2129c3a7e1",
+    "changes": [
+      [
+        1,
+        1,
+        "-- Adapted for Lean 4.37.0 in EffectiveBogomolov from StacksFrontier.AlgebraicGeometry.Variety.NumericalIntersections.AsymptoticRiemannRoch. See Dependencies/CHANGES.md.\n"
+      ],
+      [
+        7,
+        9,
+        "public import StacksFrontier.AlgebraicGeometry.Variety.NumericalIntersection\n"
+      ],
+      [
+        13,
+        77,
+        "Subproof of the asymptotic expansion from AxiomMath/Stacks\nd759079eeb1f37f8ae49e7c725b6b6838ac64a9e,\nVariety/NumericalIntersections/AsymptoticRiemannRoch.lean.\nOnly the separate positivity result has been removed. The summation\nlemma from Variety/EulerChar/HilbertPolynomialHighTwist.lean and the coherence\nlemma from Variety/NumericalIntersections/DivisorFirstDifference.lean are included.\n"
+      ],
+      [
+        88,
+        89,
+        "namespace AlgebraicGeometry.PaperVExpansion\n"
+      ],
+      [
+        91,
+        91,
+        "\nprivate theorem finsum_alternating_finrank_cohomologyOverField_eq_finrank_zero (k : Type u)\n    [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (F : X.Modules)\n    (hvan : ∀ i : ℕ, 0 < i → IsZero (cohomologyOverField k f F i)) :\n    (∑ᶠ i : ℕ, (-1 : ℤ) ^ i * (Module.finrank k (cohomologyOverField k f F i) : ℤ)) =\n      (Module.finrank k (cohomologyOverField k f F 0) : ℤ) := by\n  classical\n  have hs : Function.support\n      (fun i : ℕ => (-1 : ℤ) ^ i * (Module.finrank k (cohomologyOverField k f F i) : ℤ)) ⊆\n      ({0} : Finset ℕ) := by\n    intro i hi\n    by_contra hi0\n    have := ModuleCat.subsingleton_of_isZero (hvan i (Nat.pos_of_ne_zero (by simpa using hi0)))\n    simp [Function.mem_support, Module.finrank_zero_of_subsingleton] at hi\n  rw [finsum_eq_sum_of_support_subset _ hs]\n  simp\n\nprivate theorem invertible_coherent (k : Type u) [Field k] {X : Scheme.{u}}\n    (f : X ⟶ Spec (.of k)) [IsProper f] (A : X.Modules)\n    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property A] :\n    _root_.SheafOfModules.IsCoherent A :=\n  have h1 : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf : X.Modules) :=\n    Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f\n  have h2 : _root_.SheafOfModules.IsCoherent\n      ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,\n        ((X.toRingedSpace)).IsSheaf⟩).obj ((SheafOfModules.unit X.ringCatSheaf))).obj (A)) :\n          X.Modules) :=\n    @SheafOfModules.isCoherent_tensorSheaf_of_isInvertible X _ A h1 ‹_›\n  @Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso _ _ X.ringCatSheaf A _\n    (SheafOfModules.tensorSheafUnitLeftIso X.toRingedSpace A).symm h2\n\n"
+      ],
+      [
+        246,
+        246,
+        "public theorem exists_twistedSheafUnitIsoTensorPower {X : Scheme.{u}} {r : ℕ}\n    (M : Fin r → X.Modules)\n    [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (M i)]\n    (N : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N]\n    (e : ∀ i, M i ≅ N) (n : Fin r → ℤ) :\n    Nonempty (twistedSheaf (SheafOfModules.unit X.ringCatSheaf) M n ≅\n      tensorPower X.presheaf X.ringCatSheaf.property N (∑ i, n i)) :=\n  ⟨twistedSheafUnitIsoTensorPower M N e n⟩\n\n"
+      ],
+      [
+        256,
+        258,
+        "        (invertible_coherent k f _) :=\n  have := invertible_coherent k f\n"
+      ],
+      [
+        270,
+        283,
+        ""
+      ],
+      [
+        294,
+        295,
+        "          (invertible_coherent k f\n"
+      ],
+      [
+        332,
+        333,
+        "    have := invertible_coherent k f\n"
+      ],
+      [
+        348,
+        349,
+        "        (invertible_coherent k f\n"
+      ],
+      [
+        437,
+        438,
+        "    have := invertible_coherent k f\n"
+      ],
+      [
+        441,
+        442,
+        "        (invertible_coherent k f _) : ℤ) =\n"
+      ],
+      [
+        458,
+        461,
+        "end\n"
+      ],
+      [
+        462,
+        476,
+        "end AlgebraicGeometry.PaperVExpansion\n"
+      ],
+      [
+        478,
+        482,
+        ""
+      ]
+    ]
+  }
+]

@@ -1,0 +1,184 @@
+theorem SchemeBridge.effective_bogomolov.{u} :
+  forall {K : Type u} [inst._@.SchemeBridge.Main.3027483612._hygCtx._hyg.3 : Field K]
+    [inst._@.SchemeBridge.Main.3027483612._hygCtx._hyg.6 : IsAlgClosed K]
+    [inst._@.SchemeBridge.Main.3027483612._hygCtx._hyg.9 : CharZero K]
+    [inst._@.SchemeBridge.Main.3027483612._hygCtx._hyg.12 : Algebra.IsAlgebraic Rat K]
+    {A : CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of K))}
+    [inst._@.SchemeBridge.Main.3027483612._hygCtx._hyg.26 : CategoryTheory.GrpObj A]
+    [inst._@.SchemeBridge.Main.3027483612._hygCtx._hyg.29 : AlgebraicGeometry.IsAbelianVariety K A]
+    (L : SchemeBridge.Polarization A) (X : SchemeBridge.Subvar (CategoryTheory.Over.left A)),
+  SchemeBridge.proper A X → LT.lt (OfNat.ofNat 0)
+      (SchemeBridge.dim (AlgebraicGeometry.Scheme.IdealSheafData.subscheme (Subtype.val X))) →
+  SchemeBridge.schemeTransverse A X → And (SchemeBridge.PaperVBound A L X) (SchemeBridge.PaperVDegreeBound A L X) :=
+  _
+
+theorem SchemeBridge.paperV.{u} :
+  forall {K : Type u} [inst._@.SchemeBridge.Main.2218015362._hygCtx._hyg.3 : Field K]
+    [inst._@.SchemeBridge.Main.2218015362._hygCtx._hyg.6 : IsAlgClosed K]
+    [inst._@.SchemeBridge.Main.2218015362._hygCtx._hyg.9 : CharZero K]
+    [inst._@.SchemeBridge.Main.2218015362._hygCtx._hyg.12 : Algebra.IsAlgebraic Rat K]
+    (A : CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of K)))
+    [inst._@.SchemeBridge.Main.2218015362._hygCtx._hyg.41 : CategoryTheory.GrpObj A]
+    [inst._@.SchemeBridge.Main.2218015362._hygCtx._hyg.44 : AlgebraicGeometry.IsAbelianVariety K A],
+  SchemeBridge.PaperV A :=
+  _
+
+theorem SchemeBridge.paperV_explicit.{u} :
+  forall {K : Type u} [inst._@.SchemeBridge.Main.1691466478._hygCtx._hyg.3 : Field K]
+    [inst._@.SchemeBridge.Main.1691466478._hygCtx._hyg.6 : IsAlgClosed K]
+    [inst._@.SchemeBridge.Main.1691466478._hygCtx._hyg.9 : CharZero K]
+    [inst._@.SchemeBridge.Main.1691466478._hygCtx._hyg.12 : Algebra.IsAlgebraic Rat K]
+    {A : CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of K))}
+    [inst._@.SchemeBridge.Main.1691466478._hygCtx._hyg.26 : CategoryTheory.GrpObj A]
+    [inst._@.SchemeBridge.Main.1691466478._hygCtx._hyg.29 : AlgebraicGeometry.IsAbelianVariety K A]
+    (L : SchemeBridge.Polarization A) (X : SchemeBridge.Subvar (CategoryTheory.Over.left A)),
+  SchemeBridge.proper A X → LT.lt (OfNat.ofNat 0)
+      (SchemeBridge.dim (AlgebraicGeometry.Scheme.IdealSheafData.subscheme (Subtype.val X))) →
+  SchemeBridge.schemeTransverse A X → (let g : Real := Nat.cast (SchemeBridge.dim (CategoryTheory.Over.left A));
+  let c : Real :=
+    HDiv.hDiv (OfNat.ofNat 1)
+      (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 576) Real.pi) (HPow.hPow (OfNat.ofNat 512) (OfNat.ofNat 4)))
+        (HPow.hPow g (OfNat.ofNat 23)));
+  And
+    (LE.le (HDiv.hDiv c (SchemeBridge.Polarization.obstruction L X))
+      (SchemeBridge.schemeMinimum A X (SchemeBridge.Polarization.height L)))
+    (LE.le
+      (HMul.hMul c
+        (HPow.hPow (HDiv.hDiv (SchemeBridge.Polarization.volume L) (SchemeBridge.Polarization.degree L X))
+          (Inv.inv
+            (Nat.cast
+              (HSub.hSub (SchemeBridge.dim (CategoryTheory.Over.left A))
+                (SchemeBridge.dim (AlgebraicGeometry.Scheme.IdealSheafData.subscheme (Subtype.val X))))))))
+      (SchemeBridge.schemeMinimum A X (SchemeBridge.Polarization.height L)))) :=
+  _
+
+theorem SchemeBridge.paperV_Qbar (A :
+    CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of (AlgebraicClosure Rat)))) :
+  forall [inst._@.SchemeBridge.Main.68489551._hygCtx._hyg.46 : CategoryTheory.GrpObj A]
+    [inst._@.SchemeBridge.Main.68489551._hygCtx._hyg.49 : AlgebraicGeometry.IsAbelianVariety (AlgebraicClosure Rat) A],
+  SchemeBridge.PaperV A :=
+  _
+
+theorem SchemeBridge.effective_projective.{u_1 u_2 u_3} :
+  forall {F : Type u_1} {A : Type u_2} {I : Type u_3}
+    [inst._@.SchemeBridge.ProjectiveConclusion.1997656923._hygCtx._hyg.5 : Field F]
+    [inst._@.SchemeBridge.ProjectiveConclusion.1997656923._hygCtx._hyg.8 : IsAlgClosed F]
+    [inst._@.SchemeBridge.ProjectiveConclusion.1997656923._hygCtx._hyg.11 : CharZero F]
+    [inst._@.SchemeBridge.ProjectiveConclusion.1997656923._hygCtx._hyg.14 : Algebra.IsAlgebraic Rat F]
+    [inst._@.SchemeBridge.ProjectiveConclusion.1997656923._hygCtx._hyg.20 : AddCommGroup A]
+    [inst._@.SchemeBridge.ProjectiveConclusion.1997656923._hygCtx._hyg.23 : Fintype I] (P : A → I → F),
+  Bogomolov.EffectiveBogomolov P :=
+  _
+
+theorem SchemeBridge.paperV_rational.{u} :
+  forall {K : Type u} [inst._@.SchemeBridge.EquivalentForms.769516426._hygCtx._hyg.3 : Field K]
+    [inst._@.SchemeBridge.EquivalentForms.769516426._hygCtx._hyg.6 : IsAlgClosed K]
+    [inst._@.SchemeBridge.EquivalentForms.769516426._hygCtx._hyg.9 : CharZero K]
+    [inst._@.SchemeBridge.EquivalentForms.769516426._hygCtx._hyg.12 : Algebra.IsAlgebraic Rat K]
+    (A : CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of K)))
+    [inst._@.SchemeBridge.EquivalentForms.769516426._hygCtx._hyg.41 : CategoryTheory.GrpObj A]
+    [inst._@.SchemeBridge.EquivalentForms.769516426._hygCtx._hyg.44 : AlgebraicGeometry.IsAbelianVariety K A],
+  let x._@.SchemeBridge.EquivalentForms.769516426._hygCtx._hyg.49 :
+    AlgebraicGeometry.IsProjectiveVariety K (CategoryTheory.Over.hom A) :=
+    _;
+  forall (c : TensorProduct Int Rat (Stacks.Picard.ofScheme (CategoryTheory.Over.left A))),
+  Faltings.IsAmpleClass (CategoryTheory.Over.hom A)
+      (DFunLike.coe (TensorProduct.comm Int Rat (AlgebraicGeometry.Scheme.picardGroup (CategoryTheory.Over.left A)))
+        c) →
+  Faltings.IsEvenClass K A c → Exists
+    (fun (L : SchemeBridge.Polarization A) =>
+    And (Eq (SchemeBridge.Polarization.rational L) c)
+      (forall (X : SchemeBridge.Subvar (CategoryTheory.Over.left A)),
+      SchemeBridge.proper A X → LT.lt (OfNat.ofNat 0)
+          (SchemeBridge.dim (AlgebraicGeometry.Scheme.IdealSheafData.subscheme (Subtype.val X))) →
+      SchemeBridge.schemeTransverse A X → And (SchemeBridge.PaperVBound A L X)
+        (SchemeBridge.PaperVDegreeBound A L X))) :=
+  _
+
+theorem SchemeBridge.Polarization.minimum_isGLB.{u} :
+  forall {K : Type u} [inst._@.SchemeBridge.EquivalentForms.596736935._hygCtx._hyg.3 : Field K]
+    [inst._@.SchemeBridge.EquivalentForms.596736935._hygCtx._hyg.6 : IsAlgClosed K]
+    [inst._@.SchemeBridge.EquivalentForms.596736935._hygCtx._hyg.9 : CharZero K]
+    [inst._@.SchemeBridge.EquivalentForms.596736935._hygCtx._hyg.12 : Algebra.IsAlgebraic Rat K]
+    {A : CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of K))}
+    [inst._@.SchemeBridge.EquivalentForms.596736935._hygCtx._hyg.26 : CategoryTheory.GrpObj A]
+    [inst._@.SchemeBridge.EquivalentForms.596736935._hygCtx._hyg.29 : AlgebraicGeometry.IsAbelianVariety K A]
+    (L : SchemeBridge.Polarization A) (X : SchemeBridge.Subvar (CategoryTheory.Over.left A)),
+  SchemeBridge.proper A X → IsGLB
+    (Set.ofPred
+      (fun (a : Real) =>
+      Eq
+        (closure
+          (Set.image (SchemeBridge.underlyingMap A X)
+            (Set.ofPred
+              (fun (x : Set.Elem (SchemeBridge.pointsOn A X)) =>
+              LE.le (SchemeBridge.Polarization.height L (Subtype.val x)) a))))
+        (SetLike.coe (AlgebraicGeometry.Scheme.IdealSheafData.support (Subtype.val X)))))
+    (SchemeBridge.Polarization.minimum L X) :=
+  _
+
+theorem SchemeBridge.Polarization.obstruction_isLeast.{u} :
+  forall {K : Type u} [inst._@.SchemeBridge.EquivalentForms.3099503155._hygCtx._hyg.3 : Field K]
+    [inst._@.SchemeBridge.EquivalentForms.3099503155._hygCtx._hyg.6 : IsAlgClosed K]
+    [inst._@.SchemeBridge.EquivalentForms.3099503155._hygCtx._hyg.9 : CharZero K]
+    [inst._@.SchemeBridge.EquivalentForms.3099503155._hygCtx._hyg.12 : Algebra.IsAlgebraic Rat K]
+    {A : CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of K))}
+    [inst._@.SchemeBridge.EquivalentForms.3099503155._hygCtx._hyg.26 : CategoryTheory.GrpObj A]
+    [inst._@.SchemeBridge.EquivalentForms.3099503155._hygCtx._hyg.29 : AlgebraicGeometry.IsAbelianVariety K A]
+    (L : SchemeBridge.Polarization A) (X : SchemeBridge.Subvar (CategoryTheory.Over.left A)),
+  SchemeBridge.proper A X → IsLeast
+    (Set.range
+      (fun (Z : SchemeBridge.Obstructions A X) => SchemeBridge.Polarization.obstructionRatio L (Subtype.val Z)))
+    (SchemeBridge.Polarization.obstruction L X) :=
+  _
+
+theorem SchemeBridge.paperV_dense_threshold.{u} :
+  forall {K : Type u} [inst._@.SchemeBridge.EquivalentForms.3552453383._hygCtx._hyg.3 : Field K]
+    [inst._@.SchemeBridge.EquivalentForms.3552453383._hygCtx._hyg.6 : IsAlgClosed K]
+    [inst._@.SchemeBridge.EquivalentForms.3552453383._hygCtx._hyg.9 : CharZero K]
+    [inst._@.SchemeBridge.EquivalentForms.3552453383._hygCtx._hyg.12 : Algebra.IsAlgebraic Rat K]
+    {A : CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of K))}
+    [inst._@.SchemeBridge.EquivalentForms.3552453383._hygCtx._hyg.26 : CategoryTheory.GrpObj A]
+    [inst._@.SchemeBridge.EquivalentForms.3552453383._hygCtx._hyg.29 : AlgebraicGeometry.IsAbelianVariety K A]
+    (L : SchemeBridge.Polarization A) (X : SchemeBridge.Subvar (CategoryTheory.Over.left A)),
+  SchemeBridge.proper A X → LT.lt (OfNat.ofNat 0)
+      (SchemeBridge.dim (AlgebraicGeometry.Scheme.IdealSheafData.subscheme (Subtype.val X))) →
+  SchemeBridge.schemeTransverse A X → (forall {a : Real},
+  Eq
+      (closure
+        (Set.image (SchemeBridge.underlyingMap A X)
+          (Set.ofPred
+            (fun (x : Set.Elem (SchemeBridge.pointsOn A X)) =>
+            LE.le (SchemeBridge.Polarization.height L (Subtype.val x)) a))))
+      (SetLike.coe (AlgebraicGeometry.Scheme.IdealSheafData.support (Subtype.val X))) →
+  LE.le
+    (HDiv.hDiv (Bogomolov.baseConstant (Nat.cast (SchemeBridge.dim (CategoryTheory.Over.left A))))
+      (SchemeBridge.Polarization.obstruction L X)) a) :=
+  _
+
+theorem SchemeBridge.paperV_height.{u} :
+  forall {K : Type u} [inst._@.SchemeBridge.EquivalentForms.2154006650._hygCtx._hyg.3 : Field K]
+    [inst._@.SchemeBridge.EquivalentForms.2154006650._hygCtx._hyg.6 : IsAlgClosed K]
+    [inst._@.SchemeBridge.EquivalentForms.2154006650._hygCtx._hyg.9 : CharZero K]
+    [inst._@.SchemeBridge.EquivalentForms.2154006650._hygCtx._hyg.12 : Algebra.IsAlgebraic Rat K]
+    {A : CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of K))}
+    [inst._@.SchemeBridge.EquivalentForms.2154006650._hygCtx._hyg.26 : CategoryTheory.GrpObj A]
+    [inst._@.SchemeBridge.EquivalentForms.2154006650._hygCtx._hyg.29 : AlgebraicGeometry.IsAbelianVariety K A]
+    (L : SchemeBridge.Polarization A) (X : SchemeBridge.Subvar (CategoryTheory.Over.left A)),
+  SchemeBridge.proper A X → LT.lt (OfNat.ofNat 0)
+      (SchemeBridge.dim (AlgebraicGeometry.Scheme.IdealSheafData.subscheme (Subtype.val X))) →
+  SchemeBridge.schemeTransverse A X → (forall (f : SchemeBridge.Points A → Real),
+  Faltings.IsNeronTateHeight A (SchemeBridge.Polarization.rational L)
+      (Function.comp f (DFunLike.coe (Equiv.symm (SchemeBridge.asSection A)))) →
+  LE.le
+    (HDiv.hDiv (Bogomolov.baseConstant (Nat.cast (SchemeBridge.dim (CategoryTheory.Over.left A))))
+      (SchemeBridge.Polarization.obstruction L X)) (SchemeBridge.schemeMinimum A X f)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 182485 declarations with no errors
