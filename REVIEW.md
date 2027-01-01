@@ -25,6 +25,10 @@ All claims in this edition are research claims. A reference to a companion draft
 
 [Galateau](https://ems.press/journals/cmh/articles/4203) uses an ordinary reduction hypothesis. [Checcoli, Veneziano and Viada, Theorems 1.3–1.4](https://nyjm.albany.edu/j/2012/18-45v.pdf#page=3) give the relative degree comparison with exponent losses. [Gao, Ge and Kühne, Theorem 1.3](https://arxiv.org/pdf/2105.15085#page=4) also control the number of small points outside the special locus for bounded degree. [Goel, Theorem 1](https://hexagonmath.org/pdf/2612.03327v2#page=2) gives the obstruction estimate with logarithmic factors and treats products with tori. Theorem 1 uses the normalization in Goel's equation (1). This comparison does not establish priority.
 
+## Extensions to semiabelian varieties and small points
+
+The [extension review record](extensions/README.md#review-record) separates the independent one-angle calculation from the higher-rank heat input, lists the corrected exponent transfer, and identifies the hypotheses used for interpolation. The [manuscript index](extensions/README.md) includes the full dependency table and reproduction commands. The extension lemmas have separate [verification output](extensions/verification.txt).
+
 ## Which argument to check first
 
 **For the solvable case**, start with [Paper I](papers/alternating-factors.pdf), Theorem 1(ii). Read §§2–3 for the arithmetic reduction, §4 for the affine sampling argument and the proof of Theorem 1 in §6. In the solvable case use tuple lengths 1, 2 and 8. The proof does not require the classification argument in §5. Over the rationals, this route uses [Goel's Theorem (2)](https://hexagonmath.org/pdf/2612.04114v2#page=2) as a preprint input and does not require the sharper companion bound in Paper III.

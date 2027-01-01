@@ -1,0 +1,80 @@
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+'BogomolovExtensions.primitive_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BogomolovExtensions.log_sub_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BogomolovExtensions.log_add_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BogomolovExtensions.deletion_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BogomolovExtensions.deletion_multiaffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BogomolovExtensions.diffusion_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BogomolovExtensions.kernel_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BogomolovExtensions.log_time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BogomolovExtensions.zero_atom_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BogomolovExtensions.elliptic_strip_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BogomolovExtensions.cross_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BogomolovExtensions.nonsplit_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BogomolovExtensions.theta_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTorusChecks.quadratic_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTorusChecks.boundary_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTorusChecks.absorb_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTorusChecks.completed_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTorusChecks.angle_from_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTorusChecks.perpendicular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTorusChecks.profile_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTorusChecks.refinement_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTorusChecks.radius_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTorusChecks.extract_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTorusChecks.tilted_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTorusChecks.box_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTorusChecks.box_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTorusChecks.active_power_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectedChecks.two_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectedChecks.tilt_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectedChecks.combine_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectedChecks.absorb_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectedChecks.absorb_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectedChecks.cover_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectedChecks.abelian_image_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectedChecks.divisor_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectedChecks.interpolation_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectedChecks.next_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectedChecks.weighted_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  38 Lean declarations. The geometric theorems remain research claims.
+relative    beta integral 7.416298709 < 8, heat coefficient 94.605268053 < 96
+deletion    2500 log-concave laws, 16512 endpoint inequalities for a0 OK
+angular     99 sphere dimensions, 2700 moment matrices, max log-time ratio 0.503096
+x+y=1       level 0.870766735, shell 0.870766864, difference 1.3e-07
+Stokes      two signed terms +0.012295710 -0.012295536, residual 1.7e-07
+refinement  768 to 1536, max change 1.4e-06
+divisors    elliptic strip mass >= 0.624726, slope majorant <= 0.198534, transfer <= 0.000037
+boundaries  405 surviving exponent patterns (240 off-diagonal), g<=6 and torus rank<=5
+theta       Hadamard kernel and shifts mod 4, coefficient budgets in dimensions 1..1000
+42e21b5f07baa316 codimension-gap.tex
+67476c06a6d725bd mixed-obstruction.tex
+5f7b663eeae5fa7a semiabelian-divisors.tex
+d05153c2d833f412 explicit-small-points.tex
+logarithmic times   140 exponent comparisons, including p=exp(-100000)
+height budgets      10728 exact rational stress tests
+mixed weights       70 signed exact extractions and conditional volume comparisons
+unitary multiplier  a=0.128564869306645
+theta section    384 x  384   level=9.51e-06   Stokes=1.14e-05   flux=3.19e-05
+theta section    768 x  768   level=1.41e-07   Stokes=4.17e-07   flux=1.26e-06
+theta section   1536 x 1536   level=2.33e-07   Stokes=1.88e-07   flux=5.57e-07
+  mode 1: direct +0.054166817, bulk +0.027077760, shell +0.027089095, exchanged +0.027089079
+  mode 2: direct +0.025454995, bulk +0.016037217, shell +0.009417788, exchanged +0.009417763
+  mode 3: direct -0.024122996, bulk -0.106502439, shell +0.082379209, exchanged +0.082379397
+unitary multiplier  a=0.372715613160378
+theta section    384 x  384   level=1.4e-05   Stokes=6.18e-06   flux=9.25e-05
+theta section    768 x  768   level=1.36e-06   Stokes=1.5e-07   flux=1.35e-06
+theta section   1536 x 1536   level=4.47e-07   Stokes=1.82e-08   flux=2.16e-07
+  mode 1: direct +0.095904778, bulk +0.038828927, shell +0.057075919, exchanged +0.057075937
+  mode 2: direct +0.025944850, bulk +0.016390899, shell +0.009553924, exchanged +0.009553932
+  mode 3: direct -0.157029003, bulk -0.055975403, shell -0.101054047, exchanged -0.101054045
+6cac48f97b69d8f5 one-torus-obstruction.tex
+e38994850b75393b extension-weights.tex
+pivot frames        864 matrices in dimensions 1..8, max clearing integer 31807700
+degree projection   14190 factorial and directional-norm comparisons
+Laurent norms       30 exact calculations over F_241 with 120 supporting directions each
+projected costs     2646 exact worst-corner rational and integer checks
+twisted counting    600 finite checks of elementary budgets
+864185a0bed4a53e semiabelian-small-points.tex
+7b4d12e200e49999 projected-equations.tex
+PASS  Finite identities, numerical models and budget checks.

@@ -1,10 +1,10 @@
 # Elliptic Lehmer bounds
 
-**Research drafts · Updated 31 December 2026 · Independent review pending**
+**Research drafts · Updated 1 January 2027 · Independent review pending**
 
 The elliptic papers study how the Galois group of a point field affects lower bounds for the Néron–Tate height. They also study relative heights over torsion fields and on powers of an elliptic curve. **The unrestricted elliptic Lehmer conjecture remains open in this work.**
 
-[Effective Bogomolov paper](#effective-bogomolov-bounds) · [Lean proof of Theorem 1](EffectiveBogomolov/README.md) · [Start with Paper I](papers/alternating-factors.pdf) · [Hypotheses and proof dependencies](REVIEW.md) · [All PDFs](papers/) · [LaTeX sources](tex/)
+[Effective Bogomolov paper](#effective-bogomolov-bounds) · [Lean proof of Theorem 1](EffectiveBogomolov/README.md) · [Eight extensions](extensions/README.md) · [Start with Paper I](papers/alternating-factors.pdf) · [Hypotheses and proof dependencies](REVIEW.md) · [All PDFs](papers/) · [LaTeX sources](tex/)
 
 ## Main manuscripts
 
@@ -76,6 +76,12 @@ $$
 
 The [Lean formalization](EffectiveBogomolov/SchemeBridge/Main.lean) covers these two bounds. The sharper constant in Appendix A and the second argument in Sections 7–10 are outside its scope. Both arguments require positive geometric dimension. The pointwise elliptic Lehmer problem remains separate.
 
+### Eight research manuscripts on extensions
+
+The [manuscript index and review record](extensions/README.md) links the eight PDFs, their LaTeX sources, and the checks. The [collected edition](extensions/bogomolov-extensions.pdf) includes a five-page Chinese reading guide.
+
+Start with the [one-torus obstruction bound](papers/one-torus-obstruction.pdf) for a direct argument or [projected equations](papers/projected-equations.pdf) for a conditional inverse-degree estimate in arbitrary torus rank. The general sharp obstruction bound for nonsplit extensions remains open in these papers. Their [38 standalone Lean lemmas](extensions/lean/) cover selected reductions. The formalization of Paper V below has a separate scope.
+
 ### Reproducing the Lean proof
 
 The project uses Lean 4.37.0 and mathlib v4.37.0. From the repository root, with Elan and Git installed, run
@@ -116,4 +122,4 @@ The first command builds the full collection. The second rebuilds only the named
 
 ## Provenance
 
-Published under the GitHub account [Zzi-Wang](https://github.com/Zzi-Wang). No individual author is listed in this edition. OpenAI Codex contributed to the mathematical arguments, writing, translation and consistency checks. This collection is a curated snapshot of ongoing research. The Lean development verifies the formal statements of Theorem 1 and Corollary 2 of Paper V. Independent peer review of the manuscripts remains pending. No claim of priority is made.
+Published under the GitHub account [Zzi-Wang](https://github.com/Zzi-Wang). OpenAI Codex contributed to the mathematical arguments, writing, translation and consistency checks. This collection is a curated snapshot of ongoing research. The Lean development verifies the formal statements of Theorem 1 and Corollary 2 of Paper V. Independent peer review of the manuscripts remains pending. No claim of priority is made.

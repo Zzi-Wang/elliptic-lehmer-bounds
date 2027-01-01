@@ -1,0 +1,923 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{elliptic}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ol}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bL}{\overline L}
+\newcommand{\bM}{\overline M}
+\newcommand{\bP}{\overline P}
+\newcommand{\bN}{\overline N}
+\newcommand{\bB}{\overline B}
+\newcommand{\bR}{\overline R}
+\newcommand{\bG}{\overline G}
+\newcommand{\bH}{\overline H}
+\newcommand{\bV}{\overline V}
+\newcommand{\bU}{\overline U}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\one}{\overline{\mathbf 1}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\K}{K_n}
+\newcommand{\bY}{\overline Y}
+\newcommand{\bS}{\overline S}
+\newcommand{\bC}{\overline C}
+\newcommand{\bW}{\overline W}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\numberwithin{equation}{section}
+
+\title[One torus direction]{An obstruction bound in one torus direction\\
+via a boundary pairing and angular refinement}
+\author{Zi Wang}
+\address{Peking University, Beijing, China}
+\email{1445734307wz@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 11G50; Secondary 14G40, 11G10, 14K05}
+\keywords{Semiabelian varieties, essential minimum, Deligne pairing, arithmetic Hodge index theorem, angular equidistribution}
+\hypersetup{pdftitle={An obstruction bound in one torus direction via a boundary pairing and angular refinement}}
+
+\begin{document}
+\begin{abstract}
+Let $G$ be an extension of an abelian variety by one multiplicative
+group. We give a proposed lower bound for the essential minimum
+of a transverse subvariety in terms of every geometric obstruction.
+The constant is uniform in the extension and polarization when
+the abelian quotient has geometric Picard number one. In general
+it also depends on the least eigenvalue of a normalized mean
+tangent form of the abelian projection. The argument uses a
+Deligne pairing, the arithmetic Hodge index theorem and a one-variable
+Stokes identity that recovers the original angular resolution
+after changing the weight of the boundary. We include the proof
+independently of the higher-rank heat estimate.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $A/\ol\Q$ be an abelian variety, $g=\dim A\ge1$, $n=g+1$
+and $K=100n$. Let $P\in\Pic^0(A)$ be rigidified, so that
+$G=P^\times$ is an extension of $A$ by $\Gm$. Write
+$\pi:\bG=\PP(\cO\oplus P)\to A$ for the projective bundle of
+lines, with zero and infinity sections $D_0,D_\infty$.
+Fix a symmetric rational ample polarization $M$ of $A$ and a
+positive rational $w$. With pullbacks understood put
+\[
+       N=\tfrac w2(D_0+D_\infty),\qquad L=M+N,\qquad
+       V=\deg_L G=nw(M^g\mid A).
+\]
+Write $\deg_L W=(L^{\dim W}\mid\overline W)$ with the closure in
+$\bG$. The canonical height used on the open is
+\[
+   h_L(x,z)=\htc_M(x)+\tfrac12\sum_v n_v
+                 |w\log\norm z_{\bP,v}|.
+\]
+Use the canonical flat metric on $P$, weights
+$n_v=[k_v:\Q_{v_0}]/[k:\Q]$ in a common number field $k$ and
+absolute arithmetic intersection numbers. Let $X\subsetneq G$ be
+integral and transverse, so $X-X$ generates $G$. Put $r=\dim X\ge1$,
+and denote by $\mu$ the infimum of sublevels Zariski dense in $X$.
+
+Let $Y=\overline{\pi(X)}$ and $s=\dim Y$. Then $Y-Y$ generates $A$,
+so $s\ge1$. At a complex embedding let $\omega=c_1(\bM)$ be the
+invariant positive form, with unitary coordinates normalized by
+$\omega=(\ii/2)\sum_j \dd z_j\wedge\dd\bar z_j$. The mean Hermitian
+projection $Q$ of the translated tangents to $Y$ uses probability
+$\omega^s\mid Y/\deg_M Y$. Its least eigenvalue $\lambda$ satisfies
+$0<\lambda\le1$ and is common to all embeddings, as proved below.
+
+\begin{theorem}\label{main}
+For each integral $X\subseteq Z\subsetneq G$, $a=n-\dim Z$,
+the proposed estimate is
+\begin{equation}\label{answer}
+            \mu\ge K^{-114}\lambda^8
+                          \left(\frac V{\deg_L Z}\right)^{1/a}.
+\end{equation}
+In particular, for $\rk\NS(A_{\ol\Q})=1$ one may replace
+$K^{-114}\lambda^8$ by $K^{-122}$, uniformly in $P,M,w$.
+\end{theorem}
+The numbers are left deliberately large in the denominator.
+The nonsplit case is sensitive to heights on the boundary, which
+need not be nonnegative. The main issue for the obstruction
+estimate is that decreasing $w$ to repair a height inequality
+can worsen the ratio $V/\deg_L Z$ without limit. We use the small
+weight only for equidistribution, then change the angular smoothing
+back before testing $Z$. The only input about heights on abelian
+varieties beyond the standard arithmetic intersection results is
+proved in Sections 2--3. The self-product and reciprocal-density
+methods originate in \cite{V}. This is a paper proof for review,
+with no assertion of a completed formalization.
+
+\section{Canonical classes and the cost of one boundary}
+We first assume $s=r$, so that $X$ is generically finite over its
+image in $A$. Take a smooth projective resolution $W\to\overline X$
+and write $f:W\to A$ for its projection. Continue to use the
+same symbols on $W$. Define
+\begin{align*}
+    D&=(M^r\mid W)>0,\qquad
+    p=(NM^{r-1}\mid W)/D,\qquad
+    H=(\bN\bM^r\mid W)/D,\\
+    F&=wP,\qquad e=\varphi_M^{-1}F,\qquad
+    h=\htc_M(e),\qquad H_0=(\bM^{r+1}\mid W)/D .
+\end{align*}
+Here $\varphi_M(e)=t_e^*M-M$ and points and line bundles may
+be taken modulo torsion with rational coefficients. For local
+computations put $y=w\log\norm z$. The canonical metrics on the
+weighted boundary sections $wD_0,wD_\infty$ have Green functions
+$(-y)^+,y^+$ and their difference is $\overline F$. Their
+average is $\bN$. We use vertical semipositivity of these metrics
+\cite[\S2]{Kuhne}. The underlying $N$ is nef and $N^2=0$ numerically
+by the projective bundle formula and numerical triviality of $P$.
+The class $\bM$ is nef. Generic finiteness makes its underlying
+bundle $M$ big on $W$. Hence $0\le H_0\le(r+1)\mu$
+by the fundamental inequality \cite[Thm.~5.3.2]{YZ2}, since its
+point height is at most $h_L$ on the open.
+
+\begin{lemma}[Mean form]\label{mean}
+There is a symmetric rational class $C$ on $A$ whose Hermitian
+matrix relative to $M$ is $Q$. One has
+\begin{equation}\label{pair}
+       -(\overline F^2\bM^{r-1}\mid W)
+                     =\frac{2D}{r}\htc_C(e)\ge
+                       \frac{2D\lambda}{r}h .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $A\times W$ use projections $p_1,p_2$,
+$u(x,y)=x+f(y)$ and set
+\[
+  \bU=u^*\bM-p_1^*\bM-p_2^*f^*\bM,\qquad
+  C=-\frac r{2D}\,p_{1*}\left(U^2p_2^*M^{r-1}\right).
+\]
+The last expression uses $M$ on $W$. In unitary tangent coordinates
+at a point of full rank, evaluate the invariant form on a unit
+vector $v$ in the first factor. The two mixed curvature terms from
+$U$ give $-2/r$ times the sum of the squared projections of $v$
+on a unitary tangent frame to the image. Indeed at a coordinate
+line the off-diagonal two-form has coefficients the inner products
+with that frame, and interchanging the two middle differentials
+gives the minus sign, with $(r-1)!/r!=1/r$. Integration gives
+$Q$, since generic sheets are counted equally. The determinant
+polynomial $\det(I+tQ)$ is $( (M+tC)^g\mid A)/(M^g\mid A)$
+and is common to all embeddings. A kernel would give a nonzero
+invariant one-form vanishing on all general tangents. Some finite
+sum of differences from $Y$ dominates $A$ by irreducibility and
+stabilization, and the differential is generically surjective.
+This excludes a kernel. Also $\tr Q=r$, $Q\le I$.
+The same assertions with $s$ in place of $r$ follow using a
+resolution of $Y$ when $s<r$. If the Picard number is one, the
+matrix is $(s/g)I$.
+
+Use the adelic Deligne pairing for $p_1$, with entries
+$\bU,\bU,p_2^*\bM,\ldots,p_2^*\bM$. This is a projective flat
+morphism with smooth geometrically connected fibres, so integrability
+and base change apply by \cite[Thm.~4.1.3]{YZ2}. The underlying
+class is $-2DC/r$. The map $[m]\times1$ multiplies $\bU$ by $m$
+by the rigidified biextension identity, including its canonical
+metric. Thus its pairing has a height scaling by $m^2$, equal to
+the canonical one since the underlying bundle is symmetric and
+the difference of the heights is bounded on the projective base.
+The restriction of $\bU$ to $\{e\}\times W$ is $f^*\overline F$
+because the constant fibre at $e$ was subtracted. This proves
+the equality by base change. For the lower bound approximate
+$\lambda$ by smaller rationals $l$. Each $C-lM$ is ample by the
+invariant form criterion, so its canonical height is nonnegative.
+\end{proof}
+
+\begin{lemma}[Boundary cost]\label{cost}
+One has $p>0$, $H\ge0$ and
+\begin{equation}\label{costeq}
+                       h\le 4r^2p H/\lambda^2.
+\end{equation}
+If $p\le\lambda^2 K^{-3}$ then $H\le5\mu$.
+\end{lemma}
+\begin{proof}
+Write $D_+=wD_0$ and $D_-=wD_\infty$ on $W$.
+Both have geometric degree $pD$ against $M^{r-1}$. Use
+$H_\pm=(\bM^r\mid D_\pm)/D$. By induction with the boundary
+sections \cite{CT}, nonnegativity of their Green functions and
+nefness of $\bM$ give $H_\pm\ge0$, $H_++H_-\le2H$. In particular
+\begin{equation}\label{radial}
+       \av{\int |y|\,\dd\rho}\le 2H,\qquad
+       \dd\rho=f^*\omega^r/D ,
+\end{equation}
+where brackets denote weighted summation over the archimedean places.
+
+Put $L_\pm=(\overline F\bM^{r-1}\mid D_\pm)/D$.
+A flat canonical class has zero signed curvature measure against
+any mixed product here. Indeed $\epsilon\bM\pm\overline F$ are
+vertically semipositive for every rational $\epsilon>0$, being
+translated positive classes up to constants. Bound the measure
+between the corresponding multiples of $\epsilon c_1(\bM)$ and
+pass to zero. Therefore induction on the boundary difference gives
+$L_+-L_-=(\overline F^2\bM^{r-1}\mid W)/D$.
+Intersect $\bM^{r-1}$ with the translate of $\bM$ by $te$ on
+$D_\pm$, $t$ rational. The translation identity adds
+$t\overline F$ and a constant of arithmetic degree $t^2h$
+to $\bM$. Nonnegativity gives $H_\pm+t L_\pm+t^2 hp\ge0$.
+Thus $|L_\pm|\le2\sqrt{hpH_\pm}$. By \eqref{pair},
+$2\lambda h/r\le4\sqrt{hpH}$, proving \eqref{costeq}.
+If $p=0$, this forces $F$ torsion. After trivializing a power,
+the monomial gives a nonconstant character on $X$ by transversality.
+Its general fibre has positive degree against $M^{r-1}$ by generic
+finiteness onto the abelian image. This contradicts $p=0$.
+
+Take $\alpha=1/(2r)$, $c=h/(4\alpha)$ and write $\one$ for a
+constant class of absolute degree one. Then
+$\bV=\alpha\bM+\bN+c\one$ is nef. On a boundary section the
+restriction of $\bN$ is $\pm\overline F/2$, since the opposite
+section is disjoint with zero Green value there. Its height over
+a point of abelian height $u$ is bounded below by $-\sqrt{u h}$.
+Now $\alpha u+c\ge\sqrt{u h}$. Off the boundary the height of
+$\bN$ is already nonnegative. To justify the nef assertion,
+one may work on the ambient projective bundle, where the underlying
+class is ample and the metric vertically semipositive. Add a small
+positive constant, approximate by relatively nef model metrics
+with a uniform positive margin on all point heights, then take
+the limit and pull back. This also permits real constant shifts.
+
+Use $(1-\alpha)\bM+\bV$ in the fundamental inequality. Keep the
+term linear in $\bV$ in its nef expansion. The geometric degree is
+$D(1+rp)$ by $N^2\equiv0$, and the essential minimum is $\mu+c$.
+Consequently
+\[
+            (1-\alpha)^r H\le(1+rp)(\mu+c).
+\]
+When $p\le\lambda^2 K^{-3}$ this implies
+$H\le4\mu+4c$ and $4c=2rh\le 8r^3pH/\lambda^2\le H/8$.
+This proves the lemma.
+\end{proof}
+
+
+\section{Two covariance estimates}
+Assume $p\le\lambda^2 K^{-3}$ for Sections 3--5. We obtain two
+estimates on $W$ using only $\bM$ in the background product.
+Write $T=f^*\omega^{r-1}/D$ and
+\[
+  [\beta,\gamma]=-\frac1{2\pi}\beta\wedge(\gamma\circ J)\wedge T,\qquad
+  \cE(F_1)=\int[\dd F_1,\dd F_1],
+\]
+where $J$ is the complex structure. This is a symmetric positive
+pairing of real forms with values in measures. We have
+$[\dd u,\dd v]=\dd u\wedge\dc v\wedge T$ for
+$\dd\dc=(\ii/\pi)\partial\bar\partial$. Cauchy--Schwarz also
+bounds $\beta\wedge\gamma\wedge T/(2\pi)$ in the same norms.
+In unitary flat frames on the open, write
+$y=w\log\norm z$ and $\theta=w\arg z$ for the logarithm and angle
+(the latter with respect to the frame). Thus
+$\dd\theta=2\pi\dc y$ and
+\begin{equation}\label{ortho}
+ [\dd\theta,\dd y]=0,\qquad
+ [\dd\theta,\dd\theta]=[\dd y,\dd y]
+                   =\dd y\wedge\dd\theta\wedge T/(2\pi).
+\end{equation}
+The level measure and strip estimate are
+\begin{equation}\label{strip}
+   \dd\nu=\frac1p c_1(\bN)\wedge T
+             =\frac1{2p}\dd\dc |y|\wedge T,\qquad
+   \int_{|y|\le u}[\dd y,\dd y]\le 2up\quad(u>0).
+\end{equation}
+Here $\nu$ is a probability supported on $y=0$. The potential
+identity holds on the open, with no curvature near either boundary
+since the log is pluriharmonic off its divisor and the boundary
+metrics are flat there. For the strip, convolve the max potential
+in $y$ with a smooth compactly supported probability density $a$.
+The resulting metric is in the same class with curvature
+$a(y)\dd y\wedge\dd\theta/(2\pi)$. Indeed the change of potential is
+constant at both ends. Use smooth majorants of the interval and
+the fixed total mass after wedging with $T$. This also shows that
+the last measure in \eqref{ortho} gives zero mass to the zero level.
+
+\begin{lemma}[Scalar comparison]\label{scalar}
+For smooth real tests $F_v$ on $W$ at the archimedean places,
+\[
+   \av{\left|\int F_v\,\dd(\nu-\rho)\right|}
+      \le K\lambda^{-1}\sqrt{(\mu/p)\av{\cE(F_v)}} .
+\]
+\end{lemma}
+\begin{proof}
+The class $\bN+p\bM+c_1\one$ with $c_1=h/(4p)$ is nef by
+the same argument as in Lemma~\ref{cost}. Nonnegativity of
+its square against $\bM^{r-1}$ gives
+\[
+ -\frac{((\bN-p\bM)^2\bM^{r-1}\mid W)}{D}
+             \le4p(H+c_1)\le K^2 p\mu/\lambda^2 .
+\]
+Indeed the two squares differ in their mixed term by $4pH$
+and the constant shift contributes $4pc_1$. Use \eqref{costeq}
+and $H\le5\mu$. Apply the arithmetic Hodge index theorem
+\cite[Thm.~1.3]{YZ} to the primitive class $\bN/p-\bM$
+plus $t$ times a trivial line bundle with the signed weights
+$\pm F_v$ at infinity, zero at finite places. Its square against
+$\bM^{r-1}$ is nonpositive. The vertical class is integrable
+by adding and subtracting a sufficiently positive model. Pass to
+a totally imaginary field and use conjugate pullbacks with the
+sign chosen independently at the representative embeddings.
+After division by $D$ the quadratic coefficient is
+$-\av{\cE(F_v)}$ by integration by parts. The discriminant gives
+the assertion.
+\end{proof}
+
+Let $P_x$ be the orthogonal projection in $\Lie A$ onto the
+translated image of $T_xW$ at full-rank points, so
+$\int P_x\,\dd\rho=Q$. Its values elsewhere do not affect the
+integrals. For real invariant orthonormal coordinates $x_i$ on
+the abelian cover,
+\begin{equation}\label{projection}
+ [\dd x_i,\dd x_j]=\frac{(P_{x,\R})_{ij}}{2\pi r}\,\dd\rho,\qquad
+           \sum_i[\dd x_i,\dd x_i]=\dd\rho/\pi ,
+\end{equation}
+by computing in tangent frames. These are identities of smooth
+forms on the full-rank locus and the exceptional analytic subset
+has zero mass for the smooth forms.
+
+\begin{lemma}[Abelian comparison]\label{abelian}
+With $F_*=\max_v\norm{F_v}_\infty$,
+\[
+   \av{\norm{\int F_v(P_x-Q)\,\dd\rho}_{\HS}}
+         \le K^2\mu^{1/4}F_*^{1/2}\av{\cE(F_v)}^{1/4}.
+\]
+The norm is the complex Hilbert--Schmidt norm.
+\end{lemma}
+\begin{proof}
+Subtract the $\rho$-mean at each place and denote the centred
+functions by $F$. Their sup norms are at most $2F_*$.
+On $W^2$ write $f_i=f\circ\mathrm{pr}_i$ and set
+\[
+  \bM_i=f_i^*\bM,\quad \bS=\bM_1+\bM_2,\quad
+  \bU=(f_1+f_2)^*\bM-\bS,\qquad \bC=\bM_1^{r-1}\bM_2^{r-1}.
+\]
+The classes $\bS\pm\bU$ are nef by the canonical parallelogram
+identity. The local forms are
+\[
+   S^2 C=2D^2\dd\rho(x)\dd\rho(y),\qquad SU C=0,\qquad
+   U^2 C=-2D^2r^{-2}\tr(P_xP_y)\dd\rho(x)\dd\rho(y).
+\]
+For the last formula the off-diagonal curvature block in unitary
+tangent frames $T_x,T_y$ is $T_x^*T_y$, whose squared norm is
+$\tr(P_xP_y)$. The two orders give the factor two and wedging
+against the two $(r-1)$-st powers gives $1/r^2$ with the minus
+sign from exchanging differentials.
+
+Put $\beta=\tr(Q^2)/r^2\le1$. The two classes
+$\pm U+\beta S$ are primitive against $(S\pm U)C$. Let $\bW$
+be vertical with archimedean weights $F(x)F(y)$. Apply the
+index theorem to $\pm\bU+\beta\bS+t\bW$ against the corresponding
+product. To ensure bigness, add $\delta\bS$ to each of its
+$2r-1$ nef factors and recompute $\beta$ from the perturbed
+geometric primitivity. Its denominator tends to $2D^2$.
+Use rational $\delta,t$, then take limits. The sum $\bS$ is
+geometrically big since $f$ is generically finite onto its image.
+
+Average over signs and divide by $D^2$ to get $a+2tb-t^2 e_0\le0$.
+The expansion and positivity of $(\bS\pm\bU)^2\bS\bC$ give
+\[
+  0\le-a\le (1+2\beta)\bS^3\bC/D^2
+            =6(1+2\beta)H_0\le18(r+1)\mu .
+\]
+The middle equality uses projection to the two factors.
+The local forms and centring give
+\[
+  |b|=\frac2{r^2}\av{\norm{\int FP_x\,\dd\rho}_{\HS}^2},
+             \qquad e_0\le 8F_*^2\av{\cE(F)}.
+\]
+Indeed $\bW\bS^2\bC=0$, and in the quadratic term integration
+by parts differentiates one variable at a time, the cross terms
+vanishing by bidegree. Apply $b^2\le(-a)e_0$ and Cauchy--Schwarz.
+This calculation adapts the self-product test of \cite{V} without
+resolving $Q$ into spectral blocks.
+\end{proof}
+
+
+\section{One angular equation}
+On the cover use the abelian axes and the complex coordinate
+$y+\ii\theta$, in unitary parallel frames of the flat bundle.
+The period lattice acts by translations, with a constant angular
+shift over each abelian period. It acts trivially on $y$.
+The compact group at $y=0$ is denoted $K_v^0$ and its Haar
+probability by $\Lambda_v$. We write $\rho^0$ for the projection of
+$\rho$ to it. A function on $K_v^0$ is lifted independently of $y$.
+
+Take a smooth even cutoff $0\le\chi\le1$ equal to one up to
+absolute value one and zero from two on, nonincreasing on the
+positive half-line, $|\chi'|\le3$. Set
+$\chi_s(y)=\chi(y/s)$ and
+$\kappa_s(y)=-\operatorname{sgn}(y)\chi_s'(y)$ for $s>0$.
+The following estimate is local. It does not need small $p$.
+For a bounded real function $f_0$ on $K_v^0$ with $|f_0|\le1$,
+let $f$ denote its Gaussian smoothing with angular variance $2b^2$
+and abelian covariance at least $2t I$ with independent blocks.
+For $F=b\partial_\theta f$ and $J_2=b^2\partial_\theta^2 f$,
+uniformly on the cover,
+\begin{equation}\label{gauss}
+ |F|,\,|J_2|\le2,\quad
+ |\partial_{x_i}F|,\,|\partial_{x_i}J_2|\le2/\sqrt t,\quad
+ |\partial_\theta J_2|\le2/b .
+\end{equation}
+The same bounds as for $J_2$ hold for
+$t\partial_{x_i}\partial_{x_j} f$. For instance the Gaussian of
+covariance $2S$ has derivative of order $l$ in directions $v_j$
+of $L^1$ norm at most $\sqrt{l!/2^l}\prod_j|S^{-1/2}v_j|$.
+To see this whiten the Gaussian and use Cauchy--Schwarz for the
+Hermite polynomial of that derivative. For standard normal
+variables its second moment is the sum over permutations of products
+of pairwise inner products of the direction vectors, as follows by
+differentiating $\mathbb E e^{a\cdot X-|a|^2/2}e^{b\cdot X-|b|^2/2}
+=e^{a\cdot b}$. This proves the stated derivative bounds for $l\le3$.
+
+\begin{lemma}[One-angle Stokes estimate]\label{stokes}
+For every $s>0$,
+\begin{equation}\label{angle}
+   |\nu(J_2)|\le K^2\left(
+       \sqrt{\frac{s}{pt}}+
+           \frac b s\sqrt{\frac{s}{pt}\,\rho\{|y|\ge s\}}\right).
+\end{equation}
+In particular with $s=b$ the bound is $2K^2\sqrt{b/(pt)}$.
+\end{lemma}
+\begin{proof}
+The identity for $\nu$ in \eqref{strip} gives after integration by parts
+\[
+  \int J_2\,\dd\nu
+    =-\frac1{2p}\int\chi_s\operatorname{sgn}(y)
+                           [\dd J_2,\dd y]
+      +\frac1{2p}\int\kappa_s J_2 [\dd y,\dd y].
+\]
+Regularizing the absolute value is justified by \eqref{strip}
+and Cauchy--Schwarz since the zero level has zero mass for
+$[\dd y,\dd y]$. The angular derivative in the first term vanishes
+by \eqref{ortho}. The horizontal energy on any set is at most
+$8g/t$ times its $\rho$-mass, by \eqref{projection} and \eqref{gauss}.
+Thus the first term has absolute value at most
+$(2p)^{-1}\sqrt{(8g/t)4sp}$.
+
+For the second term use the exact identity
+\[
+             \int\kappa_s\,\dd y\wedge\dd F\wedge T/(2\pi)=0.
+\]
+Indeed $\kappa_s\dd y$ is closed and the radial cutoff gives compact
+support on the open resolution. The angular term equals
+$b^{-1}\int\kappa_s J_2[\dd y,\dd y]$. The remaining term uses
+only the horizontal differential and is supported on
+$s\le|y|\le2s$. Its absolute value is at most
+\[
+             (3/s)\sqrt{4sp\,(8g/t)\rho\{|y|\ge s\}}.
+\]
+Multiply by $b/(2p)$ and combine. This is the cancellation
+specific to one angle. The second part of the argument does
+not differentiate $F$ twice along the subvariety.
+\end{proof}
+
+\section{A compact heat estimate with one change of time scale}
+For $R>0$ let $\mathcal P_R$ denote compact Gaussian smoothing with
+real abelian variance $2R$ and angular variance $2R^2$. We work
+in the scaled coordinates for which $p\le\lambda^2K^{-3}$.
+
+\begin{theorem}\label{heat}
+For $0<\epsilon<1$ and $\mu\le\epsilon R$ one has
+\begin{equation}\label{TV}
+   \av{\norm{\mathcal P_R\rho^0-\Lambda}_{\TV}}
+            \le K^{10}\lambda^{-1}\epsilon^{1/6},
+\end{equation}
+where total variation is dual to the bound $|f_0|\le1$. If
+$p=\lambda^2K^{-3}$, one also has
+\begin{equation}\label{TVlevel}
+    \av{\norm{\mathcal P_R\nu-\Lambda}_{\TV}}
+            \le K^{11}\lambda^{-2}\epsilon^{1/6}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+At each archimedean place take a test $|f_0|\le1$ and smooth for
+$t\ge R$ by the independent real covariances
+\[
+      2(RI+(t-R)Q_{\R}/\lambda),\qquad
+                     2b^2,\qquad b=\max(R,pt).
+\]
+Write $f_t$ for the result. The abelian covariance is at least
+$2tI$, and $f_R=\mathcal P_R f_0$ since $p\le1$.
+Both blocks tend to infinity, so $f_t$ tends uniformly to its Haar
+average by trigonometric approximation. At $t\ne R/p$,
+\begin{equation}\label{time}
+  t\partial_t f_t
+    =\lambda^{-1}t\tr(Q_\R\nabla_x^2 f_t)
+        +2{\bf1}_{pt>R}\, b^2\partial_\theta^2 f_t .
+\end{equation}
+The derivative is at fixed coordinates. For estimates at this time
+put
+\begin{equation}\label{parameters}
+     x_*=\frac{pt}b,\qquad u=\frac{\epsilon R}b,\qquad
+                   s=b u^{1/3}x_*^{-1/2}.
+\end{equation}
+Both $x_*$ and $u$ are at most one, and $b\le t$.
+Unlike $f_t$, the cutoff $\chi_s$ will never be differentiated in time.
+
+\paragraph{Energy of a test.}
+For any $J$ equal to $b^2\partial_\theta^2 f_t$ or to
+$t\partial_{x_i}\partial_{x_j}f_t$, \eqref{radial} gives
+\begin{equation}\label{tail}
+          \av{\rho\{|y|\ge s\}}\le 10\mu/s
+                            \le10 u^{2/3}\sqrt{x_*}.
+\end{equation}
+By the product rule, \eqref{gauss}, \eqref{projection} and
+\eqref{strip} one has
+\begin{equation}\label{energy}
+ \cE(\chi_s J)\le K^2(1/t+ps/b^2+p/s)
+                    \le K^3/(t u^{1/3}).
+\end{equation}
+The three terms correspond to the horizontal differential, the
+angular derivative and the derivative of the cutoff. In the second
+step use $tps/b^2=u^{1/3}\sqrt{x_*}$ and
+$tp/s=x_*^{3/2}u^{-1/3}$.
+
+\paragraph{Abelian part.}
+First insert $\chi_s$ in the integral of
+$t\tr(Q_\R\nabla_x^2 f_t)$ against $\rho$. The average absolute
+cost is at most $K^2 u^{2/3}\sqrt{x_*}$ by \eqref{tail}.
+Replace $Q$ by $P_x$ there. For each real pair of axes the error
+is at most the left side of Lemma~\ref{abelian} with
+$F_v=\chi_s t\partial_{x_i}\partial_{x_j} f_t$, since a real entry is
+bounded by the complex Hilbert--Schmidt norm. After summing,
+\eqref{energy} bounds the average error by
+\[
+       K^6\left(\frac{\mu}{t u^{1/3}}\right)^{1/4}
+                 \le K^6 u^{1/6}(b/t)^{1/4}.
+\]
+
+For the remaining term use
+\[
+          \sum_i\int[\dd(\chi_s t\partial_{x_i}f_t),\dd x_i]=0
+\]
+by Stokes and closedness of $\dc x_i$.
+The abelian derivatives give the integral with $P_{x,\R}$ divided
+by $2\pi r$, by \eqref{projection}. The other terms use
+$|t\partial_{x_i}f_t|\le2\sqrt t$ and
+$|t\partial_\theta\partial_{x_i}f_t|\le2\sqrt t/b$.
+For the derivative of the cutoff one may restrict the horizontal
+energy to the tail in \eqref{tail}. By Cauchy--Schwarz and
+\eqref{strip} the total average cost including $2\pi r$ is at most
+\begin{equation}\label{Abound}
+ K^4\left(\frac{\sqrt{tps}}b+\frac{\sqrt{tp\mu}}s\right)
+                    \le K^5 u^{1/6} x_*^{1/4}.
+\end{equation}
+The second term in parentheses is at most $u^{1/6}x_*$.
+This controls all the horizontal terms in \eqref{time} after
+multiplication by $\lambda^{-1}$.
+
+\paragraph{Angular part.}
+It appears only for $b=pt$, $x_*=1$. Insert $\chi_s$,
+use Lemma~\ref{scalar} to replace $\rho$ by $\nu$, and recall
+that $\chi_s=1$ on the support of $\nu$. The average absolute
+error for $J_2=b^2\partial_\theta^2 f_t$ is at most
+\[
+    20 u^{2/3}+
+       K^3\lambda^{-1}\sqrt{\frac{\mu}{pt u^{1/3}}}
+                      \le K^4\lambda^{-1}u^{1/3}.
+\]
+Lemma~\ref{stokes} and \eqref{tail} bound the remaining mean of
+$|\nu(J_2)|$ by $K^3u^{1/6}$, since $s/b=u^{1/3}$.
+
+\paragraph{Time integral.}
+Combining the estimates gives
+\[
+ \av{\left|\int t\partial_t f_t\,\dd\rho\right|}
+      \le K^8\lambda^{-1} u^{1/6}
+                     \big(x_*^{1/4}+(b/t)^{1/4}\big).
+\]
+The integral in $\dd t/t$ of the last two factors, divided by
+$\epsilon^{1/6}$, can be evaluated explicitly. Put $z=\log(1/p)$.
+The intervals before and after $R/p$ contribute respectively
+\[
+ \int_0^z\left(\ee^{(u-z)/4}+\ee^{-u/4}\right)\dd u
+          =8(1-p^{1/4}),\qquad
+ \int_0^\infty(1+p^{1/4})\ee^{-v/6}\dd v=6(1+p^{1/4})
+\]
+using $u=\log(t/R)$ and $v=\log(pt/R)$ as dummy variables.
+The sum is $14-2p^{1/4}\le14$. This proves \eqref{TV}
+by independent duality at each representative embedding.
+For \eqref{TVlevel} apply Lemma~\ref{scalar} once to
+$\chi_R\mathcal P_R f_0$. Its energy is at most $K^3/R$
+by the first bound in \eqref{energy} with $s=b=t=R$,
+valid also for this smoothed test. The cost is at most
+$K^3\lambda^{-1}\sqrt{\epsilon/p}$ and the tail on $\rho$
+costs at most $10\epsilon$. Insert $p=\lambda^2 K^{-3}$
+and use \eqref{TV}.
+\end{proof}
+
+
+\section{Return to the prescribed weight}
+Use the original $w$ and $p$, so the hypothesis on $p$ in Sections
+3--5 no longer needs to hold. Let $\mathcal H_R$ denote full heat,
+of variance $2R$ on the abelian axes and $2R^2$ on the angle and
+the real logarithm. The compact Haar law $\Lambda$ is viewed as
+a measure on the full group supported at $y=0$.
+\begin{prop}\label{upgrade}
+If $\mu\le K^{-110}\lambda^8 R$, there is an archimedean family
+of probabilities $\sigma$ supported on $X$ such that
+\[
+                  \av{\norm{\mathcal H_R\sigma-
+                                \mathcal H_R\Lambda}_{\TV}}<1 .
+\]
+\end{prop}
+\begin{proof}
+For $p\le p_0=\lambda^2 K^{-3}$ take $\sigma=\rho$.
+Equation \eqref{TV} bounds the compact error with
+$\epsilon=K^{-110}\lambda^8$. Add independent radial smoothing
+on both sides. Replacing $\rho^0$ by $\rho$ before smoothing
+costs at most $\int |y|\,\dd\rho/R$ by the $L^1$ derivative
+of a translated Gaussian. Its mean is at most $10\epsilon$ by
+\eqref{radial} and Lemma~\ref{cost}, so the sum is less than one.
+
+For $p>p_0$ multiply the toric weight by $\tau=p_0/p$. The
+number $\lambda$ is unchanged and the new essential minimum is
+at most $\mu$. The normalized level measure $\nu$ is unchanged because
+both its numerator and denominator are multiplied by $\tau$.
+The proofs also hold for real weights by approximation. In
+particular $p,H$ scale linearly and $h$ quadratically in the
+weight, while essential minima are continuous on positive
+weights by pointwise comparison of nonnegative summands. Take
+\[
+                   S=K^{-19}\lambda^2 R,\qquad
+                 \epsilon'=K^{-91}\lambda^6 .
+\]
+Apply \eqref{TVlevel} at scale $S$ in the new weight, since
+$\mu\le\epsilon' S$. In the original coordinates the abelian
+variance is $2S$ and the angular variance is $2(S/\tau)^2$.
+By extra convolution increase the abelian variance to $2R$ and
+the angular radius to $b_0=\max(R,S/\tau)$. To retain the sharper dependence on $\lambda$, use the two terms
+of the proof of \eqref{TVlevel} before its last simplification.
+Together with the tail, they bound the mean distance to compact Haar by
+\begin{equation}\label{three}
+ K^{10}\lambda^{-1}(\epsilon')^{1/6}
+       +K^3\lambda^{-1}\sqrt{\epsilon'/p_0}+10\epsilon'<1/4 .
+\end{equation}
+The first term cancels $\lambda$ exactly and the second retains
+one positive power of $\lambda$.
+
+It remains to \emph{decrease} the angular radius to $R$ if
+$b_0>R$. For fixed abelian variance $2R$, write $f_b$ for Gaussian
+smoothing of a compact test of sup norm at most one at angular
+radius $b$. Then $\partial_b f_b=2b\partial_\theta^2 f_b$.
+Use Lemma~\ref{stokes} in the original frame with $s=b$ and $t=R$.
+It gives
+\[
+ \left|\int(f_{b_0}-f_R)\,\dd\nu\right|
+     \le 4K^2\int_R^{b_0}\sqrt{\frac b{pR}}\,\frac{\dd b}b
+     \le8K^2\sqrt{\frac{b_0}{pR}}
+     =8K^{-6}.
+\]
+The equality uses $b_0=S/\tau$ in this case.
+Taking $\sigma=\nu$ and adding the same radial Gaussian on both sides
+now proves the assertion. No projection in the logarithmic direction
+costs anything on $\nu$.
+\end{proof}
+
+\section{The obstruction test}
+We include the analytic test for completeness. In a fixed embedding
+the scaled metric on the group is
+\[
+          |dx|^2/R+(\dd y^2+\dd\theta^2)/R^2 .
+\]
+The flat frames give a Euclidean cover of complex dimension $n$,
+and the period lattice has rank $2g+1$ in $y=0$ with scaled
+covolume $V_c=2\pi w (M^g\mid A)/(g!R^n)$. The angular shifts
+over base periods do not change this determinant. In this section
+all volumes and densities refer to the scaled metric, and $P_s$
+is full heat of variance $2s$ there. In particular $P_1=\mathcal H_R$.
+
+Let $Z$ have dimension $d=n-a$. Its periodic lift has Euclidean
+volume $\dd S_Z$ of real dimension $2d$. Use
+\[
+        F_s(z)=(4\pi s)^{-n}
+                 \int_{\widetilde Z}\ee^{-|v-z|^2/(4s)}\,\dd S_Z(v).
+\]
+The lift has polynomial volume growth for each fixed instance.
+Here is the volume calculation, also needed below. In one period
+cell the volume form on $Z$ is the restriction of
+\[
+     \frac{\omega^d}{d!R^d}+
+         \frac{\omega^{d-1}}{(d-1)!R^{d+1}}\dd y\wedge\dd\theta .
+\]
+The first term is integrable and the second has mass growing at
+most linearly with the width of a radial strip, by the shifted
+potential argument of \eqref{strip} on $Z$.
+Only polynomially many cells meet a ball on the cover.
+These facts justify differentiation and Gaussian cutoffs below.
+
+For fixed $z,s$ normalize the weight in $F_s$ to a probability,
+write $m_0$ for its mean and $\Pi_v$ for the real tangent projection.
+The identities
+\[
+   \mathbb E\Pi_v(v-z)=0,\qquad
+              \mathbb E|\Pi_v(v-z)|^2=4ds
+\]
+follow by stationarity. Indeed on a complex tangent plane tangential
+divergence times volume is the restriction of the Lie derivative
+of the ambient K\"ahler $d$-th power divided by $d!$.
+It is exact, so its integral is zero for compactly supported
+fields by Stokes on a lifted resolution. Use the Gaussian times
+a constant vector and the Gaussian times $v-z$, with cutoffs.
+Thus $\mathbb E\langle v-m_0,\Pi_v(v-z)\rangle=4ds$,
+giving $\mathbb E|v-m_0|^2\ge4ds$ by Cauchy--Schwarz.
+It follows that
+\[
+       \Delta\log F_s=-n/s+\mathbb E|v-m_0|^2/(4s^2)\ge-a/s .
+\]
+By the heat equation $s^a F_s$ is nondecreasing.
+At regular points rescale the tangent plane and extend by
+continuity to get $F_s(z)\ge(4\pi s)^{-a}$ on $Z$.
+
+As $(\partial_s+\Delta)(1/F_s)=-2\Delta\log F_s/F_s$,
+the function $(1+u)^{-2a}/F_{1+u}$ has nonpositive
+$\partial_u+\Delta$. Apply It\^o's formula on the cover with
+Brownian covariance $2u I$, stopping on exit from a ball or at
+time one. Fatou as the radius tends to infinity gives
+$P_1(1/F_2)\le4^a/F_1$. Hence for any probability $\sigma$ on
+$X\subseteq Z$, the density $G_1$ of $P_1\sigma$ satisfies
+\[
+                            \int G_1/F_2\le(16\pi)^a.
+\]
+For the density $J_1$ of $P_1\Lambda$, heat symmetry gives
+\begin{align*}
+   \int J_1 F_2
+    &=V_c^{-1}\int_Z (12\pi)^{-1/2}\ee^{-|y/R|^2/12}\,\dd S_Z\\
+    &\le\frac{1}{V_c R^d}
+          \left(\frac{(M^d\mid Z)}{d!}
+                  +\frac{2\pi(M^{d-1}N\mid Z)}{(d-1)!}\right)
+      \le R^a\frac{n!\deg_L Z}{d!\,V}.
+\end{align*}
+For the first term drop the Gaussian density, which is at most one.
+For the second use the probability density
+$(12\pi)^{-1/2}\ee^{-|y/R|^2/12}/R$ in the smoothing calculation
+of \eqref{strip}, obtained by compactly supported approximation.
+This is where we use the original $N$, regardless of the temporary
+change in Section 6.
+
+Set $R=(Vd!/(n!\deg_L Z))^{1/a}/(64\pi)$. By Cauchy--Schwarz,
+$\int\min(G_1,J_1)\le\int\sqrt{G_1J_1}\le2^{-a}$.
+Thus at each embedding the full heat distance is at least
+$2(1-2^{-a})\ge1$. Proposition~\ref{upgrade} implies
+$\mu>K^{-110}\lambda^8 R$, which proves \eqref{answer} in the
+generically finite case since $(d!/n!)^{1/a}\ge1/n$.
+
+\subsection{The case of a full torus fibre}
+If $s=r-1$ then $X=\pi^{-1}Y$ by dimension and irreducibility,
+and $\mu_L(X)\ge\mu_M(Y)$. The latter minimum satisfies the
+abelian version
+\[
+       \mu_M(Y)\ge K^{-112}\lambda^8
+          \left(\frac{\deg_M A}{\deg_M Z_0}\right)^{1/a}
+\]
+for each integral obstruction $Z_0$ in $A$ of codimension $a$.
+For clarity, use a resolution of $Y$ in Lemma~\ref{abelian}
+with $s$ replacing $r$. There are no toric classes.
+Run the abelian covariance of Section 5 from $t=R$ to infinity
+without a cutoff. The projected Hessian integrates to zero by
+Stokes and only the covariance error remains. Its bound in
+logarithmic time is $K^6\lambda^{-1}(\mu_M(Y)/t)^{1/4}$,
+since the scaled Hessian test has energy at most $8g/t$.
+Its integral is at most $4K^6\lambda^{-1}(\mu_M(Y)/R)^{1/4}$.
+The preceding volume argument on the compact abelian torus uses
+complex dimension $g$, covolume $(M^g\mid A)/(g!R^g)$ and only
+the first volume term, giving the stated bound with
+$R=(\deg_M A\,(g-a)!/(g!\deg_M Z_0))^{1/a}/(64\pi)$.
+
+Intersect the closure of $Z$ with the zero section, a proper
+intersection since $Z$ meets $G$. This cycle contains $Y$ since
+the closure of $X$ contains every projective fibre over $Y$.
+Choose a component $Z_0$ containing $Y$. It has codimension $a$
+in $A$ and $\deg_L Z\ge d w\deg_M Z_0$, since the two boundary
+sections are numerically equivalent. The ambient degree is
+$nw\deg_M A$, so the remaining factor costs at most $n$.
+This finishes Theorem~\ref{main}. In the Picard number one case
+use $\lambda=s/g\ge1/g$.
+
+\section{A relative consequence in an arbitrary extension}
+Let $G_*$ be any extension of an abelian variety $A_*$ by $\Gm^b$,
+with the fibre product of the projective-line bundles as compactification.
+Use the analogous height $h_*$ and polarization $L_*$ with positive
+rational weights $w_i$, $1\le i\le b$. Write $H$ for the smallest
+coset containing an integral $X$, and $H^0$ for its underlying
+connected subgroup. Suppose $X\subsetneq H$. Define the relative
+obstruction index by
+\[
+   \delta_H(X)=\min_{X\subseteq Z\subsetneq H}
+        \left(\frac{\deg_{L_*}Z}{\deg_{L_*}H}\right)^{1/(\dim H-\dim Z)}
+\]
+over integral $Z$.
+
+\begin{cor}\label{relative}
+Suppose the torus rank of $H^0$ is one and its abelian quotient
+has geometric Picard number one. Then the proposed bound is
+\[
+           \mu_{h_*}(X)\ge
+               \frac{(100\dim H)^{-122}}{4\,\delta_H(X)} .
+\]
+No rank restriction on the ambient torus is required.
+\end{cor}
+\begin{proof}
+Choose $x_0\in X$ of height at most $\mu_{h_*}(X)+\epsilon$.
+Translate by $-x_0$. Translations extend to the compactification
+and preserve numerical classes by connectedness. The minimum
+on the translated set is at most $4(\mu_{h_*}(X)+\epsilon)$ by
+the quadratic parallelogram law on the abelian part and the
+triangle inequality on each logarithm. The latter follows from
+the isometric group law on the rigidified flat lines.
+
+Let $B$ be the abelian quotient of $H^0$, $P'$ its extension
+class, and $u:B\to A_*$ the induced homomorphism, finite onto its
+image. Indeed the kernel upstairs is contained in the ambient
+torus and its identity component is the torus of $H^0$. Write
+$v_i\in\Z$ for the weights of the torus inclusion. The extension
+identities give $u^*P_i=v_i P'$ for the ambient flat classes $P_i$.
+This is the usual pullback and pushout description of extensions
+by $\Gm$, or follows by taking the associated punctured lines.
+The identifications are isometries for the rigidified flat metrics.
+Consequently on $H^0$ the abelian polarization is $u^*M_*$,
+ample by finiteness, and the single toric weight is
+$\sum_i w_i|v_i|>0$.
+
+For the degree calculation the map extends from the projective
+bundle of $P'$ to the ambient compactification by the same powers,
+interchanging zero and infinity for negative $v_i$ and using the
+constant unit section when $v_i=0$. It is proper and has degree
+one on each relevant image since the restriction on the open
+is the subgroup embedding. The two boundary sections in the
+$i$-th factor pull back in sum with multiplier $|v_i|$.
+Thus the geometric degrees just used in Theorem~\ref{main} equal
+the given ambient degrees on the translated coset and on every
+translated obstruction. By minimality the translated $X$ is
+transverse there. Apply the theorem and let $\epsilon$ decrease
+to zero.
+\end{proof}
+
+\section{Sharpness and a check on the eigenvalue}
+The degree exponent is forced even in a family of genuinely nonsplit
+extensions over a fixed abelian variety. Fix a nontorsion $P$ and
+a transverse $X$ of codimension $c$. Take $P_m\in\Pic^0(A)$ with
+$mP_m=P$. The extension defined by $P_m$ maps finitely to $G$
+by $[m]$ on the base and the $m^2$-th power in the fibres since
+$[m]^*P=mP=m^2P_m$. Use the rigidified identity so that it respects
+the canonical metrics. The map extends to the two projective bundles
+by taking powers of the two line coordinates and has degree $m^{2n}$.
+The pullback polarization is $m^2$ times the analogous source
+polarization. For every component $X_m$ above $X$ in the open,
+\[
+       \mu_{L_m}(X_m)=\mu_L(X)/m^2,\qquad
+       \deg_{L_m}X_m\le m^{2c}\deg_L X.
+\]
+Indeed the open isogeny is finite \'etale and each component
+dominates $X$. Use projection on the closures and the degree of
+the ambient map for the inequality. As transversality is preserved,
+this precludes a smaller exponent than $1/c$ in a uniform degree
+bound, in particular over a Picard-number-one base.
+It does not assert sharpness with the extension held fixed.
+
+The auxiliary eigenvalue need not be bounded below just from
+transversality. For instance let $A=E^2$ with its product
+principal polarization and take a smooth integral curve in the
+ample product system of bidegree $(3,m)$, $m\ge3$. Its mean form
+is diagonal with entries $m/(m+3),3/(m+3)$, by integrating the
+coordinate forms and the off-diagonal forms against its divisor
+class. These projected curves occur already for their full
+inverse images in any extension of $A$ by $\Gm$. This illustrates
+the parameter in the proof and leaves open whether a stronger
+constant is possible for a general abelian quotient.
+
+\begin{thebibliography}{99}
+
+\bibitem{CT} A.~Chambert-Loir and A.~Thuillier,
+\href{https://arxiv.org/abs/math/0612556}{Mesures de Mahler et
+\'equidistribution logarithmique}, Ann. Inst. Fourier \textbf{59} (2009).
+
+\bibitem{Kuhne} L.~K\"uhne,
+\href{https://arxiv.org/abs/1808.00855}{Points of small height on
+semiabelian varieties}, J. Eur. Math. Soc. \textbf{24} (2022), 2077--2131.
+
+\bibitem{V} Z.~Wang,
+\href{https://github.com/Zzi-Wang/elliptic-lehmer-bounds/blob/8ff877ff1d248e5e708bf9deeaa74ccc5d029e64/tex/effective-bogomolov.tex}
+{Effective Bogomolov bounds on abelian varieties}, research draft,
+29 December 2026.
+
+\bibitem{YZ} X.~Yuan and S.-W.~Zhang,
+\href{https://arxiv.org/abs/1304.3538}{The arithmetic Hodge index theorem
+for adelic line bundles I}, Theorem 1.3.
+
+\bibitem{YZ2} X.~Yuan and S.-W.~Zhang,
+\href{https://arxiv.org/abs/2105.13587}{Adelic line bundles on
+quasi-projective varieties}, especially Theorems 4.1.3 and 5.3.2.
+\end{thebibliography}
+\end{document}

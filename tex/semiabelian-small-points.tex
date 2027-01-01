@@ -1,0 +1,547 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{elliptic}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ol}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bL}{\overline L}
+\newcommand{\bM}{\overline M}
+\newcommand{\bP}{\overline P}
+\newcommand{\bN}{\overline N}
+\newcommand{\bB}{\overline B}
+\newcommand{\bR}{\overline R}
+\newcommand{\bG}{\overline G}
+\newcommand{\bH}{\overline H}
+\newcommand{\bV}{\overline V}
+\newcommand{\bU}{\overline U}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\one}{\overline{\mathbf 1}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\K}{K_n}
+\newcommand{\bX}{\overline X}
+\newcommand{\Tor}{\mathrm{tors}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\hF}{h_{\mathrm F}}
+\newcommand{\cL}{\mathcal L}
+\numberwithin{equation}{section}
+
+\title[Small points on semiabelian varieties]{Interpolation with twisted theta sections\\
+and small points on semiabelian varieties}
+\author{Zi Wang}
+\address{Peking University, Beijing, China}
+\email{1445734307wz@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 11G50; Secondary 14G40, 14K25, 11G10}
+\keywords{Semiabelian varieties, small points, theta functions, interpolation determinants, Faltings height}
+\hypersetup{pdftitle={Interpolation with twisted theta sections and small points on semiabelian varieties}}
+
+\begin{document}
+\begin{abstract}
+We combine a height estimate for the vertex coefficients of projected
+equations with an interpolation determinant on projective-line bundles.
+The point of the argument is that the error caused by translating
+the theta sections is quadratic in the chosen toric weight, whereas
+the essential minimum loses only one power of this weight.
+Subject to the stated height inputs this gives an explicit, very large
+polynomial bound in the degree and the Faltings height of the abelian
+quotient for fixed dimension. The coefficients of the equations and
+the heights of the extension classes are absent from the output.
+\end{abstract}
+\maketitle
+
+\section{Setting and conditional result}
+Work over $\ol\Q$. Take $G$ an extension of $A$ by $\Gm^b$
+of dimension $n=g+b\ge1$, given by rigidified flat bundles
+$P_i\in\Pic^0(A)$, with $g=\dim A$. Use the compactification
+by the product over $A$ of the projective bundles of lines
+$\PP(\cO\oplus P_i)$. Write $N_i$ for the half sum of the two
+boundary sections in coordinate $i$ and set
+\[
+   L=M+\sum_iN_i,\qquad
+   h(x,z)=\htc_M(x)+\tfrac12\sum_{v,i} n_v|\log\norm{z_i}_{\bP_i,v}|
+\]
+for $M$ integral, symmetric and ample. Absolute normalizations
+are used throughout. The degree $\deg X=(L^{\dim X}\mid\bX)$ is
+integral since each half boundary is numerically either section.
+Use $D_z(Z)=\sum_U (\deg U) z^{\dim U}$ over the components of
+a reduced closed set, with $z$ a positive real weight. The Faltings height is the normalized stable one in
+\cite[Def.~2.1]{Paz}.
+
+The argument is conditional on the following estimates of the
+companion drafts, which still require independent review.
+For transverse $U$ of positive dimension, proper in a semiabelian
+variety of dimension at most $n$, write $d=\deg U$ and
+$\mu(U)$ for the essential minimum. Use $K=10^4(n+1)$.
+The input from \cite[Thm.~1]{proj} is
+\begin{equation}\label{lower}
+                 \mu(U)\ge K^{-10}d^{-1} .
+\end{equation}
+Indeed $10^{-20}/(136n^9)\ge K^{-10}$. This use of
+\cite{proj} requires its direct projection argument and does not
+use the higher-rank heat hypothesis in its Section 5. If the connected toric stabilizer
+of $U$ is trivial, we also use
+\begin{equation}\label{upper}
+     \Omega:=\max_i h^\vee(P_i)
+                    \le (Kd)^{50n}\mu(U),
+    \qquad h^\vee(P)=\htc_M(\varphi_M^{-1}P).
+\end{equation}
+This follows from \cite[Prop.~3 and \S4]{proj} specialized to
+the full rank of the vertex differences. For clarity, choose $b$
+independent such rows with entries of absolute value at most $d$.
+The inverse matrix has row sums of absolute values at most
+$b!d^{b-1}$ by cofactors. Each row gives a flat class of height
+at most $K^{12}d^2(2d)^{4g}\mu(U)$ by that proposition and the
+integral estimate for the least eigenvalue there. Apply the
+triangle inequality for the square root of the height. For a
+pure torus or an abelian variety take $\Omega=0$.
+We also use the principal theta frame estimate proved in
+\cite[\S2]{SP}. Its application here is recalled below.
+
+\begin{theorem}\label{count}
+Under these inputs, for an integral closed $X\subseteq G$ of
+dimension $r$ and degree $D$, set
+\[
+ \begin{gathered}
+ F_A=\left\lceil\max(1,\hF(A))\right\rceil,\quad
+ U_0=K(1+D)(1+F_A),\\
+ e=300n(n+3)+2,\qquad
+ \mathcal M=U_0^{\,e^{n+1}} .
+ \end{gathered}
+\]
+Take $F_A=1$ if $A$ is a point. For either choice of $S$,
+\[
+       S=\{x\in X(\ol\Q):h(x)\le\mathcal M^{-1}\},
+       \qquad S=X(\ol\Q)\cap G_{\Tor},
+\]
+its Zariski closure $Z$ in $G$ is a finite union of cosets
+contained in $X$ and
+\[
+                         D_{\mathcal M}(Z)\le D\mathcal M^r.
+\]
+For torsion points the components are torsion cosets. In either
+case at most $D\mathcal M^r$ such points lie outside all
+positive-dimensional cosets in $X$.
+\end{theorem}
+The exponent only depends on the dimension and is very large.
+There is no uniformity in $F_A$ here. The uniform Mordell--Lang
+problem considered by Han, Luo and Yu \cite{HLY} includes arbitrary
+finite-rank subgroups and asks for a bound independent of the
+ambient height. This draft concerns an explicit but weaker
+height-sensitive estimate and has no such finite-rank conclusion.
+
+\section{Sections with small toric weight}
+In the interpolation argument the ambient dimension may be
+$n'\le n$ and the abelian quotient may differ from the original
+one. For this section still write $A,M,g,b$, with $g+b=n'$.
+Let $V_A=(M^g\mid A)$, putting $V_A=1$ for a point. Define
+\[
+      L_\tau=M+\tau\sum_i N_i,\quad
+      0<\tau\le1,\qquad k=16q^2,\quad l=k\tau\in 2\Z_{>0}.
+\]
+For $g>0$, a symmetric representative of a principal polarization
+$\Theta$ on the quotient by a maximal isotropic subgroup for
+$jM$, $j=1,n'+2$, pulls back to $jM$ up to two-torsion.
+Write $\pi_j$ for this quotient. We use the consequence of
+\cite[\S\S2--3]{SP} below, with
+\[
+                  T=K^{10n}(1+F_A+\log(2V_A)).
+\]
+First, $H^0(A,(n'+2)kM)$ has a basis with simultaneous log sup
+bounds of weighted sum at most $T$. Second, $H^0(A,kM)$ has a
+system of at most $16^g$ sections without base points, with
+simultaneous upper log bounds and lower log bounds for the
+maximum of their norms, whose weighted sums are respectively at
+most $T$ and at least $-T$. For $g=0$ take the constant section.
+
+Indeed use the principal section and the character decomposition
+of $\pi_{n'+2}\circ[4q]$ in the first case and level-four
+coordinates after $\pi_1\circ[q]$ in the second. Finite-order
+lifts of torsion translations are isometries. For the level-four
+theta height, the upper bound of \cite[Cor.~1.3 and Remark~2.3]{Paz}
+uses the quotient height at most
+$F_A+\tfrac12\log((n'+2)^g V_A)$ and a coefficient
+$1000\cdot16^g(\log(16^g))^5$ in the logarithmic error. The
+additional factor $16^g$ in the lower log bound from \cite{SP}
+is absorbed in $T$.
+
+\begin{lemma}[Balancing constants]\label{bal}
+Given a finite list of adelically normed lines on a number field
+with standard norms outside a finite set, choose a frame on each
+after a common finite extension. Their local log norms can be
+made to differ from minus their respective absolute degrees at
+infinity, and from zero at finite places, by errors bounded in
+absolute value by a common nonnegative collection of weighted sum
+at most one.
+\end{lemma}
+\begin{proof}
+Start with arbitrary algebraic frames. For one line the desired
+changes of log norms have weighted sum zero. Outside the given
+finite set and infinity they are zero. Log vectors of units
+outside that set span this hyperplane over the reals by the
+$S$-unit theorem. Thus rational combinations approximate the
+changes with arbitrary accuracy. Take the needed roots in a finite
+extension. Their absolute values at all extensions of a given place
+are the prescribed rational powers. Use a common initial finite
+set for the entire list and approximate to a common tolerance
+less than the reciprocal of one plus the sum of its weights.
+\end{proof}
+
+\begin{lemma}\label{system}
+For $j=1,n'+2$ the following systems of $jkL_\tau$ have simultaneous
+log sup bounds with weighted sum at most
+\begin{equation}\label{error}
+                     T+2+j k\, b^2\tau^2\Omega .
+\end{equation}
+For $j=n'+2$ one can take a complete basis. For $j=1$ there is a
+system without base points of size at most $16^g2^b$, defining a
+finite map $\Phi$, such that
+\[
+            h_{\max}(\Phi(x))\ge k h_{L_\tau}(x)-T-2.
+\]
+\end{lemma}
+\begin{proof}
+Use the projective bundle expansion in monomials of multi-exponent
+$0\le\alpha_i\le jl$. Their coefficient bundles are
+\[
+     jkM+F_\alpha,\qquad
+      F_\alpha=\sum_i (jl/2-\alpha_i)P_i.
+\]
+This follows by writing $N_i=D_i^\infty+P_i/2$. All exponents
+and bundles are integral. In the canonical metrics the zero and
+infinity sections have norm at most one everywhere. The monomial
+factor of the term is the product of $\alpha_i$ zero sections
+and $jl-\alpha_i$ infinity sections in coordinate $i$.
+
+Choose $v_\alpha$ with $jk\varphi_M(v_\alpha)=F_\alpha$.
+The translated base sections of $jkM$ are sections of the
+coefficient bundle tensored with an adelically normed constant
+line of degree
+\[
+        jk\,\htc_M(v_\alpha)=h^\vee(F_\alpha)/(jk)
+                              \le jk\,b^2\tau^2\Omega/4 .
+\]
+Indeed the canonical translation formula follows by restriction of
+the rigidified Poincar\'e identity, and the inequality is the
+triangle inequality for $\sqrt{h^\vee}$. Divide by frames furnished
+by Lemma~\ref{bal}, simultaneously for all coefficients. This
+increases the archimedean log bounds by at most the displayed
+nonnegative quantity plus the common error. At the finite places
+only the common error is needed. For the lower bounds one loses
+only that error since the constant degrees are nonnegative.
+
+Use all monomials and complete translated bases for $j=n'+2$.
+For $j=1$ retain the vertices $\alpha_i\in\{0,l\}$ and the
+translated smaller systems. At each point and each place some
+vertex term has monomial norm one, giving the asserted height
+bound and basepoint freeness. The underlying bundle is ample
+because the base is ample and all relative coefficients are
+positive \cite[\S2]{Kuhne}. Thus the resulting morphism is finite
+onto its image.
+\end{proof}
+
+
+\section{The determinant}
+Let $U$ be integral of dimension $a>0$ and degree $d$ in this
+ambient group and write $m=(n'+3)k$. Assume
+\begin{equation}\label{large}
+                      l\ge4^{a+1}d+4 .
+\end{equation}
+For an integral multiple $jL_\tau$ let $\cI_j(S)$ be the kernel
+of evaluation on $S$ in $H^0(\bG,jL_\tau)$.
+\begin{prop}\label{inter}
+If $h(x)\le h_0$ on $S\subset U(\ol\Q)$ and
+$\cI_m(S)=\cI_m(U)$, then
+\begin{equation}\label{interp}
+ \mu_{L_\tau}(U)\le
+  K^{30n}\left(h_0+\tau^2\Omega+
+       \frac{1+F_A+\log(2V_A d k)}k\right).
+\end{equation}
+\end{prop}
+\begin{proof}
+The complete system $4L$ is very ample. Indeed its coefficient
+bundles in the monomial expansion are translates of $4M$, hence
+very ample. The complete system restricts to the full product
+Veronese system on each fibre. To distinguish points on different
+fibres or to separate a horizontal tangent, choose a monomial
+nonzero at the first point and a coefficient vanishing at its
+base point but separating the second base point or the projected
+tangent. These arguments also give very ampleness for $kL_\tau$.
+The argument without a base uses just the fibre system.
+
+In the embedding by $4L$ the closure of $U$ has degree $4^a d$.
+It is cut out set-theoretically by forms of that degree, using
+the linear projection argument of \cite[\S6]{SP}. Thus it is cut
+out in degree $4^{a+1}d$ for $L$.
+The bundle $kL_\tau-4^{a+1}d L$ is globally generated, by
+\eqref{large} and the same coefficient description. So the
+system $\cI_k(U)$ cuts out $\bU$ set-theoretically.
+
+Take $a$ general linear combinations $U_1,\ldots,U_a$ of the
+coordinates of $\Phi$, with coefficients roots of unity.
+They cut $\bU$ in $d'=k^a\deg_{L_\tau}U$ distinct smooth points
+$y_i$ avoiding any prescribed proper closed subset and the
+boundary. Indeed the finite map is generically \'etale onto its
+image on $\bU$ in characteristic zero, and tuples of roots of
+unity are Zariski dense. Take one further variable linear combination
+$W(\mathbf v)=\sum v_i\Phi_i$.
+
+Here are details of the rank argument in the new compactification.
+Let $\mathfrak a$ be the base ideal generated by $\cI_k(U)$
+and the $U_i$, and set $\cJ=\cJ(\mathfrak a^{n'+1})$.
+Its cosupport consists of the isolated slice points, possibly
+with nonreduced structure. Indeed the blowup at each point has
+order at least one on the ideal and discrepancy $n'-1$ (use
+the point valuation in dimension one). Since $-K_{\bG}$ is
+numerically $2\sum_i N_i$, it is nef. Nadel vanishing and the
+Koszul argument of \cite[\S4]{SP} give surjectivity of restriction
+to $\cO/\cJ$ in degrees $m-k,m$, and
+\[
+  H^0(\bG,\cJ(mL_\tau))
+        \subseteq \big(\cI_k(U)+\sum_i\ol\Q U_i\big)
+                             H^0(\bG,(m-k)L_\tau).
+\]
+Specifically, on a log resolution of the ideal with moving part
+$P$ in degree $kL_\tau$, the twisted Koszul terms for $n'+1$
+general generators are the canonical bundle plus the pullback
+of $2kL_\tau-K_{\bG}$ plus $(n'+1-i)P$ in position $i$.
+Kawamata--Viehweg vanishing applies as before.
+
+Modulo $\cI_m(U)$ form the multiplication columns of $U_i$ and
+$W(\mathbf v)$ on the basis in Lemma~\ref{system}.
+After quotienting by the fixed columns the remaining target
+is a quotient of the sum of the local Artin blocks. For general
+$W$, multiplication is surjective on these blocks since it is a
+unit on each one. If $W$ vanishes at $q$ slice points, the rank
+drops by at least $q$ because the $q$ independent evaluations
+descend to this quotient. Hence a nonzero minor of generic rank
+$t$ is divisible by $\prod_i W(y_i)$ in the variables $\mathbf v$,
+including all repetitions. This follows by taking the rank over
+each hyperplane generic point and working over its discrete
+valuation ring.
+
+Use evaluation at independent rows of $S$ to write this determinant,
+which is possible by the spanning hypothesis. The section bound
+by hyperplane induction gives
+\[
+     d'\le t\le 2^{2n+3}d',\qquad d'\le k^a d .
+\]
+The second inequality follows by geometric monotonicity since
+$L-L_\tau$ is nef. The global log Mahler measure of the minor
+dominates $\sum_i h_{\max}(\Phi(y_i))$, by Jensen for each linear
+factor, multiplicativity at every place and nonnegativity on the
+remaining polynomial by the product formula at a vertex.
+By Hadamard in the chosen rows and the nonarchimedean Gauss norm
+bound it is at most
+\[
+ t\left(m h_0+2T+4+(n'+3)kb^2\tau^2\Omega
+                    +\log(16^g2^b)+\tfrac12\log t\right).
+\]
+Indeed $h_{L_\tau}\le h$ on the open and the reciprocal row
+frames contribute their heights. Apply Lemma~\ref{system}, divide
+by $kd'$ and use the freedom to avoid any fixed proper subset.
+The factors $2^{2n+3}$, $n'+3$, $b^2$, and the stated bound for
+$T$ are all absorbed in \eqref{interp}.
+\end{proof}
+
+\section{One cut on a transverse image}
+Suppose $U$ above is transverse with trivial connected toric
+stabilizer and $d=\deg U$. Choose any integer $P$ such that
+\begin{equation}\label{budget}
+ P\ge K,\quad Kd\le P,\quad F_A\le P,\quad
+                      \log(2V_A)\le P .
+\end{equation}
+Take
+\[
+      \tau=P^{-120n},\qquad k=16P^{240n},
+                    \qquad l=16P^{120n}.
+\]
+All integrality and size requirements hold. If $h\le P^{-210n}$
+on $S\subset U$, a section of $mL_\tau$ vanishes on $S$ but not
+identically on $U$. Otherwise Proposition~\ref{inter},
+$\tau h\le h_{L_\tau}$ and \eqref{upper} imply
+\[
+   \tau\mu(U)\le
+      P^{60n}\left(P^{-210n}+
+        \tau^2 P^{50n}\mu(U)+(1+\log k)/k\right).
+\]
+Here $K^{30n}(1+F_A+\log(2V_A d k))\le
+P^{60n}(1+\log k)$ and $Kd\le P$ by \eqref{budget}.
+Since $1+\log k\le P^{2n}$,
+the term involving $\mu(U)$ on the right is at most
+$P^{-10n}\tau\mu(U)$. The two other terms together are less than
+$\tfrac12 P^{-130n}$. This contradicts
+$\tau\mu(U)\ge P^{-120n-10}\ge P^{-130n}$ by \eqref{lower}.
+
+
+\section{Passing to a transverse image and pulling back}
+Start with an integral noncoset $Y\subseteq G$ of degree $d_0$
+in the original ambient group, and a nonempty subset of points $S_Y$
+of height at most $\eta$. Set
+\[
+        B_0=K(1+d_0)(1+F_A),\quad P=B_0^{n+3},
+                    \qquad e_0=300n(n+3).
+\]
+We will produce a proper cut containing $S_Y$ with total degree
+at most $B_0^{e_0}$ whenever $\eta\le B_0^{-e_0}$.
+
+Choose $x_0\in S_Y$, translate by $-x_0$, and use the smallest
+connected subgroup containing the result. The height of each
+translated point is at most $4\eta$. The abelian projection of
+this subgroup is an abelian subvariety $A_0\subseteq A$.
+Retain a maximal set of independent coordinate characters on its
+torus. The map to the corresponding product of punctured lines
+over $A_0$ is a finite isogeny since the map on abelian quotients
+has finite kernel. It is obtained by forgetting the other
+projective-line coordinates and retaining the base.
+The resulting image $Y_1$ is transverse and proper, with degree
+at most $d_0$. The assertions follow by minimality and projection
+using the omitted nef classes. The height only decreases on this
+projection.
+
+The new base polarization $M_0=M|_{A_0}$ has top degree
+$V_0\le n^{n+n^2}d_0^n$. Indeed the degree for $M_0$ of the
+abelian image of $Y_1$ is at most $d_0$, by taking sufficiently
+many independent relative coordinate projections. This abelian
+image generates $A_0$ by differences, so apply the dominant
+addition map to at most $n$ copies as in \cite[\S6]{SP}.
+The polarization complement and the isogeny height comparison
+then give $F_{A_0}\le F_A+n+1+\log V_0$ by the same argument,
+using \cite[Remarks~1.4 and 2.3]{Paz}.
+For a point base use $V_0=F_{A_0}=1$.
+
+Next quotient out the connected toric stabilizer of $Y_1$,
+allowing an additional finite map. More precisely take the
+independent vertex difference rows of \cite[\S4]{proj}, with
+at most $n$ entries in each row of absolute value at most $d_0$.
+Their common connected kernel is exactly the connected toric
+stabilizer. This description also holds in a pure torus, by the
+same generic coordinate projection argument over a point, and
+in the case of a full torus fibre take no rows. Send $Y_1$ to
+the product of the associated flat lines by these monomials.
+Denote the image by $U$. It is closed on the open group since
+$Y_1$ is saturated under the connected kernel, the quotient
+is open, and the remaining map is finite. This image has trivial
+connected toric stabilizer. Indeed a connected torus stabilizing
+the image would lift to a connected extension of the kernel
+permuting the finitely many components of the inverse image,
+hence stabilizing $Y_1$. It is transverse of positive dimension
+and proper since the quotient removes the same dimension from the
+ambient group and the variety, and a point image would force
+$Y$ to be a coset.
+
+On a common graph model denote the resulting morphism by $f$,
+and the map back to the original closure by $p$. Here and below
+one uses the graph of the map from the translated $Y$ itself,
+so $p$ is birational. The new polarization $L'$ satisfies
+\begin{equation}\label{monotone}
+         f^*L'\ \le\ (1+nd_0)p^*L
+\end{equation}
+in intersection numbers against nef geometric classes.
+For a monomial this follows from the triangle inequality on its
+orders at every prime, in local frames, using the effective
+boundary representatives. The remaining base classes are nef.
+The translation in the first step has no effect on numerical
+classes. On the open, the analogous point height bound follows
+from the triangle inequality. Thus
+\[
+  d=\deg_{L'}U\le(1+nd_0)^n d_0,\qquad
+             h_{L'}(f(S_Y))\le4(1+nd_0)\eta
+\]
+with the second inequality understood pointwise, including the
+initial translation. For the first, if $a=\dim U$, intersect
+$(f^*L')^a$ against $\dim Y-a$ copies of $p^*L$.
+The degree on the general fibre is at least one since it meets the
+open of the graph densely and $L$ is numerically integral and ample.
+Use \eqref{monotone} repeatedly.
+
+Our choice $P=B_0^{n+3}$ now satisfies \eqref{budget} on this
+target, in particular $K d\le P$, and
+$4(1+nd_0)\eta\le P^{-210n}$. The preceding section supplies
+a nonzero section on $U$ of degree $m=(n'+3)k$ for the
+tilted polarization $L_\tau'$. Its pullback is nonzero on the
+graph and the zero set contains the points in question. On
+the open the graph is the graph of a morphism, so intersect there
+and keep the closures of the resulting components in $Y$.
+The sum of their degrees is bounded by
+\[
+       (m f^*L_\tau'\,(p^*L)^{\dim Y-1}\mid\operatorname{graph})
+          \le m(1+nd_0)d_0\le B_0^{e_0}.
+\]
+One can normalize the graph for the numerical computation.
+If $Y$ is singular, the effective Cartier divisor on the open
+and its support give the same bound by projection. Boundary pieces
+have nonnegative degree. This proves the one-cut assertion.
+
+\section{Iteration}
+\begin{proof}[Proof of Theorem~\ref{count}]
+Start with $X$ and process a finite tree by descending dimension.
+Discard nodes carrying no point of $S$ and retain every coset
+node as terminal. At a surviving noncoset node $Y$, apply Section 5
+to $S_Y=S\cap Y$, and use the components of the proper cut as
+children. Each child has dimension $\dim Y-1$.
+At depth $j$, $K(1+\deg Y)(1+F_A)\le U_0^{e^j}$ by induction.
+Indeed, if $B_0$ is this expression, the corresponding quantity on any
+child is at most $2 B_0^{e_0+1}\le B_0^e$. Depth is at most
+$n$, so the common threshold $\mathcal M^{-1}$ is at most
+$B_0^{-e_0}$ at each step. The total child degree is at most
+$B_0^{e_0}\le\mathcal M$. Consequently the sum of the weights
+$\deg(Y)\mathcal M^{\dim Y}$ never increases, since every parent
+has degree at least one.
+
+Each terminal coset contains a point of $S$. Translating this
+point by the torsion of its underlying subgroup gives a dense
+set in that coset and preserves height, since torsion lifts have
+unit line norms and abelian torsion translations preserve the
+canonical height. For torsion density, take a torsion point of order $m$ on the abelian
+quotient and any lift $u$. Since $[m]u$ lies in the torus and
+multiplication by $m$ is surjective there, a torus translate of
+$u$ is killed by $m$. The torus torsion then gives a dense set in
+that fibre. The quotient morphism is open, and torsion is dense on
+the abelian quotient, so these fibrewise sets are dense together.
+Thus the union of the terminal cosets is exactly the closure of
+$S$. Its maximal components have at most the computed total
+weight, and in the torsion case they are torsion cosets. Every
+point counted outside positive-dimensional cosets is a
+zero-dimensional component.
+\end{proof}
+
+\pagebreak[2]
+\begin{thebibliography}{99}
+
+\bibitem{HLY} Z.~Han, W.~Luo and J.~Yu,
+\href{https://arxiv.org/abs/2609.17233}{Uniform Mordell--Lang
+conjecture for semiabelian varieties}, preprint (2026).
+
+\bibitem{Kuhne} L.~K\"uhne,
+\href{https://arxiv.org/abs/1808.00855}{Points of small height on
+semiabelian varieties}, J. Eur. Math. Soc. \textbf{24} (2022), 2077--2131.
+
+\bibitem{Paz} F.~Pazuki,
+\href{https://arxiv.org/abs/0907.1458}{Theta height and Faltings
+height}, Bull. Soc. Math. France \textbf{140} (2012), 19--49.
+
+\bibitem{proj} \emph{Projected equations and a polynomial height bound
+for semiabelian subvarieties}, companion draft,
+\paperlink{projected-equations}.
+
+\bibitem{SP} \emph{Theta coordinates, interpolation and the closure of
+small points}, companion draft,
+\paperlink{explicit-small-points}.
+\end{thebibliography}
+\end{document}

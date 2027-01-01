@@ -1,0 +1,1249 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{elliptic}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ol}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bL}{\overline L}
+\newcommand{\bM}{\overline M}
+\newcommand{\bN}{\overline N}
+\newcommand{\bC}{\overline C}
+\newcommand{\bW}{\overline W}
+\newcommand{\bU}{\overline U}
+\newcommand{\bS}{\overline S}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\bR}{\overline R}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\numberwithin{equation}{section}
+
+\title[An angular heat estimate for mixed products]{An angular heat estimate and geometric obstructions\\
+on products of abelian varieties and tori}
+\author{Zi Wang}
+\address{Peking University, Beijing, China}
+\email{1445734307wz@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 11G50; Secondary 14G40, 11G10, 14M25}
+\keywords{Abelian varieties, algebraic tori, essential minimum, arithmetic Hodge index theorem, heat flow}
+\hypersetup{pdftitle={An angular heat estimate and geometric obstructions on products of abelian varieties and tori}}
+
+\begin{document}
+\begin{abstract}
+We propose a log-free geometric obstruction bound for the sum of the
+canonical and toric heights on a split product over the algebraic
+numbers. The new step is a shell integral for the logarithms of the
+torus coordinates. The degree of a character is an absolute first
+moment. Averaging over characters recovers a second moment of directions
+on a thin shell, where a Stokes identity gives the angular heat
+equation up to an error. A time-dependent choice of scales makes
+the error integrable even when the degrees have widely differing sizes.
+The constants in this draft have been left deliberately large.
+The argument is for positive-dimensional varieties. It has not been
+independently verified or formalized.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Work over $\ol\Q$. Let $G=A\times\Gm^b$ with $A$ abelian of
+dimension $g$, $n=g+b$, and $M$ symmetric ample rational on $A$.
+Use the projective compactification $A\times(\PP^1)^b$ and
+\[
+ L=M+\sum_{j=1}^b w_j N_j,\qquad
+ h_L(x,z)=\htc_M(x)+\sum_j w_j h(z_j),
+\]
+where $N_j$ is pulled back from $\mathcal O(1)$ in coordinate $j$, with
+the standard max metric, $w_j>0$ rational, and $h$ is the absolute
+logarithmic Weil height. All intersections use the closure and
+ordinary powers, with no factorials. For an integral $X\subset G$ let
+$H$ be its smallest translate of a connected subgroup. If $X\subsetneq H$
+write
+\[
+ \delta_H(X)=\min_{X\subseteq Z\subsetneq H}
+       \left(\frac{\deg_L Z}{\deg_L H}\right)^{1/(\dim H-\dim Z)} ,
+\]
+where $Z$ is integral. Let $\mu_L(X)$ be the infimum of the heights at
+which the sublevel set is Zariski dense. Write $K_n=10^4(n+1)$.
+
+\begin{theorem}[Proposed mixed bound]\label{main}
+If $X\subsetneq H$, then
+\[
+                    \mu_L(X)\ge K_n^{-1402}/\delta_H(X).
+\]
+\end{theorem}
+
+The definition of $H$ excludes points and all cosets. The degree
+normalization is that of \cite[Theorem~1]{Go} for $w_j=1$.
+The target here removes the logarithm and the dependence on the
+polarized abelian variety. We do not address the separate counting
+theorem of that reference. The abelian argument of \cite{V} treats
+$b=0$. The difficulty when $b>0$ is that the curvature of a max
+metric lies on a real level set, whereas the calculation on the
+abelian factor uses smooth invariant forms. We work directly with
+level measures and do not assume smoothness of the canonical measure
+of $X$.
+
+\subsection{A useful coordinate convention}
+First assume $X$ transverse, meaning $H=G$. We allow the $z_j$ above
+to be any $b$ independent characters, giving an isogeny of degree $m$
+to the coordinate torus. Use a projective model dominating the graph
+of the character map and the usual compactification, and take geometric
+degrees by pullback. The height uses exactly these characters. The
+underlying group and its angles are kept on the original covering
+torus. Put $r=\dim X$, $1\le r<n$, $D=\deg_L X$ and
+$V=\deg_L G=n!v_M(A)m\prod w_j$, $v_M(A)=(M^g\mid A)/g!$.
+Models and resolutions may be enlarged throughout. The restriction
+of $L$ is big on the closure of any subvariety meeting the open group,
+by finiteness on the open. Write $K=K_n$ in estimates.
+
+At an archimedean place write
+\[
+ y_j=w_j\log|z_j|,\qquad \theta_j=w_j\arg z_j,\qquad
+ \dd\rho=D^{-1}c_1(\bL)^r\mid X,\qquad
+ T=D^{-1}c_1(\bL)^{r-1}\mid X .
+\]
+These products are computed on a resolution and pushed forward.
+Write $\rho^0$ for projection to the compact group
+$A(\C)\times\{y=0\}$ retaining the angles. Their period lattice
+has covolume $(2\pi)^b m\prod w_j$. Write $\lambda$ for Haar probability.
+On $A$ the Euclidean metric comes from
+$\omega=c_1(\bM)=(\ii/2)\sum \dd x_j\wedge\dd\bar x_j$ in complex
+unitary coordinates. Real axes below will be indicated explicitly.
+For a small height scale $R>0$ let $P_R$ smooth by independent real
+Gaussian displacements of variance $2R$ on the abelian axes and
+$2R^2$ on the angular axes. No assumption about the period lattices
+is made. Angle derivatives of functions on the compact group are
+defined by the corresponding invariant vector fields.
+
+Write $\av{\cdot}$ for the archimedean average with weights
+$[k_v:\Q_v]/[k:\Q]$ in a common number field $k$. Arithmetic numbers
+are always divided by $[k:\Q]$. We allow conjugate-compatible tests
+after passage to a totally imaginary field.
+\begin{theorem}[Proposed heat estimate]\label{heat}
+For $R>0$, $0<\eps<1$, $\mu=\mu_L(X)\le\eps R$, one has
+\begin{equation}\label{main-heat}
+           \av{\norm{P_R\rho^0-\lambda}_{\TV}}
+                     \le K^{80}\eps^{1/16},
+\end{equation}
+with total variation dual to $|f|\le1$.
+\end{theorem}
+
+The proof uses three estimates. The index theorem controls a scalar
+level measure for every character and a matrix-valued curvature
+measure on the abelian factor. The logarithmic directions are then
+recovered on a shell. Finally we integrate using a covariance matrix
+which changes with the heat time. Explicit powers of $K$ below
+absorb the displayed dimension factors and the fixed cutoff constants.
+
+\section{Arithmetic estimates}
+\subsection{Mixed numbers}
+For a rational vector $a$ let $N_a$ be the rational pullback of the
+max metric for the character with logarithm $a\cdot y$. Clear
+denominators in the exponents and divide the bundle by the same
+integer. Take a resolution of the graph so that the map to $\PP^1$
+extends. For a metrized class $\bar U$ write
+\[
+ e_U=(U L^{r-1}\mid X)/D,\qquad
+ h_{UW}=(\bar U\bar W\bL^{r-1}\mid X)/D,\qquad p(a)=e_{N_a}.
+\]
+Then $p$ extends to a norm on $\R^b$ of the form
+\begin{equation}\label{p}
+          p(a)=\sum_\beta c_\beta |a\cdot v_\beta|,\quad
+          c_\beta>0,\qquad \sum_j p(e_j)\le1.
+\end{equation}
+In this formula $e_j$ denotes a coordinate vector. Indeed on a fixed
+smooth model take the vectors of weighted orders of the $z_j$ on the
+boundary primes, with coefficients their $L^{r-1}$-degrees divided
+by $2D$, omitting zeros. The half-sum of zeros and poles computes the
+degree and additional exceptional primes push down to zero.
+A kernel is rational and would give a nonconstant ambient character
+of degree zero on $X$. By transversality that character is nonconstant
+on $X$, and its general fibre has positive $L^{r-1}$-degree by
+finiteness on the open. The last assertion follows by expanding $L$.
+
+Consider $U=L$, $U=N_a$ or a canonical abelian class $0\le U\le M$
+in the nef order, and put $\alpha_U=1,\norm a_\infty,1$ respectively.
+Thus $e_U\le\alpha_U$ and the point height on the open is at most
+$\alpha_U h_L$. We have
+\begin{align}
+   h_{LL}&\le (r+1)\mu,\qquad 0\le h_{LU}\le 8n\alpha_U\mu,\notag\\
+   0\le h_{UW}&\le 2(e_U h_{LW}+e_W h_{LU}).              \label{mixed}
+\end{align}
+For the second bound apply the fundamental inequality
+\cite[Thm.~5.3.2]{YZ2} to $L+U/(n\alpha_U)$ if $\alpha_U>0$.
+Its geometric degree is at most $(1+1/n)^rD$ by log concavity and
+its height on the open is at most $2h_L$. Keep the linear term of
+the arithmetic expansion. For the third bound the pairing cut by
+$\bL^{r-1}$ is negative semidefinite on the span of the primitive
+classes $\bar U-e_U\bL$ by \cite[Thm.~1.3]{YZ}. Expand the pairing
+and apply Cauchy--Schwarz to its negative, using $h_{UU},h_{WW}\ge0$.
+The error is bounded by $2\sqrt{e_U h_{LU} e_W h_{LW}}$.
+All the original classes are nef. Real abelian spectral classes are
+limits of rational ones.
+
+
+\subsection{Differential measures and real directions}
+On the open part of a resolution use the notation
+\[
+ [\alpha,\beta]=-\alpha\wedge(\beta\circ J)\wedge T/(2\pi),
+ \qquad |DF|^2=[\dd F,\dd F],\qquad
+ \cE(F)=\int |DF|^2 ,
+\]
+where $J$ is the complex structure. Thus
+$[\dd f,\dd g]=\dd f\wedge\dc g\wedge T$ for
+$\dd\dc=(\ii/\pi)\partial\bar\partial$. It is a symmetric positive
+matrix of measures on real one-forms. All pointwise inner product
+inequalities mean inequalities of densities for a common positive
+trace measure, obtained in charts. In particular
+$\alpha\wedge\beta\wedge T/(2\pi)$ satisfies the same Cauchy--Schwarz
+bound. For logarithm and angle coordinates,
+$\dd y_i\wedge\dd\theta_j\wedge T/(2\pi)=[\dd y_i,\dd y_j]$.
+These identities hold after applying the same real linear map to both
+sets of coordinates. Constant abelian forms have the analogous rule.
+Continuous semipositive local potentials give the closed positive
+products used here. They can be computed by uniform local smooth
+plurisubharmonic approximation, successively using integration by parts.
+Their top measures do not charge the exceptional or boundary loci
+by logarithmic integrability \cite{CT}. The same applies to the mixed
+measures on any graph model. All tests for local integration by parts
+will have compact support in the open group, pulled back to the
+resolution.
+
+Put $u_a=a\cdot y$ and, on the open,
+\[
+                 \nu_a=\tfrac12\dd\dc |u_a|\wedge T.
+\]
+For rational $a$ this is the archimedean curvature of $\bN_a$ wedged
+with $T$. Its mass is $p(a)$, including for $a=0$. For complex
+places independently and any $s>0$ we have
+\begin{equation}\label{strip}
+          \int_{|u_a|\le s}|D u_a|^2\le 2s\,p(a).
+\end{equation}
+Indeed replacing $|u_a|/2$ by $|u_a-t|/2$ gives the same total
+mass for any $t$, by a shifted continuous metric on $\PP^1$.
+Integrate in $t$ against a smooth majorant of the interval and
+use the chain rule, then decrease its integral to $2s$.
+For real directions use rational approximation on compact subsets
+with slightly larger strips, and exhaust the open.
+
+For real $a,b'$ we will use
+\begin{align}
+ \av{\int |u_a|\,\dd\rho}
+          &\le 16n\mu\norm a_\infty, \label{mom0}\\
+ \av{\int |u_a|\,\dd\nu_{b'}}
+          &\le 32n\mu\left(\norm a_\infty p(b')
+                             +\norm{b'}_\infty p(a)\right), \label{mom1}\\
+ \av{\int |u_a|\,c_1(\bar U)\wedge T}
+          &\le 32n\mu\left(\norm a_\infty e_U+p(a)\right)
+                     \quad(0\le U\le M).                    \label{mom2}
+\end{align}
+For rational characters these follow from \eqref{mixed} by induction
+on $\bN_a$ with the zero and infinity sections. Their two Green
+functions add to $|u_a|$ and omitted finite integrals and boundary
+intersections are nonnegative. On a fixed open resolution the
+measures $\nu_a$ vary weakly on compactly supported tests by uniform
+local convergence of the potentials $|u_a|/2$. The other graph
+resolutions are isomorphisms there, or the same equalities follow by
+projection. The moment bounds extend by truncation and exhaustion.
+There is no loss of mass for real $a$ since \eqref{mom1} with the coordinate
+vectors gives tightness as rational characters tend to $a$. For this
+passage, one may fix the number field and the places because the characters
+and their rational powers use resolutions over that field. Equivalently
+take the orbit-weighted measures over any extensions. Bounded $|y|$
+cuts out a compact set in the group and its pullback is compact by
+properness. Consequently each $\nu_a$ has mass $p(a)$.
+
+\begin{lemma}[Scalar comparison]\label{scalar}
+For any real $a$ and smooth compactly supported real tests $F$,
+\[
+ \av{\left|\int F\,\dd(\nu_a-p(a)\rho)\right|}
+       \le \left(16n\mu p(a)\norm a_\infty
+                              \av{\cE(F)}\right)^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+For rational $a$ apply \cite[Thm.~1.3]{YZ} to
+$\bN_a-p(a)\bL+t\bar W$ with $\bL^{r-1}$. The vertical weights of
+$\bar W$ are the tests at infinity with suitable signs and zero
+elsewhere. These classes are integrable by adding and subtracting a
+sufficiently positive model. Divide by $D$. The quadratic coefficient
+is $-\av{\cE(F)}$ and the negative of the constant term is at most
+$2p(a)h_{L,N_a}$ by nefness. Use the discriminant, then real
+approximation. The chosen signs can be taken at one representative
+of each conjugate pair.
+\end{proof}
+
+\section{The abelian part of the covariance}
+Use the Hermitian matrix-valued measure $P\,\dd\rho$ defined by
+\[
+       \tr(U P)\,\dd\rho=r\,\omega_U\wedge T ,
+\]
+where $\omega_U$ is the invariant form of any Hermitian matrix $U$
+on $A$ relative to $M$. Existence follows from positivity and
+$\omega\wedge T\le\rho$. In particular $\tr P\le r$.
+The mean $Q=\int P\,\dd\rho$ is positive definite if $g>0$.
+Indeed one can compute it with a smooth representative of $L$
+using the character maps to $\PP^1$ and positive smooth metrics.
+The resulting form has full rank generically, so a kernel would
+give a constant form annihilating every abelian projection of
+the tangent spaces of $X$. Some finite sum of differences dominates
+$A$ by transversality, contradicting generic surjectivity of its
+differential. In fact $Q\le I$ by the compression of the abelian
+orthogonal projection for this smooth representative.
+
+The mean represents a common rational class at all embeddings.
+With $f:Y\to A$ the abelian projection on a resolution, take on
+$A\times Y$ the projections $p_1,p_2$ and $a(z,y)=z+f(y)$. The class
+\[
+ -\frac{r}{2D}p_{1*}\left((a^*M-p_1^*M-p_2^*f^*M)^2p_2^*L^{r-1}\right)
+\]
+has matrix $Q$ by wedging the two off-diagonal terms in a unitary
+frame. Their orders give a factor two, exchanging differentials
+gives the minus sign and $(r-1)!/r!=1/r$. As in \cite[\S2]{V}
+the determinant polynomial is independent of the embedding, and
+Rosati and polynomial interpolation give the spectral projectors
+$E_i$ as common real classes $M_i$, $0\le\bM_i\le\bM$.
+Denote their eigenvalues by $q_i$ and multiplicities by $d_i$.
+For $(i,j)$ ordered by $q_i\le q_j$ one has
+\[
+             e_{M_i}=d_iq_i/r,\qquad
+             h_{M_i M_j}\le 32n^2 q_j\mu .
+\]
+
+\begin{lemma}[Matrix comparison]\label{matrix}
+If $F$ has $\rho$-mean zero at each place and is smooth on the
+resolution, then for $q_i\le q_j$,
+\begin{equation}\label{mat}
+ \av{\norm{E_i\left(\int FP\,\dd\rho\right)E_j}_{\HS}}
+ \le K^4(q_i q_j^2\mu)^{1/4}
+                 \norm F_\infty^{1/2}\av{\cE(F)}^{1/4}.
+\end{equation}
+Here $\norm F_\infty$ takes the maximum over all places used.
+\end{lemma}
+\begin{proof}
+We record the details relevant to singular max metrics.
+On $Y^2$ put $f_l=f\circ\operatorname{pr}_l$ and
+\[
+ \bS_i=f_1^*\bM_i+f_2^*\bM_i,\quad
+ \bU_i=(f_1+f_2)^*\bM_i-\bS_i,\quad
+ \bS=\bL_1+\bL_2,\quad \bC=\bL_1^{r-1}\bL_2^{r-1}.
+\]
+Then $\bS_i\pm\bU_i$ are nef by the canonical parallelogram law.
+The local density of $U_i U_j C$ is
+$-2D^2\Re\tr(E_iP_x E_jP_y)\dd\rho(x)\dd\rho(y)/r^2$.
+In fact each term is the exterior product of two invariant
+one-forms wedged with $T$ on each factor. Hence this follows by
+polarizing the definition of $P\,\dd\rho$, or by smooth approximation
+of the two separate current factors. A single off-diagonal term
+against a diagonal one vanishes by bidegree.
+
+Put $\beta=q_i/r$ if $i=j$ and zero otherwise. For either sign,
+$\pm U_i+\beta S$ is primitive against $(S_j\pm U_j)C$, since
+$S(S_j\pm U_j)C=2D^2 e_{M_j}>0$. Apply the index theorem to
+$\pm\bU_i+\beta\bS+t\bW$ against this metrized product, using
+vertical weights $F(x)F(y)$ at infinity. Approximate all spectral
+classes rationally, add a small positive multiple of $\bS$ to every
+nef testing factor for bigness, and recompute the primitive
+coefficient by division by the perturbed intersection with $S$.
+The denominator tends to the positive number just displayed.
+Pass to the limit. Average the two quadratic inequalities over
+signs and divide by $D^2$. Write the result $a_0+2t b_0-t^2 e_0\le0$.
+Then
+\begin{align*}
+ 0\le-a_0&\le D^{-2}(\bS_i^2\bS_j+2\beta\bS\bS_i\bS_j)\bC
+                    \le 10^4 n^4 q_i q_j\mu,\\
+ |b_0|&=\frac2{r^2}\av{\norm{E_i\left(\int FP\,\dd\rho\right)E_j}_{\HS}^2},
+ & e_0&\le 2 e_{M_j}\norm F_\infty^2\av{\cE(F)} .
+\end{align*}
+The first estimate uses positivity with both signs and the identity
+$D^{-2}\bS_i\bS_j\bS_l\bC=
+2(h_{M_iM_j} e_{M_l}+h_{M_iM_l} e_{M_j}+h_{M_jM_l} e_{M_i})$,
+also with $L$ in place of any $M_l$. Use \eqref{mixed}.
+The term with $\beta$ drops out of the linear coefficient by
+centring, and integration by parts on each factor gives the last
+bound. The discriminant and Cauchy--Schwarz give \eqref{mat}.
+\end{proof}
+
+
+\section{Scales for the angular and abelian derivatives}
+Choose orthogonal coordinates on the logarithms and the same ones
+on the angles such that
+\begin{equation}\label{euclid}
+  b^{-1/2}|\Lambda a|\le p(a)\le b^{1/2}|\Lambda a|,
+                  \qquad \Lambda=\operatorname{diag}(\lambda_i)>0.
+\end{equation}
+Indeed take a basis of maximum absolute determinant in the unit
+ball of $p$. In its coordinates the norm is between the maximum norm
+and the sum norm. Diagonalize the resulting Euclidean norm.
+We absorb the rotation into the vectors $v_\beta$ of \eqref{p}.
+All arithmetic estimates involving $\norm a_\infty$ may use the
+Euclidean norm in the rotated coordinates. If $b=0$ omit the
+toric variables, all their sums, and the shell argument. Similarly
+omit the abelian variables for $g=0$.
+
+At time $t>0$ define the radii and scaled variables by
+\[
+ A_j=\sqrt{R+t q_j},\qquad B_i=R+t\lambda_i,\quad
+ B=\operatorname{diag}(B_i),\quad U=B^{-1}y,\qquad \Theta=B^{-1}\theta .
+\]
+For abelian real axes use the radius of their complex eigenline.
+Angles in these formulas denote local coordinates modulo the
+transformed period lattice. Define
+\[
+ v_{\beta,t}=B^{-1}v_\beta,\qquad
+ Q_t^{\rm tor}=\sum_\beta c_\beta
+       \frac{v_{\beta,t}v_{\beta,t}^{\mathsf t}}{|v_{\beta,t}|},
+\]
+omitting zero vectors. Its trace is at most
+$\sum_i p(B^{-1}e_i)\le b^{3/2}/t$. Cauchy--Schwarz gives
+\begin{equation}\label{diffusion}
+       B Q_t^{\rm tor} B \ \succeq\ t\Lambda^2/b^3 .
+\end{equation}
+In fact the quadratic form on $a$ is at least $p(a)^2/\tr Q_t^{\rm tor}$.
+Both matrices $B,Q_t^{\rm tor}$ are common to the embeddings.
+
+To control summation over all times put
+\begin{equation}\label{time}
+ \delta(t)=\max_{\gamma\in\{q_j,\lambda_i\}}
+         \min\left(\frac{t\gamma}R,\frac R{t\gamma}\right),\quad
+ \eta=\min(\eps,\delta(t)),\quad \sigma=\eta^{1/4},\quad W=\eta^{-1/2}.
+\end{equation}
+If $\delta(t)\ge\eps$, call every direction fast. Otherwise call
+a direction fast when $t\gamma\ge R$, and call all remaining
+directions slow. In estimates use the subscripts $f,s$ for the
+two sets on the appropriate factor. Thus
+\begin{equation}\label{fast}
+ \begin{array}{ll}
+ \mu/A_j^2\le\eta,\ \mu/B_i\le\eta&\text{on fast axes},\\
+ t q_j/A_j^2\le\eta,\ t\lambda_i/B_i\le\eta&\text{on slow axes}.
+ \end{array}
+\end{equation}
+The four left sides are at most one on every axis. In particular
+\begin{equation}\label{integrate}
+       \int_0^\infty \eta^{1/8}\,\frac{\dd t}t
+       \le\eps^{1/16}\sum_\gamma\int_0^\infty
+                \min(t\gamma/R,R/(t\gamma))^{1/16}\frac{\dd t}t
+       \le32 n\eps^{1/16}.
+\end{equation}
+No ratio of two different eigenvalues or character degrees occurs.
+
+\subsection{Cutoff estimates}
+Use $r_f=|U_f|$, $r_s=|U_s|$, zero for an empty set.
+Take a smooth nonincreasing function $\chi$ on $[0,\infty)$ equal
+to one up to one and zero from two on, with $|\chi'|\le3$. Put
+\[
+     \psi_s=\chi(r_s/W),\qquad \psi=\chi(r_f/\sigma)\psi_s .
+\]
+All cutoffs multiplied by both factors have compact support in the
+group directions. Define measures
+\[
+  E_A=\sum_{\text{real axes }j}\frac{|\dd x_j|_T^2}{A_j^2},
+  \qquad E_f=\sum_{i\ {\rm fast}} |DU_i|^2,\qquad
+  E_s=\sum_{i\ {\rm slow}} |DU_i|^2 ,
+\]
+where $|\alpha|_T^2=[\alpha,\alpha]$. Here $x_j$ now denotes a
+real abelian coordinate, and $|\dd\Theta_i|_T^2=|DU_i|^2$.
+Let $\Omega$ be the region $r_f\le8\sigma,\ r_s\le2W$ and
+$\Omega_0$ the region $r_f\ge\sigma$ or $r_s\ge W$.
+With this notation we have
+\begin{align}
+ \int E_A&\le K^2/t,&
+ \int_\Omega E_f&\le K^3\sigma/t,&
+ \int_\Omega E_s&\le K^3\sqrt\eta/t,                         \label{bulk}\\
+ \av{\rho(\Omega_0)}&\le K^5\sqrt\eta,&
+ \av{\int_{\Omega_0}E_A}&\le K^6\sqrt\eta/t,&
+ \cE(\psi)&\le K^5/(t\sigma).                              \label{cut}
+\end{align}
+The first line holds separately at each place. For the abelian term
+the paired real coordinates have energy twice the corresponding
+complex curvature divided by $2\pi$. Thus the mass uses
+$\sum_j q_j/A_j^2\le n/t$, counting complex coordinates with
+multiplicity. For the toric terms apply \eqref{strip} with
+$p(B^{-1}e_i)\le\sqrt b\,\lambda_i/B_i$. The derivative estimate
+for $\psi$ follows from the first line with the factors
+$3/\sigma,3/W$.
+
+For the other two inequalities use \eqref{mom0} and \eqref{mom2}
+with $a=B^{-1}e_i$ in the rotated frame. The $\rho$-averages of
+$r_f,r_s$ are at most $K^3\eta,K^3$ respectively. In $E_A$ the total
+mass on slow abelian axes is at most $K^2\eta/t$. On a fast abelian
+block $j$ the bound for the moment of $|U_i|$ against $tE_A$
+on that block is at most
+\[
+       32n\left(\frac{\mu}{B_i}\frac{t d_jq_j}{rA_j^2}
+                   +\frac{\mu}{A_j^2}\,t p(B^{-1}e_i)\right).
+\]
+This is at most $K^3\eta$ when $i$ is fast and $K^3$ otherwise.
+Sum and use Markov at $\sigma,W$ to get \eqref{cut}.
+
+Call a test $\phi(x,\theta)$ bounded at scale $t$ if its value
+and first derivatives in $A_j\partial_{x_j}$ and
+$\partial_{\Theta_i}=B_i\partial_{\theta_i}$ are bounded by one.
+Its lift is independent of $y$. For such a test we have
+\begin{equation}\label{energy}
+       \cE(\psi\phi)\le K^8/(t\sigma).
+\end{equation}
+Indeed $|D\phi|^2\le 2n(E_A+E_f+E_s)$, so use the product rule and
+\eqref{bulk}--\eqref{cut}. The same bound holds with
+$\chi(r_f/(3\sigma))$ in place of the first cutoff.
+
+\section{Recovering angular directions on a shell}
+Suppose there are $k\ge1$ fast toric axes. In this section write
+$U'=U_f$, $z=|U'|$, $e=U'/z$ off $z=0$, and
+\[
+ \mathcal B_{ij}=[\dd U'_i,\dd U'_j],\qquad
+ \tr\mathcal B=E_f,\qquad
+ E_\perp=\tr\mathcal B-[\dd z,\dd z]\quad(z>0).
+\]
+These are matrix or scalar measures. The strip bound gives zero
+$E_f$-mass to $z=0$. For $a\in\mathbb S^{k-1}$ write
+$\nu'_a=\frac12\dd\dc |a\cdot U'|\wedge T$ and
+$p'_a=\sum_\beta c_\beta|a\cdot (v_{\beta,t})_f|$.
+Use normalized sphere measure $\dd a$ and
+$c_k=\int |a_1|\,\dd a\ge 1/k$.
+
+\begin{lemma}[Energy transverse to the logarithmic radius]\label{perp}
+One has
+\[
+                     \av{\int_{z>0} E_\perp}\le K^7\eta/t.
+\]
+\end{lemma}
+\begin{proof}
+On $z>0$, pluriharmonicity and the chain rule give
+$\dd\dc z\wedge T=E_\perp/z$. On the other hand
+$c_k z=\int |a\cdot U'|\dd a$. Apply $\dd\dc$ and wedge with the
+closed current $T$, then integrate against $z$ by nonnegative
+exhaustion. This gives
+\[
+       \int_{z>0} E_\perp
+                =\frac2{c_k}\int_{\mathbb S^{k-1}}
+                           \left(\int z\,\dd\nu'_a\right)\dd a .
+\]
+The directions defining $U'_i$ and $a\cdot U'$ have norms times
+$\mu$ at most $\eta$, and their $p$-norms are at most $\sqrt b/t$
+by \eqref{euclid} and \eqref{fast}. Apply \eqref{mom1} and
+$z\le\sum |U'_i|$.
+\end{proof}
+
+
+Set $l=1-\chi$ and introduce the positive shell measure
+\[
+          \dd S=\frac{l'(z/\sigma)}{2\sigma}\psi_s\,E_f .
+\]
+On this shell the trace may be used instead of the radial energy.
+For clarity the following estimates apply to averages of absolute
+errors, not merely to errors of averages.
+
+\begin{lemma}[Angular moments]\label{shell}
+For every scale-bounded test $\phi$ and every unit $a$ in the fast
+space,
+\begin{equation}\label{moment}
+ \av{\left|\int\phi |a\cdot e|\dd S
+                       -p'_a\int\phi\,\dd\rho\right|}
+                    \le K^{15}\eta^{1/8}/t.
+\end{equation}
+Consequently, setting
+\[
+  Q'_t=\sum_\beta c_\beta\,
+       \frac{(v_{\beta,t})_f(v_{\beta,t})_f^{\mathsf t}}
+            {|(v_{\beta,t})_f|},
+\]
+where zero summands are omitted, we have for each entry
+\begin{equation}\label{tensor}
+ \av{\left|\int\phi e_i e_j\dd S
+                   -(Q'_t)_{ij}\int\phi\,\dd\rho\right|}
+                    \le K^{19}\eta^{1/8}/t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{scalar} on $\psi\phi$ with the character direction
+of $a\cdot U'$. The cost is at most
+$K^6\sqrt{\eta/\sigma}/t$ by \eqref{energy} and \eqref{fast}.
+Removing $\psi$ on the $\rho$ side costs at most $K^6\sqrt\eta/t$
+by \eqref{cut}. On the other side integration by parts gives
+\[
+          \int \psi\phi\,\dd\nu'_a
+                 =-\tfrac12\int[\dd(\psi\phi),\dd|a\cdot U'|].
+\]
+This follows by replacing the absolute value by smooth convex
+approximations with derivative bounded by one. There is no ambiguity
+in the limit on the zero level, by \eqref{strip}. The derivative on
+$\phi$ costs at most $K^6\sqrt{\sigma}/t$ by \eqref{bulk} and
+Cauchy--Schwarz with $\int_\Omega E_f$. The derivative on $\psi_s$
+costs at most $K^6\sqrt{\sigma}/t$ by the same estimate with
+$3/W$. The remaining term is
+\[
+     \int \frac{l'(z/\sigma)}{2\sigma}\psi_s\phi\,
+                \operatorname{sgn}(a\cdot U') [\dd z,\dd(a\cdot U')].
+\]
+Its difference from the first integral of \eqref{moment} is bounded
+in absolute value by
+\[
+ \frac{3}{2\sigma}\left(
+     \int_{\Omega\cap\{z>0\}} E_\perp+
+        \sqrt{\int_\Omega E_f\int_{\Omega\cap\{z>0\}} E_\perp}\right).
+\]
+Indeed decompose $\dd U'=e\,\dd z+(\dd U'-e\,\dd z)$ and note the
+sum of the squared norms of the remainders is $E_\perp$.
+This argument works also where $a\cdot e=0$. Use
+Lemma~\ref{perp} and \eqref{bulk} to finish \eqref{moment}.
+
+For any unit vector $e$,
+\[
+ \int_{\mathbb S^{k-1}}\big((k+1)aa^{\mathsf t}-I\big)
+                       |a\cdot e|\,\dd a=c_k ee^{\mathsf t}.
+\]
+This follows by rotation and
+$\int |a_1|^3\dd a=2c_k/(k+1)$, including $k=1$.
+Integrate \eqref{moment} with this matrix weight to get
+\eqref{tensor}. In particular the angular matrix is recovered from
+absolute first moments without differentiating a polyhedral norm.
+\end{proof}
+
+\begin{lemma}[Angular divergence]\label{div}
+Let $\phi_i$ be scale-bounded tests whose first scaled derivatives
+are also scale-bounded. Then
+\begin{equation}\label{divbound}
+  \av{\left|\sum_{ij}(Q_t^{\rm tor})_{ij}
+                \int\partial_{\Theta_j}\phi_i\,\dd\rho\right|}
+                        \le K^{24}\eta^{1/8}/t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Extend $Q'_t$ by zeros on slow indices. Its difference from
+$Q_t^{\rm tor}$ in operator norm is bounded by
+$3\sum_\beta c_\beta|(v_{\beta,t})_s|\le K^3\eta/t$.
+Indeed $v\mapsto vv^{\mathsf t}/|v|$ is $3$-Lipschitz by factoring
+out the length and subtracting the two products, and the sum is
+bounded by the sum of slow coordinate $p$-norms. This also proves
+the lemma when no fast toric axis is present.
+
+For a fast $i$ put
+$G_i=l(z/\sigma)e_i$, extended by zero near $z=0$, where $e_i$
+here denotes the $i$-th component of the radial unit vector.
+Take $\zeta=\chi(z/(3\sigma))\psi_s$. The exact identity is
+\begin{equation}\label{stokesT}
+       \int \dd G_i\wedge\dd(\zeta\phi_i)\wedge T/(2\pi)=0 .
+\end{equation}
+The second function is compactly supported on the resolution over
+the open group. The term with $l\,\dd e_i$ has average absolute value
+at most
+\[
+       \left(K^7\eta/(t\sigma^2)\right)^{1/2}
+       \left(K^8/(t\sigma)\right)^{1/2}
+              \le K^8\eta^{1/8}/t
+\]
+by $\sum|\dd e_j|_T^2=E_\perp/z^2$, Lemma~\ref{perp} and
+\eqref{energy}. The remaining term involves
+$l'(z/\sigma)e_i\dd z/\sigma$, hence lies on the shell where the
+outer fast cutoff is one and has zero derivative. The derivative
+on $\psi_s$ or in slow angles contributes in average absolute value
+at most $K^7\eta^{1/8}/t$ by
+\[
+  \frac{3}{\sigma}
+     \left(\int_\Omega E_f\right)^{1/2}
+     \left((2n+18)\int_\Omega E_s\right)^{1/2}.
+\]
+The derivative in $A$ satisfies the same bound with $2n E_A$
+integrated on $\Omega_0$ in the second factor, using \eqref{cut}.
+For the fast angles the identity of differential measures gives
+\[
+      \dd z\wedge\dd\Theta_j\wedge T/(2\pi)
+                       =[\dd z,\dd U'_j].
+\]
+Replacing this by $e_j E_f$ has average cost at most
+$K^9\eta^{1/8}/t$ after summing, by the remainder estimate of
+Lemma~\ref{shell}. Thus \eqref{stokesT} bounds
+$2\sum_j\int e_i e_j\partial_{\Theta_j}\phi_i\,\dd S$.
+Apply \eqref{tensor} to each derivative and sum in $i,j$.
+This proves \eqref{divbound}.
+\end{proof}
+
+\section{Integrating the two diffusions}
+Let $f$ be any smooth real function bounded by one on the compact
+group at each complex embedding. Define $f_t$ by Gaussian smoothing
+with independent blocks, having real covariance matrices
+\[
+        2(RI+t Q_{\R}),\qquad
+        2\left(R^2 I+\int_0^t B(s) Q_s^{\rm tor} B(s)\,\dd s\right).
+\]
+Here $Q_\R$ repeats each eigenvalue on the two real axes and
+$B(s)$ means the diagonal angular radii at time $s$. The lower
+bound \eqref{diffusion} shows that the matrix in parentheses on
+the right dominates $B(t)^2/(4b^3)$ if $b>0$. Consequently all
+derivatives of order at most three of $f_t$ in the scaled axes
+$A_j\partial_{x_j},\partial_{\Theta_i}$ are bounded by $K^8$.
+For instance for a covariance $2S$ a derivative in directions
+$v_1,\ldots,v_h$ has kernel $L^1$ norm at most
+$\sqrt{h!/2^h}\prod_l |S^{-1/2}v_l|$ by the Gaussian Hermite
+identity and Cauchy--Schwarz. The calculation uses the periodic
+lift even if the axes do not split the lattice.
+
+Both covariance matrices tend to infinity in every nonzero direction
+on their respective factors. Thus $f_t$ converges uniformly to the
+Haar average, for example by trigonometric approximation. Its
+time derivative, taken at fixed original coordinates, is
+\[
+ \partial_t f_t=\tr(Q_\R\nabla_A^2 f_t)+
+       \sum_{ij}(Q_t^{\rm tor})_{ij}
+                  \partial_{\Theta_i}\partial_{\Theta_j}f_t .
+\]
+This follows by differentiating the integrated covariance.
+The notation for scaled spatial derivatives contributes no time
+derivative to this equation. Lemma~\ref{div} with
+$\phi_i=K^{-8}\partial_{\Theta_i}f_t$ bounds the averaged absolute
+integral of the second term by $K^{32}\eta^{1/8}/t$.
+
+
+\subsection{The abelian term}
+We give the cutoff details because the tests depend on the torus
+angles. The density matrix of $[\dd x_i,\dd x_j]$ on real abelian
+axes is $(P_\R)_{ij}\dd\rho/(2\pi r)$ by the definition of $P$
+and polarization on real vectors. Inserting $\psi$ in
+$\int\tr(Q_\R\nabla_A^2 f_t)\dd\rho$ costs at most
+$K^{15}\sqrt\eta/t$ after averaging, by \eqref{cut} and
+$q_i/A_i^2\le1/t$. For the term with $P_\R$ use
+\[
+       0=\sum_i \int[\dd(\psi\partial_{x_i}f_t),\dd x_i].
+\]
+Indeed $\dc x_i$ is a closed invariant one-form, so Stokes applies
+even when $x_i$ is only a local coordinate. Derivatives in the
+abelian directions give exactly the desired integral with $P_\R$
+divided by $2\pi r$. The remaining terms have averaged absolute
+value bounded by
+\[
+ K^{11}\left\langle
+   \sqrt{\int E_A\int_\Omega(E_f+E_s)}
+       +\sqrt{\int_{\Omega_0} E_A\,\cE(\psi)}
+             \right\rangle
+     \le K^{18}\eta^{1/8}/t .
+\]
+The first term pairs angular derivatives with the abelian forms.
+The second term uses that $\dd\psi$ vanishes off $\Omega_0$.
+In particular we do not discard a derivative of a shrinking
+radial cutoff by a uniform gradient estimate alone.
+
+For the difference with $P_\R-Q_\R$ consider each ordered real
+pair of axes, relabelled so $q_i\le q_j$. Apply Lemma~\ref{matrix}
+to the $\rho$-centred version of
+$\psi A_i A_j\partial_{x_i}\partial_{x_j}f_t$.
+The absolute value of any entry of the resulting real block is
+bounded by the complex Hilbert--Schmidt norm. Its test sup norm is
+at most $2K^8$, and its energy is at most $K^{24}/(t\sigma)$ by
+\eqref{energy}. After dividing by $A_iA_j$ and multiplying by $t$,
+the cost for this pair is at most
+\begin{align*}
+ K^{16}\frac{t^{3/4}(q_i q_j^2\mu)^{1/4}}
+                  {\sigma^{1/4}A_i A_j}
+ &\le K^{16}\left(\frac{\eps}{\sigma}\right)^{1/4}
+                \frac{(tq_i/R)^{1/4}}{\sqrt{1+t q_i/R}}\\
+ &\le K^{16}(\eps\delta(t))^{1/4}\eta^{-1/16}
+ \le K^{16}\eta^{1/8}.
+\end{align*}
+We used $q_j^{1/2}/A_j\le1/\sqrt t$ and
+$\eps\delta(t)\le\eta$. The last inequality uses $0<\eta\le1$.
+Combining the estimates gives
+\[
+        \av{\left|\int\partial_t f_t\,\dd\rho\right|}
+                    \le K^{36}\eta^{1/8}/t.
+\]
+Integrate from zero to infinity using \eqref{integrate} and
+$f_0=P_R f$. Tests are independent at the representative
+embeddings. Smooth tests suffice for total variation on the compact
+group by regularity. This proves Theorem~\ref{heat}.
+
+\section{Detecting an obstruction in a mixed product}
+Let $Z\supseteq X$ be integral of dimension $d<n$, $a=n-d$.
+Use the flat metric on the full complex group with squared line
+element
+\[
+             |dx|^2/R+\sum_j(\dd y_j^2+\dd\theta_j^2)/R^2 .
+\]
+The compact directions have scaled volume
+\[
+             V_c=R^{-n}v_M(A)(2\pi)^b m\prod_i w_i .
+\]
+Write $\mathcal P_s$ for heat in \emph{all} these scaled coordinates,
+including the radial ones, with covariance $2s I$ on the cover.
+In this section densities are relative to scaled Riemannian volume.
+For the Euclidean $2d$-volume measure of the whole periodic lift of $Z$
+form the unnormalized density
+\[
+  F_s(z)=(4\pi s)^{-n}\int_{\widetilde Z}
+                       \exp(-|w-z|^2/(4s))\,\dd S(w).
+\]
+It descends to the group. The volume per period cell in a slab
+$|y_i|/R\le l$ grows polynomially in $l$ for fixed data by expanding the
+scaled K\"ahler form using the character projections as detailed
+below, integrating over strips of width $2l$ in place of Gaussians.
+A ball on the cover meets at most polynomially many cells. Thus the
+density and its derivatives converge on compact sets for $s>0$.
+
+\subsection{The reciprocal-density estimate on the noncompact group}
+We adapt \cite[Appendix A]{V}. At fixed $z,s$ normalize the weight
+inside the integral to a probability, with mean $m_0$. If $\Pi_w$
+is the real tangent projection, then
+\[
+       \mathbb E \Pi_w(w-z)=0,\qquad
+       \mathbb E|\Pi_w(w-z)|^2=4ds .
+\]
+Indeed tangential divergence of a compactly supported vector field
+integrates to zero since on each complex tangent plane its product with
+volume is the restriction of the Lie derivative of the ambient
+K\"ahler $d$-th power divided by $d!$. This is exact. Use Stokes
+on a lifted resolution and apply the identity to the Gaussian
+times a constant vector or $w-z$, inserting cutoffs and using the
+volume growth just noted. Thus the expectation of
+$\langle w-m_0,\Pi_w(w-z)\rangle$ equals $4ds$, and
+$\mathbb E|w-m_0|^2\ge4ds$. Differentiation gives
+\[
+       \Delta\log F_s=-n/s+\mathbb E|w-m_0|^2/(4s^2)\ge-a/s .
+\]
+In particular $s^a F_s$ is nondecreasing by the heat equation.
+Rescale at regular points and use continuity at singular points
+to get $F_s(z)\ge(4\pi s)^{-a}$ for $z\in Z$.
+
+The function $H(u,z)=(1+u)^{-2a}/F_{1+u}(z)$ satisfies
+$(\partial_u+\Delta)H\le0$ since
+$(\partial_s+\Delta)(1/F_s)=-2\Delta\log F_s/F_s$.
+Apply It\^o's formula on the cover to Brownian motion of covariance
+$2u I$, stopping at the first exit from a large ball or at time one.
+The stopped expectation is at most $H(0,z)$. Let the radius tend to
+infinity and use nonnegativity and Fatou. This avoids any growth
+assumption on the reciprocal. Thus $\mathcal P_1(1/F_2)\le4^a/F_1$.
+For $G_1$ the density of $\mathcal P_1\rho$, symmetry and Tonelli
+give
+\begin{equation}\label{inverse}
+                \int G_1/F_2 \le (16\pi)^a .
+\end{equation}
+
+\subsection{Gaussian integration in the radial directions}
+Write $J_1$ for the density of $\mathcal P_1\lambda$, viewing
+$\lambda$ as supported on $y=0$. This is $V_c^{-1}$ times the
+standard heat kernel at time one in $y/R\in\R^b$. Therefore
+\begin{equation}\label{radial}
+ \int J_1 F_2
+      =V_c^{-1}\int_Z (12\pi)^{-b/2}
+                  \exp(-|y/R|^2/12)\,\dd S
+      \le R^a\frac{n!\deg_L Z}{d!\,V}.
+\end{equation}
+Here $Z$ on the right is in the quotient group, with scaled volume.
+To see the bound, expand the scaled K\"ahler form to degree $d$
+and divide by $d!$. A term with toric coordinates $I$, $|I|=j$, is
+\[
+         R^{-d-j}\frac{\omega^{d-j}}{(d-j)!}
+              \prod_{i\in I}(\dd y_i\wedge\dd\theta_i).
+\]
+Drop the one-dimensional Gaussian density factors in the other
+coordinates, each at most one. For $i\in I$ integration in its
+weighted cylinder gives $2\pi w_i R$. By fibre integration for
+the projection onto these $j$ characters, the integral of
+$\omega^{d-j}$ over a general open fibre is at most
+$(M^{d-j}\prod_{i\in I}N_i\mid Z)$. Indeed on a proper graph model
+the full fibre has this degree with nonnegative contributions
+from the boundary, and the open integral is its open part. If the
+projection is not dominant the term vanishes. The $N_i$ here are
+the unweighted coordinate bundles. Thus all sheets are counted.
+Use $(2\pi)^j\le(2\pi)^b$ and sum the expansion of $\deg_L Z/d!$
+to obtain \eqref{radial}.
+
+Set
+\[
+        R=\frac1{64\pi}\left(\frac{Vd!}{n!\deg_L Z}\right)^{1/a},
+          \qquad \eps=K^{-1400}.
+\]
+By \eqref{inverse}, \eqref{radial} and Cauchy--Schwarz,
+$\int\min(G_1,J_1)\le\int\sqrt{G_1J_1}\le2^{-a}$.
+Thus the full heat distance is at least one at every place.
+On the other hand, if $\mu\le\eps R$, the mean of that distance
+is at most
+\[
+                  K^{80}\eps^{1/16}+16bn\eps<1 .
+\]
+Indeed $\mathcal P_1\rho^0$ and $\mathcal P_1\lambda$ tensor
+the two compact heat laws with a common radial probability.
+Replacing $\rho^0$ by $\rho$ costs at most the mean of $|y|/R$
+by integrating the directional derivative of a translated
+Gaussian kernel, bounded by \eqref{mom0} after averaging.
+This contradiction gives the transverse bound with constant
+$K^{-1401}$ in ordinary degrees since $(d!/n!)^{1/a}\ge1/n$.
+
+\section{The smallest translate}
+Every connected subgroup of a split product is the product of an
+abelian subvariety and a subtorus. For example, divide the torus
+by the identity component of the toric kernel of projection of the
+subgroup to $A$. The resulting subgroup is isogenous to an abelian
+variety and has trivial map to the remaining torus by properness.
+Translate $X$ into the underlying subgroup of $H$ by a point
+$x_0\in X$ of height at most $\mu_L(X)+\tau$, $\tau>0$.
+All geometric degrees are unchanged, since translations extend
+to the compactification preserving numerical classes. The new
+essential minimum for the restricted height is at most
+$4(\mu_L(X)+\tau)$ by the quadratic parallelogram inequality on
+$A$ and subadditivity on the torus.
+
+Let the subgroup be $A'\times T'$ with $\dim T'=b'$. Fix one
+translated obstruction $Z$ of codimension $a$ in this subgroup.
+For each basis $I$ of $b'$ restricted characters over $\Q$ retain
+the polarization on $A'$ and only the indicated toric coordinates,
+with their original weights. Denote the resulting degrees of the
+whole subgroup and of $Z$ by $V_I,D_I$. The point height only
+decreases. On a common graph model, expansion gives
+\[
+       \sum_I V_I=\deg_L H,\qquad
+       \sum_I D_I\le(n+1)^a \deg_L Z .
+\]
+Indeed each nonzero geometric term of the top power on $H$ must
+use a full basis of characters, once each. Any nonzero term on $Z$
+uses at least $b'-a$ distinct toric coordinates, since the abelian
+power is at most $\dim A'$. It occurs in at most $(n+1)^a$ bases.
+All terms are nonnegative and repeated coordinates have square zero.
+For $b'=0$ the empty basis is allowed. Choose a basis with
+$D_I/V_I\le(n+1)^a\deg_L Z/\deg_L H$.
+It defines exactly the isogeny convention allowed in Section 1.
+Transversality holds inside the subgroup by minimality. Apply the
+transverse bound and let $\tau$ tend to zero. The factor $4(n+1)$
+is absorbed in one further power of $K$. This proves
+Theorem~\ref{main}.
+
+\section{A fixed-codimension consequence for mixed products}
+Write $v_L(Y)=\deg_L(Y)/(\dim Y)!$ and
+$w_L(Y)=(\bL^{\dim Y+1}\mid Y)/(\dim Y+1)!$.
+The following consequence is stated for the standard split product
+and a transverse subvariety. We make no claim here that the number
+of coordinates of a subtorus used in the preceding descent can also
+be discarded in this refinement.
+
+\begin{cor}\label{bounded}
+Assume the simple abelian factors have dimensions at most $b_0\ge1$
+up to isogeny. Let $X$ be transverse of codimension $c$ in the
+standard split product and let $X\subseteq Z\subsetneq G$ have
+codimension $a$ for $Z$. Put $N=8c$ if $b_0=1$, $N=6c^2$ otherwise,
+and $n_*=b_0(N+c)$. Then
+\[
+ \mu_L(X)\ge\frac{w_L(X)}{v_L(X)}
+    \ge\frac{1}{\ee K_{n_*}^{1401}}
+               \left(\frac{v_L(G)}{v_L(Z)}\right)^{1/a}.
+\]
+\end{cor}
+
+\begin{proof}
+We explain the relative version needed for the deletion lemma of
+\cite[\S\S5--6]{rel}. Split the factors as $F\times B_0$, with a
+product polarization $L_F+L_0$ and $k=\dim B_0$. Both sides may
+have toric factors. Suppose $X$ dominates $B_0$ with relative
+dimension $s=\dim F-c\ge1$, and the vertical tangents over the
+smooth submersion locus together span $\Lie F$. In the heat proof
+use the substitutions
+\[
+ \begin{gathered}
+ n\rightsquigarrow \dim F,\quad r\rightsquigarrow s,\quad
+ D=(L_F^s L_0^k\mid X),\quad
+ \mu\rightsquigarrow
+ \mu_*=\frac{(\bL_F^{s+1}\bL_0^k\mid X)}{(s+1)D},\\
+ T=\frac{c_1(\bL_F)^{s-1}c_1(\bL_0)^k}{D}\bigg|_X,\qquad
+ \rho=c_1(\bL_F)\wedge T .
+\end{gathered}
+\]
+All the products on the two copies in the matrix comparison carry
+both copies of the corresponding base top power. We justify the
+replacements in four steps.
+
+\paragraph{Mixed numbers.}
+Only the upper bound for $h_{LU}$ in \eqref{mixed} needs a different
+argument. For an abelian spectral class use $U\le L_F$ in the nef
+order. For a rational vertical character direction $a$,
+$\sum_i |a_i|w_i\bN_i-\bN_a$ has an effective small rational section
+on a common graph model. To see this, represent $\bN_i$ by half the
+sum of zero and infinity, with Green function $|y_i|/(2w_i)$.
+The coefficient at every prime of the difference is nonnegative
+by the triangle inequality for orders, and its Green function is
+nonnegative on the open by the same inequality for logarithms at
+all places. Induction against nef classes gives
+$h_{L_F,N_a}\le\norm a_\infty(s+1)\mu_*$. This argument also applies
+to the absolute split case. The primitive pairing uses
+$\bL_F^{s-1}\bL_0^k$ and we add small multiples of $\bL_F+\bL_0$ to the
+testing factors and recompute the primitive coefficient with $L_F$,
+whose limiting denominator is $D>0$. The same perturbation on both
+copies works for Lemma~\ref{matrix}. In particular the result uses
+no bound for the essential minimum on individual fibres.
+
+\paragraph{Geometric nondegeneracy.}
+Compute the geometric degrees and the mean matrix using smooth
+positive representative forms on the compactified factors. Wedge
+with the base top power. This restricts the tangent calculation to
+the vertical tangent at a general point. The span assumption gives
+$Q>0$ on the abelian factor. Likewise no nonzero character has
+zero degree on the general fibre, since its differential would
+annihilate all the vertical tangents. The order-vector formula still
+holds with the mixed degree on each boundary prime. The new $p$
+is therefore a norm. These computations are geometric and independent
+of the particular continuous metrics used later.
+
+\paragraph{Measure and differential identities.}
+The marginal of $\rho$ on the base is the normalized base top measure,
+by the local projection formula or by first taking smooth approximations
+and applying fibre integration. In detail, on a resolution the pushforward
+of $c_1(\bL_F)^s$ is the constant general fibre degree as a closed
+current of bidegree $(0,0)$. For smooth approximations the same
+identity holds and continuity of the products gives the result.
+The base measure is Haar on its compact group. Its mass on any
+proper algebraic subset of the base is zero, by the uniqueness
+theorem for holomorphic functions on the real unit torus followed
+by Fubini. All the differential identities use only derivatives
+along $F$ since the base top power kills every additional smooth
+base one-form. This holds first with smooth metrics, then for the
+products of currents by continuity. Vertical log and angle tests
+can be multiplied by smooth functions of the base with a cutoff
+identically one near its compact group and supported in the open.
+The base top power, also pulled back to the resolution, is supported
+over that compact group, as seen separately from the max metric
+in each base coordinate. The energies and Stokes identities are
+unchanged. For the strip estimate one still shifts only a vertical
+metric. Tightness of the vertical level measures uses compactness of
+the base support. Thus the heat bound holds for the joint measure,
+with smoothing only on $F$ and Haar comparison on the product.
+The limiting heat average on each vertical compact group integrates
+to the full Haar average by the marginal identity.
+
+\paragraph{Testing the obstruction.}
+Disintegrate over the common base marginal. For almost every base
+point the conditional measure is supported on the fibre of $X$
+and the fibre of $Z$ has the general dimension and degree. Apply
+the full radial smoothing argument of Section 7 on $F$ to each
+conditional measure, counting all components of the obstruction
+fibre. Its reciprocal-density bound only requires support. Conditional
+total variation integrates to joint total variation because the two smoothed
+laws are given by measurable densities against the same product
+reference. The displacement comparison uses the joint moment estimate.
+For $D_Z=(L_F^{\dim F-a}L_0^k\mid Z)/(L_0^k\mid B_0)$ this proves
+\[
+            \mu_*\ge K_{\dim F}^{-1401}
+               \left(\frac{v_{L_F}(F)(\dim F-a)!}{D_Z}\right)^{1/a}.
+\]
+
+Finally split the abelian polarization up to isogeny as in
+\cite[\S6]{rel}. List the resulting simple abelian factors and the
+individual torus coordinates. The polynomials obtained by replacing
+each polarization by its quotient by a variable, and dividing
+$v(X),w(X),v(Z)$ by the ambient volume, have degrees $c,c-1,a$.
+The truncation at each factor dimension applies also to a projective
+line since its canonical arithmetic square vanishes, with the
+same induction proof against other classes. The log concavity and
+deletion proof of \cite[Lemma~5]{rel} are unchanged. For the span
+step of \cite[Lemma~4]{rel} use the invariant logarithmic forms
+along the toric directions. The sums of differences now have
+stabilizing irreducible \emph{closures}, and a dominant sum has
+generically surjective differential. The linear graph argument
+therefore still adds at most $c$ factors. Restricting the three
+polynomials to a face picks the base top powers, exactly as in
+\cite[\S5]{rel}. Use the relative bound just proved and then deletion.
+The initial abelian isogeny preserves the arithmetic ratio and
+can only increase the reciprocal obstruction upstairs. This proves
+the stated inequality.
+\end{proof}
+
+\section{An extension-class correction in higher codimension}
+There is a partial extension beyond split products. We include
+the correction explicitly because dropping it would require a new
+argument. Let $G$ now be the fibre product over $A$ of the
+punctured lines of $P_1,\ldots,P_b\in\operatorname{Pic}^0(A)$,
+with canonical flat metrics. Assume $g,b>0$. Use the compactification,
+symmetric boundary classes $N_i$ and height of \cite[\S1]{semi},
+with base polarization $M$, weights $w_i$ and
+$L=M+\sum w_iN_i$. Thus $y_i=w_i\log\norm{z_i}$ for a nonzero
+vector in the $i$-th line, and the point height in that direction
+is half the sum of the absolute weighted logarithms. Suppose $X$
+is transverse in $G$. For rational $a$ put $P(a)=\sum_i a_iw_iP_i$
+in the rational Picard group. Use the height
+$h^\vee(P(a))=\htc_M(\varphi_M^{-1}P(a))$.
+Take $N_a$ on a graph model by using the tensor monomial
+$\prod z_i^{a_i w_i}$ in the flat line $P(a)$, clearing denominators
+and dividing the symmetric boundary bundle back. Set
+\[
+   p(a)=\frac{(N_a L^{r-1}\mid X)}{\deg_L X},\qquad
+   \mathcal D_X=\sup_{a\in\Q^b\setminus\{0\}}
+              \frac{h^\vee(P(a))}{p(a)\norm a_\infty}.
+\]
+\begin{prop}\label{nonsplit}
+The number $\mathcal D_X$ is finite. With ordinary geometric degrees
+on this compactification, for every integral $X\subseteq Z\subsetneq G$
+of codimension $a_Z$ one has
+\[
+   \mu_L(X)+b\mathcal D_X\ \ge\ K_n^{-1402}
+            \left(\frac{\deg_L G}{\deg_L Z}\right)^{1/a_Z}.
+\]
+In particular the lower bound for $\mu_L(X)$ itself holds here
+if all $P_i$ are torsion.
+\end{prop}
+\begin{proof}
+The boundary order formula \eqref{p} works in local algebraic frames
+on the base, since changes of frames are units at the generic point
+of each prime in question. If an integral multiple of a nonzero
+rational direction had zero degree, its tensor monomial would
+trivialize the corresponding pulled-back flat bundle on the
+normalization of the projective closure of $X$. Before resolving,
+every prime on this normalization has positive
+$L^{r-1}$-degree by ampleness, so the rational section has no
+codimension-one zeros or poles and trivializes the bundle by normality.
+The abelian projection generates $A$ by differences. Thus the kernel
+of pullback on $\operatorname{Pic}^0(A)$ to a resolution is finite,
+by the surjection from the Albanese variety. Some power of the
+monomial is consequently a character of $G$ constant on $X$, a
+contradiction. This proves the norm assertion since the order
+vectors are rational. Finiteness follows by homogeneity and norm
+equivalence.
+
+Take a rational $\Delta>\mathcal D_X$ and write $\bar 1$ for a
+constant class of absolute degree one. For each rational $a$ set
+$\alpha=\norm a_\infty$, $p=p(a)$, and
+\[
+ \bar V_a=p\bM+\tfrac14\Delta\alpha\bar 1,\qquad
+ \bar U_a=\bN_a+\bar V_a,\qquad
+ \bL'=\bL+b\Delta\bar 1.
+\]
+All three classes are nef on the appropriate graph models.
+Indeed $\bN_a$ is vertically semipositive by the boundary metric
+construction \cite[\S2]{Kuhne}. Over a point of abelian height $u$
+the boundary value of its point height is bounded below by
+$-\sqrt{u h^\vee(P(a))}$, because on the two sections the restrictions
+are $\pm\overline{P(a)}/2$ and the height pairing satisfies
+Cauchy--Schwarz. Away from these sections its point height is
+nonnegative. Use $p u+\Delta\alpha/4\ge\sqrt{u h^\vee(P(a))}$.
+For clarity, to deduce adelic nefness on a possibly singular model
+one may first add an arbitrarily small multiple of a fixed ample nef
+adelic class and a positive constant, apply the ample
+vertical-semipositivity and point-height criterion as in
+\cite[\S4]{semi}, then pass to the closed nef cone.
+For $\bL'$ use the sum of $\bar U_{e_i}$, $\sum_i p(e_i)\le1$
+and the remaining nef terms.
+
+Use $\bL'$ in the index pairings. Its curvature is unchanged.
+Put $\mu'=\mu_L(X)+b\Delta$. One has
+$e_{U_a}\le2p,\ e_{V_a}\le p$ and on the open both auxiliary heights
+are at most $2\alpha h_{L'}$. The argument of \eqref{mixed} with
+coefficient $1/(2n\alpha)$ now gives
+$h_{L'U_a},h_{L'V_a}\le16n\alpha\mu'$ for $\alpha>0$. In this
+paragraph the mixed numbers use $\bL'$ in all background factors.
+The last inequality of \eqref{mixed} applies unchanged to nef
+classes. For $\nu_a$ in Lemma~\ref{scalar} the degree-zero test
+still uses $\bN_a-p\bL'$, which is integrable. Its negative square
+in the mixed pairing is at most
+\[
+        2 h_{U_aV_a}+2p h_{L'U_a}\le224n p\alpha\mu'.
+\]
+For \eqref{mom0}--\eqref{mom2} apply the two boundary sections of
+$\bN_a$ by induction against nef classes. For the measure $\nu_{b'}$
+in \eqref{mom1} use its domination by $c_1(\bar U_{b'})\wedge T$,
+then $h_{N_aU_{b'}}\le h_{U_aU_{b'}}$.
+Thus all three bounds and the scalar comparison hold with
+$32\mu'$ in place of $\mu$. For the abelian spectral blocks the
+geometric and point height bounds still hold. The matrix comparison
+uses only the nefness of $\bL'$ and of the abelian testing classes,
+together with these same mixed estimates.
+
+It remains to justify the local conventions. On the cover the
+canonical flat line metrics admit unitary parallel holomorphic
+frames. The variables are the base coordinates and the logarithms
+of the nonzero line coordinates. The lattice acts by translations
+with constant angular shifts over the base periods. The compact
+directions still have covolume $V_c$ of Section 7 with $m=1$,
+since this shear does not change the determinant. All local
+Stokes calculations and the Gaussian argument are invariant under
+these translations. Positivity of $Q$ can be checked with smooth
+positive curvature representatives from the base and fibrewise
+Fubini--Study metrics in the flat frames.
+
+For the strip and volume calculations the following also gives
+a direct alternative to fibre integration in Section 7.
+Replacing the local potential $y_i^+$ by its convolution with
+a smooth probability density $\gamma$ of compact support on the
+real line gives a semipositive metric of the same class $w_iN_i$,
+with curvature
+$\gamma(y_i)\dd y_i\wedge\dd\theta_i/(2\pi)$.
+Indeed the change of potential is continuous at both boundary
+sections since its slope there is zero. The same holds for a
+Gaussian, by approximation or direct differentiation. Thus a
+strip estimate follows by integrating one such form. For
+\eqref{radial} use the density
+$\gamma(u)=(12\pi)^{-1/2}R^{-1}\exp(-u^2/(12R^2))$
+in the chosen $j$ coordinates. Their contribution to the volume
+bound is exactly bounded by $(2\pi R)^j$ times the mixed
+intersection of the $w_i N_i$ with $M^{d-j}$ on $Z$. The other
+Gaussian factors are at most one. The polynomial slab growth
+follows by using normalized smooth majorants of the strips
+instead. This proves the same local bounds, with the correct
+normalization for the nonsplit compactification. The heat proof
+therefore gives $32\mu'\ge K_n^{-1401}(\deg_L G/\deg_L Z)^{1/a_Z}$.
+Let $\Delta$ decrease to $\mathcal D_X$.
+\end{proof}
+
+The proposition is useful when the correction is smaller than the
+geometric right side. It does not eliminate the correction on
+general nonsplit extensions. For divisors \cite{semi} uses a separate
+method based on vertex coefficients to avoid such a subtraction.
+
+\section{Scope and checks}
+All the powers of $K$ are uniform over the degrees of the characters,
+the field, and the polarization. The uncorrected split calculation requires both the
+abelian and the toric point heights to be nonnegative and the
+corresponding metrized classes to be nef on the chosen models.
+The boundary classes on a nonsplit extension do not have this
+property in general. Even when the extension is split, $r=0$
+would remove the current $T$ and both index tests. There is no
+field-degree lower bound for a single point here.
+
+The exponent of the obstruction is forced by the simultaneous map
+$([m], z\mapsto z^{m^2})$ in standard product coordinates. A component
+of the inverse image of a fixed transverse $X$ has essential minimum
+$\mu_L(X)/m^2$ and degree at most $m^{2(n-r)}\deg_L X$.
+Thus even on a fixed split product an exponent smaller than
+$1/(n-r)$ in the degree bound cannot hold.
+
+\begin{thebibliography}{99}
+
+\bibitem{CT} A.~Chambert-Loir and A.~Thuillier,
+\href{https://arxiv.org/abs/math/0612556}{Mesures de Mahler et
+\'equidistribution logarithmique}, Ann. Inst. Fourier \textbf{59} (2009).
+
+\bibitem{Go} D.~Goel,
+\href{https://hexagonmath.org/2612.03327v2}{Effective Bogomolov Conjecture
+Proved for Every Abelian Variety, up to Logarithms}, preprint, v2 (2026).
+
+\bibitem{Kuhne} L.~K\"uhne,
+\href{https://arxiv.org/abs/1808.00855}{Points of small height on
+semiabelian varieties}, J. Eur. Math. Soc. \textbf{24} (2022), 2077--2131.
+
+\bibitem{semi} \emph{A height gap for divisors on semiabelian varieties},
+companion draft,
+\paperlink{semiabelian-divisors}.
+
+\bibitem{rel} \emph{Relative heat flow and codimension in effective
+Bogomolov bounds}, companion draft,
+\paperlink{codimension-gap}.
+
+\bibitem{V} Z.~Wang,
+\href{https://github.com/Zzi-Wang/elliptic-lehmer-bounds/blob/8ff877ff1d248e5e708bf9deeaa74ccc5d029e64/tex/effective-bogomolov.tex}
+{Effective Bogomolov bounds on abelian varieties},
+research draft, 29 December 2026.
+
+\bibitem{YZ} X.~Yuan and S.-W.~Zhang,
+\href{https://arxiv.org/abs/1304.3538}{The arithmetic Hodge index theorem
+for adelic line bundles I}, Theorem 1.3.
+
+\bibitem{YZ2} X.~Yuan and S.-W.~Zhang,
+\href{https://arxiv.org/abs/2105.13587}{Adelic line bundles on
+quasi-projective varieties}, especially the projection formula
+and Theorem 5.3.2.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,548 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{elliptic}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ol}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bL}{\overline L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\bG}{\overline G}
+\newcommand{\bX}{\overline X}
+\newcommand{\Tor}{\mathrm{tors}}
+\newcommand{\hF}{h_{\mathrm F}}
+\newcommand{\bTheta}{\overline\Theta}
+\numberwithin{equation}{section}
+
+\title[Explicit interpolation and small points]{Theta coordinates, interpolation\\
+and the closure of small points}
+\author{Zi Wang}
+\address{Peking University, Beijing, China}
+\email{1445734307wz@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 11G50; Secondary 14G40, 14K25, 11G10}
+\keywords{Small points, theta functions, canonical heights, interpolation determinants, Faltings height}
+\hypersetup{pdftitle={Theta coordinates, interpolation and the closure of small points}}
+
+\begin{document}
+\begin{abstract}
+We make the constants in an interpolation argument explicit, using
+a four-variable theta identity, principal quotients and a determinant
+in several variables. Conditional on the stated geometric obstruction
+bound, this gives a weighted degree estimate for the small-point
+locus and, separately, the torsion closure. The threshold is inverse
+linear in the equation degree. The cost of each cut is bounded by
+that degree times an additive expression in its logarithm, the stable
+Faltings height, and the logarithm of the polarization degree.
+The last dependence disappears for principal polarizations.
+\end{abstract}
+\maketitle
+
+\section{Input and output}
+Let $G=A\times\Gm^s$ over $\ol\Q$, with $g=\dim A$ and
+$n=g+s\ge1$. Use the compactification
+$\bG=A\times(\PP^1)^s$ with
+$L=L_A+\sum_{i=1}^s\cO_i(1)$, $L_A$ an integral symmetric ample bundle,
+and the sum $h$ of the canonical height and the usual absolute
+logarithmic Weil heights. Write $\deg X=(L^{\dim X}\mid\bX)$,
+$V=\deg G$ and $R_j=H^0(\bG,jL)$. All common zero sets below are
+taken on $G$. Put
+\[
+ D_M(W)=\sum_{Y\ {\rm component\ of}\ W}M^{\dim Y}\deg Y
+\]
+for a reduced closed set, with arbitrary component dimensions.
+
+The geometric input, used only after interpolation, is the following.
+For a positive-dimensional integral $Y$ in its smallest coset $H_Y$,
+if a section of $bL$ vanishes on $Y$ and not identically on $H_Y$,
+assume
+\begin{equation}\label{gap}
+                          \mu(Y)\ge c/b
+\end{equation}
+for a common $0<c\le1$. Here $\mu$ is the essential minimum of $h$.
+Possible choices from the companion drafts, subject to verification
+of their proofs, are
+\[
+ \begin{array}{ll}
+ c=(64\pi\,96^4 n^9)^{-1} & (s=0,\ \text{\cite[Thm.~1]{rel}}),\\
+ c=(10^4(n+1))^{-1402} & (s\ge1,\ \text{\cite[Thm.~1]{mix}}).
+ \end{array}
+\]
+For the first choice translate to the polarization complement in
+$H_Y$ and use the nonnegative contribution of its orthogonal height.
+In either case the section gives a relative divisor of degree
+$b\deg H_Y$, with a component containing $Y$. For the abelian choice
+the factorial convention contributes the additional factor $\dim H_Y$
+in the denominator, included above.
+
+Use the normalized stable Faltings height of \cite[Def.~2.1]{Paz}.
+Set $F_A=\max(1,\hF(A))$, taking $F_A=1$ for $g=0$. We will use the explicit choices
+\begin{align*}
+  P&=F_A+\tfrac12\log((n+2)^g V),&
+  T&=(1+10^6\,16^g(1+\log(16^g))^6)P,\\
+  B&=(n+3)2^{2n+4},&
+  C&=100(n+1)(1+16^g T+\log V),\\
+  X_b&=16 B b/c,&
+  M_b&=[4(n+5)]^n X_b(C+\log(2X_b)).
+\end{align*}
+For $g=0$ take $T=0$ instead. In particular for fixed $n,c$
+one has $M_b=O_{n,c}(b(F_A+\log V+\log(2b)))$.
+
+\begin{theorem}\label{cover}
+Assume \eqref{gap}. Let $W$ be the common zero set of any system in
+$R_b$, $b\ge1$. For either of the two sets
+\[
+   S=\{x\in W(\ol\Q):h(x)\le c/(4Bb)\},\qquad
+   S=W(\ol\Q)\cap G_{\Tor}
+\]
+the Zariski closure $Z$ in $G$ is a finite union of cosets contained
+in $W$, and
+\[
+                       D_{M_b}(Z)\le D_{M_b}(W).
+\]
+In the torsion case these are torsion cosets. If $W$ has pure
+dimension $r$, the number of points of $S$ outside all positive-dimensional
+cosets contained in $W$ is at most $(\deg W)M_b^r$.
+\end{theorem}
+The theorem bounds the number of maximal torsion cosets by the same
+weighted expression. It does not bound the cardinality of an infinite
+torsion coset. If $L_A$ is principal then $V=n!$, while the general proof
+retains $\log V$. No height of the defining equations occurs.
+
+\section{A simultaneous estimate for theta sections}
+Let $(J,\Theta)$ be a principally polarized abelian variety of
+dimension $g>0$, using a symmetric rigidified representative. Fix
+a nonzero algebraic section $\theta$ of $\Theta$ and canonical metrics.
+For $r=2,4$ the functions in the following display are local logarithms
+of norms, allowing $-\infty$ at a zero, and are defined by
+\[
+ f_v(x)=\log\norm{\theta(x)}_v,\qquad
+ F_{r,v}(x)=\max_{\alpha\in J[r]} f_v(x+\alpha).
+\]
+Take all torsion and frame data over a common extension. We recall
+that the $r^{2g}$ translates of $[r]^*\theta$ by representatives
+of $J[r^2]/J[r]$, using finite-order lifts, form a basis of
+$H^0(J,r^2\Theta)$ \cite[\S2.3]{Paz}. Their norms at $x$ are exactly
+the norms in $F_{r,v}([r]x)$. Indeed a torsion lift on a symmetric
+canonical bundle is an isometry when normalized to finite order.
+Its log norm ratio $u$ satisfies $u([m]x)=m^2u(x)+{\rm const}$
+for $m>1$ congruent to one modulo the order of the translation.
+Boundedness implies constancy, and its finite order forces zero.
+The basis assertion is also the character decomposition of
+$[r]_*\cO_J$, since the principal polarization identifies $J[r]$
+with $J^\vee[r]$.
+
+Write $H_4=h_{\max}(\Theta_4(0))$ for the projective height of
+the level-four theta embedding at zero, with max norms also at
+infinity. For $n_v=[k_v:\Q_{v_0}]/[k:\Q]$ we claim there are
+bounds $a_v,b_v$ with
+\begin{align}
+ a_v\le F_{4,v}(x),\qquad f_v(x)&\le b_v\quad\text{for all }x,\notag\\
+ \sum n_v b_v&\le H_4+g\log4,\qquad
+ \sum n_v a_v\ge-16^g H_4-g\log4 .                       \label{frame}
+\end{align}
+These are simultaneous bounds, so column choices may vary from place
+to place in a determinant.
+
+\begin{proof}
+Let $H$ denote the symmetric Hadamard matrix with rows
+$(++++),(+-+-),(++--),(+--+)$, interpreting signs as units.
+It has $H^2=4I$. On $J^4$ the rigidified theorem of the cube gives
+an isometry between the $H$-pullback and the $[2]$-pullback of the
+external product of four copies of $\bTheta$. Expand the
+$H$-pullback of $\theta^{\boxtimes4}$ in the tensor product of
+the level-two bases. The nonzero coefficients have equal absolute
+value at each place and number $4^g$.
+
+Here is a justification of the coefficient assertion. Write
+$K=\ker H$ and $D=J[2]^4$. The basis lines are the distinct
+character spaces of the deck group $D$, each one-dimensional.
+On $K\cap D$ the actions from the two pullbacks differ by a
+character since two lifts differ by a scalar. The expansion is
+therefore supported on characters with one prescribed restriction.
+There are $|D|/|K\cap D|=4^g$ of these, since $K\cap D$ is the
+kernel of summation on $D$. The deck action of $K$ permutes the
+basis lines by translating their indices by $[2]K$. This subgroup
+has size $4^g$ since $|K|=|\det H|^{2g}=|D|$. It acts freely on
+the index tuples, so the nonempty support is one orbit. Indeed the
+indices in the tensor basis record the shifts in $\theta(2x_j+\delta_j)$.
+All the deck actions preserve the metrics and the translated basis
+sections have identical local sup norms. Thus the permutation scalars
+have absolute value one, proving the assertion.
+
+Let $c_v$ be the log absolute value of one fixed nonzero coefficient,
+plus $g\log4$ at infinity only. Thus $\sum n_v c_v=g\log4$.
+For $Y=HX$ the expansion and triangle inequality give
+\begin{equation}\label{four}
+        \sum_{i=1}^4 f_v(Y_i)\le c_v+\sum_{i=1}^4 F_{2,v}(2X_i).
+\end{equation}
+Write $S_v=\sup f_v$, $m_v=F_{4,v}(0)$ and
+$l_v=\min_{\alpha\in J[4],\,\theta(\alpha)\ne0} f_v(\alpha)$.
+Use $X=(x,0,0,0)$ in \eqref{four} and take the supremum to obtain
+$4S_v\le c_v+S_v+3m_v$.
+
+Next choose $\alpha\in J[4]$ attaining $F_{4,v}(2x)$.
+There is $\beta\in\alpha+J[2]$ with $\theta(\beta)\ne0$, and a
+$\gamma\in J[2]$ with $\theta(\gamma)\ne0$, by basepoint freeness
+at level two and surjectivity of $[2]$. Take
+$Y=(2x+\alpha,\beta,\gamma,\gamma)$ and any $X$ mapping to it.
+Since $4X=HY$, each $2X_i-x$ lies in $J[4]$. Thus
+\[
+          F_{4,v}(2x)+3l_v\le c_v+4F_{4,v}(x).
+\]
+The infimum of $F_{4,v}$ is finite by basepoint freeness and
+compactness, also at finite places using analytification. Taking
+infima gives $F_{4,v}(x)\ge l_v-c_v/3$. These estimates on classical
+points suffice and extend to the analytic spaces by continuity.
+
+Finally $\sum n_v m_v=H_4$ by the rigidification and the theta basis.
+Each nonzero torsion value has weighted sum of log norms zero by the
+product formula and height zero. Bound $m_v-l_v$ by the sum of
+$m_v-f_v(\alpha)$ over those nonzero values. Thus
+$\sum n_v(m_v-l_v)\le16^g H_4$. Set $a_v=l_v-c_v/3$ and
+$b_v=m_v+c_v/3$. All the logs used here have finite support apart
+from the archimedean places, by choosing good models and the finite
+list of sections. This proves \eqref{frame}.
+\end{proof}
+
+
+\section{The slice and column systems}
+For $j=1,n+2$ choose a polarized quotient
+$\pi_j:A\to J_j$ by a maximal isotropic subgroup of the kernel of
+the polarization of $jL_A$. The quotient has a principal polarization
+$\Theta_j$ and degree
+\[
+            \deg\pi_j=j^g(L_A^g\mid A)/g!=j^g V/n! .
+\]
+In the usual descent of a polarization, a maximal isotropic
+subgroup has order the square root of the order of the polarization
+kernel, its theta extension splits over the algebraic closure, and
+the descended ample class has Euler characteristic one. For a
+symmetric representative downstairs the difference of pullback and
+$jL_A$ is symmetric of degree zero, hence killed by two.
+In particular pullback by $[4q]$ kills this difference for any
+integer $q\ge1$. Canonical rational metrics agree under the rigidified
+identifications.
+
+For either principal variety the level-four height $H_4$ above is
+at most $T$. Indeed the isogeny comparison in
+\cite[Remark~2.3]{Paz} gives
+$\max(1,\hF(J_j))\le P$. The max height is at most the Euclidean
+theta height of \cite[Def.~2.6]{Paz}. By
+\cite[Cor.~1.3(2)]{Paz}, with level $4$, the latter height is bounded
+by $\tfrac12P+1000\cdot16^g(\log(16^g))^5\log(P+2)$, which is
+less than $T$. The finite-order lifts of the coordinate system in
+that reference differ only by roots of unity in each coordinate.
+
+Let $k=16q^2,\ m=(n+3)k$. On the abelian factor use the embedding
+of $J_1$ at level four after $\pi_1\circ[q]$, and on the projective
+lines use $(X_i^k:Y_i^k)$. Compose with Segre. The resulting
+coordinates span a subsystem $\cV\subset R_k$ of size
+$N=16^g2^s$. It defines a finite map $\Phi$ unramified on the
+open group onto its smooth ambient image. By \eqref{frame} its
+sections have simultaneous log sup bounds with weighted sum at most
+$T+g\log4$, and
+\begin{equation}\label{point}
+          h_{\max}(\Phi(y))\ge k h(y)-16^gT-g\log4 .
+\end{equation}
+Indeed the maximum of the log norms adds to the line-bundle height
+in computing the coordinate height. The toric coordinates have
+maximum norm one at all places.
+
+For the columns choose a basis of $R_{m-k}$ with simultaneous
+log sup bounds with weighted sum at most $T+g\log4$ as well.
+On the abelian factor use the isogeny $f=\pi_{n+2}\circ[4q]$.
+One has $f^*\Theta_{n+2}=(m-k)L_A$. For each character of
+$\ker f$, the corresponding summand is the pullback of the
+section space of $\Theta_{n+2}$ twisted by an element of $\ker f^\vee$.
+It has dimension one. Translate the principal section by the
+corresponding torsion point and lift the translation to the source
+with finite order as in Section 2. The resulting basis has the same
+local sup bounds as the principal section. On the projective lines
+use all monomials. Both systems still make sense for a point abelian
+factor by simply dropping that part.
+
+\section{Interpolation in bounded degree}
+We give the argument from \cite{SP} with a single multivariate
+determinant. For $S\subset X(\ol\Q)$ let $\cI_m(S)$ be the
+kernel of evaluation on $S$ in $R_m$.
+
+\begin{prop}\label{inter}
+Suppose $X$ is an integral component of the common zero set of a
+system in $R_b$, $r=\dim X>0$, $k=16q^2\ge b+2$ and $m=(n+3)k$.
+If $h(x)\le h_0$ on $S\subset X(\ol\Q)$ and
+$\cI_m(S)=\cI_m(X)$, then
+\begin{equation}\label{inter-eq}
+                  \mu(X)\le B h_0+B(C+\log k)/k .
+\end{equation}
+\end{prop}
+\begin{proof}
+Avoid an arbitrary prescribed proper closed subset of $X$, its
+singular locus, the boundary and the other components. By Bertini
+and finiteness of $\Phi$ we can choose $U_1,\ldots,U_r\in\cV$
+whose intersection with $\bX$ consists of
+$d=k^r\deg X$ distinct smooth points $y_1,\ldots,y_d$ avoiding
+all these sets. Use roots of unity as coefficients since such
+tuples are Zariski dense in the parameter spaces. It is enough that
+$\Phi$ be generically unramified on the smooth locus of $\bX$.
+Distinct $y_i$ may have identical images.
+
+Write $J_k=\cI_k(X)$, and let $\mathfrak a$ be the ideal generated
+after untwisting by $J_k$ and the $U_j$. Each $y_i$ is isolated
+in its zero set since global generation of $(k-b)L$ allows the original
+equations to be raised to degree $k$ without new common base points.
+Put $\cJ=\cJ(\mathfrak a^{n+1})$. We use
+\begin{align}
+ R_l&\longrightarrow H^0(\bG,(\cO/\cJ)(lL))
+        \quad\text{surjective for } l=m-k,m, \label{nadel}\\
+ H^0(\bG,\cJ(mL))&\subseteq
+       \left(J_k+\textstyle\sum \ol\Q U_j\right)R_{m-k}.       \label{division}
+\end{align}
+Here $-K_{\bG}$ is nef. For \eqref{nadel} use Nadel vanishing
+as $lL-K_{\bG}-(n+1)kL$ is ample \cite{Laz}.
+For \eqref{division}, on a log resolution $p:Y\to\bG$ with fixed
+part $F$ write $P=p^*(kL)-F$. It is generated by the lifted system
+and $n+1$ general sections have no common zero. Twist their Koszul
+complex by $K_Y+p^*(mL-K_{\bG})-(n+1)F$. At position $i$
+the twist is $K_Y+p^*(2kL-K_{\bG})+(n+1-i)P$.
+All terms are acyclic in positive degrees by Kawamata--Viehweg.
+The last multiplication is surjective on global sections. Push
+down and forget the multiplier ideal on the coefficients to get
+\eqref{division}. Each $y_i$ is isolated also in the support of
+$\cO/\cJ$ by the valuation of the blowup at that point, with
+discrepancy $n-1$. For $n=1$ use the point valuation.
+
+Consider the matrix of the columns
+\[
+           U_1 R_{m-k},\ldots,U_r R_{m-k},\quad
+           W(\mathbf u) R_{m-k},
+      \qquad W(\mathbf u)=\sum_{j=1}^N u_j\Phi_j,
+\]
+in $R_m/\cI_m(X)$. Let $t$ be its generic rank.
+Whenever $W$ vanishes at $a$ of the $y_i$ the rank is at most $t-a$.
+Indeed quotient out the fixed columns. By \eqref{nadel}--\eqref{division}
+the remaining target is a quotient of the sections of
+$(\cO/\cJ)(mL)$. Let $E$ be the image of the sum of the $d$
+isolated Artin blocks, extended by zero elsewhere. Evaluation
+on the $y_i$ descends to this quotient and is surjective on $E$
+onto the direct sum of their one-dimensional fibres. For general
+$W$, multiplication is invertible on these blocks in local frames,
+so its image contains $E$ by \eqref{nadel} in degree $m-k$.
+If $W$ vanishes at $a$ points, its image intersects $E$ in
+codimension at least $a$ in $E$. Its image modulo $E$ cannot
+increase by specialization. Adding dimensions proves the rank drop.
+
+By hypothesis choose rows at points of $S$ giving an isomorphism
+of the restriction space to the direct sum of their fibres. Write
+the columns in the basis of Section 3, using algebraic frames in
+the rows. Choose a nonzero $t$-minor $P(\mathbf u)$.
+It is divisible by
+\begin{equation}\label{factors}
+                    \prod_{i=1}^d \left(\sum_j u_j\Phi_j(y_i)\right)
+\end{equation}
+up to scalar, even when images coincide. Indeed at the generic point
+of each such hyperplane the rank drops by at least the number of
+coincident factors. Over the discrete valuation ring there, elementary
+row operations give at least this order of divisibility of the minor.
+Also
+\begin{equation}\label{rank}
+ d\le t\le h^0(\bX,mL)\le d\binom{n+3+r}{r}
+             \le 2^{2n+3}d,\qquad d\le k^n V .
+\end{equation}
+Use divisibility for the first bound, and cut by general hyperplanes
+of the complete very ample $kL$ for the section bound, inducting on
+dimension. The last bound follows by successive proper cuts in the
+given equations and B\'ezout, stopping components already in the
+common zero set.
+
+Let $\mathfrak m(P)$ be the weighted sum of the logarithmic Mahler
+measures of this polynomial at infinity and the logarithmic Gauss
+norms at finite places. This quantity is additive under multiplication
+and nonnegative on nonzero polynomials, by exposing a vertex and the
+product formula. For a linear factor its contribution is at least
+the max height of its coefficient vector, by Jensen for each variable.
+On the unit polycircle a row of the minor has norm at most
+$\sqrt t N$ times the two local section bounds in multiplicative
+form, divided by the norm of its algebraic row frame. At the finite
+places there is no $\sqrt t N$ cost. Hadamard and the product formula
+for the frames, together with \eqref{point} and \eqref{factors}, give
+\begin{align*}
+  k\sum_{i=1}^d h(y_i)-d(16^gT+g\log4)
+     &\le\mathfrak m(P)\\
+     &\le t\left(mh_0+2T+2g\log4+\log N+\tfrac12\log t\right).
+\end{align*}
+Divide by $kd$ and apply \eqref{rank}. The height coefficient is
+at most $B$ and the error at most $B(C+\log k)/k$ by the stated
+constants. Since the slice avoided any prescribed proper closed
+subset, the minimum of these $d$ heights proves \eqref{inter-eq}.
+\end{proof}
+
+
+\section{Cutting the small-point locus}
+\begin{proof}[Proof of Theorem~\ref{cover}]
+The result for $W=G$ is immediate from density of torsion, so
+assume $W$ proper. Put $J=X_b(C+\log(2X_b))$. Then $J\ge b+2$
+and, for $k\ge J$,
+\[
+             B(C+\log k)/k\le c/(8b).
+\]
+Indeed $C+\log J\le2(C+\log(2X_b))$, and the ratio is decreasing.
+For dimensions $r=n-1,\ldots,1$ in that order take the least
+$k_r=16q^2$ at least $J$ and at least $m_u+2$ for every earlier
+dimension $u>r$, where $m_u=(n+3)k_u$. Set $m_r=(n+3)k_r$.
+The successive allowed $k$ have ratios at most four, and
+$J\ge16$, so $m_r\le M_b$ for all $r$.
+
+Start with the components of $W$. Process surviving varieties in
+decreasing dimension. Discard a node $Y$ if it misses $S$ or is
+contained in a previously retained terminal node. If $H_Y\subset W$,
+retain $Y$ as terminal. Otherwise a section of $m_rL$ vanishes on
+$S\cap Y$ without vanishing identically on $Y$, as proved next.
+Cut by that section and keep the irreducible components in the open
+group. Every surviving point is terminal.
+
+Suppose the asserted section fails to exist at a node $Y$ of
+dimension $r$. Then $S\cap Y$ spans the restriction space in degree
+$m_r$. A section of any earlier cut degree or of the original
+degree that vanishes on $S\cap Y$ also vanishes on $Y$ by multiplying up
+to degree $m_r$ by a section nonzero at a putative exception.
+Let $b_r=\max(\{b\}\cup\{m_u:n>u>r\})$. We claim $Y$ is a component
+of the common zero set of $\cI_{b_r}(Y)$. All those earlier degrees
+can be raised to $b_r$ with no extra base points, since distinct
+levels differ by at least two. If a strictly larger irreducible
+$U$ containing $Y$ lay in this zero set, then $U\subset W$.
+Begin with an initial component containing $U$. A node containing
+$U$ was neither discarded nor retained as terminal, by the
+survival of $Y$. Its cutting equation vanishes on $S\cap Y$,
+hence on $Y$ by spanning, and therefore on $U$ by the degree
+raising just explained. One child still contains $U$. Repeating
+would give a node of dimension $r$ containing $U$, impossible.
+
+Proposition~\ref{inter} is now applicable with the equation degree
+$b_r$, since $k_r\ge b_r+2$. It gives
+$\mu(Y)\le c/(4b)+c/(8b)<c/b$. But some original equation does
+not vanish on $H_Y$, contradicting \eqref{gap}. This justifies
+each cut without a scheme-theoretic assumption on a child.
+
+B\'ezout gives total child weight at most the parent weight, since
+a cut costs at most $M_b$ in degree. Each terminal $Y$ carries
+a point of $S$. Its translates by torsion of the underlying subgroup
+of $H_Y$ are dense in $H_Y$ and remain in $S$ by invariance of the
+height. Thus the union of the terminal nodes contains $Z$ and is
+contained in the union of their cosets, itself contained in $Z$.
+The maximal components are therefore terminal nodes and are cosets.
+In the torsion case they contain torsion points. The asserted bound
+and its isolated-point consequence follow.
+\end{proof}
+
+\section{A bound from the degree of one subvariety}
+In the purely abelian case the degree of the ambient polarization
+can be removed from a version in terms of the degree of $W$ alone.
+This uses additional information about the smallest coset.
+
+\begin{cor}\label{onevar}
+Let $s=0$, $n=g$, and $W\subset A$ be integral of dimension $r$
+and degree $D$. Assume the abelian input \eqref{gap} in dimensions
+at most $n$ with a common $c$. Set
+\[
+   V_*=n^n(n^2)!\,D^n,\qquad
+   F_* = F_A+n+\log V_*,\qquad b_*=3^{r+1}D .
+\]
+In the formula for $M_{b_*}$ replace $F_A,V$ by $F_*,V_*$ and
+call the resulting number $M_*$. Theorem~\ref{cover} holds for
+$W$ with threshold $c/(4B b_*)$ and weight $M_*$. In particular
+for fixed $n,c$ the number of isolated points in either sense
+is bounded by
+\[
+                O_{n,c}\big(D^{r+1}(F_A+\log(2D))^r\big).
+\]
+Here the preceding formulas specify the constants without the
+$O$ notation. The statement concerns integral polarizations of
+any type.
+\end{cor}
+\begin{proof}
+If $W$ is a coset, the closure in question is either empty or
+all of $W$ by torsion translation. Otherwise let $J+t$ be its
+smallest coset, $l=\dim J$, and choose $t$ in the polarization
+complement $J^\perp$. The degree of $Y=W-t$ for $N=L_A|_J$ is
+$D$ and its point heights differ from the original ones by subtraction
+of the constant $\htc_{L_A}(t)\ge0$. For torsion, if $W$ contains
+a torsion point then $t$ is torsion since $J\cap J^\perp$ is finite.
+The descent in Theorem~\ref{cover} works unchanged for any smaller
+nonnegative threshold.
+
+Addition $f:Y^l\to J$ is dominant. Indeed dimensions of successive
+sums increase strictly until filling $J$, since equality forces
+invariance under $Y-Y$. On $Y^l$ put $P=\sum\operatorname{pr}_i^*N$.
+The difference $lP-f^*N$ is nef by the sum of pairwise difference
+pullbacks. Intersecting with $P^{lr-l}$ gives
+\[
+  (N^l\mid J)\le ((f^*N)^l P^{lr-l}\mid Y^l)
+      \le l^l\,\frac{(lr)!}{(r!)^l}D^l\le V_* .
+\]
+The first inequality uses the positive integral degree of $P$ on a
+general fibre. The addition isogeny $J\times J^\perp\to A$ has
+degree at most $((N^l\mid J)/l!)^2$ since its kernel identifies
+with a subgroup of $\ker\varphi_N$. By additivity, the isogeny
+height comparison and Bost's lower bound
+$\hF(J^\perp)\ge-\dim(J^\perp)\log(2\pi)/2$ in the normalization
+of \cite[Remarks~1.4 and 2.3]{Paz}, we have
+$\max(1,\hF(J))\le F_*$. A zero-dimensional complement contributes
+zero.
+
+Embed $J$ by $3N$. An integral projective subvariety of dimension
+$r$ and degree $d$ is set-theoretically cut out by forms of degree
+$d$. Indeed, for each point outside it take a general linear
+projection to $\PP^{r+1}$ whose fibre there misses the subvariety
+and whose centre misses both the point and the subvariety. The
+image is a hypersurface of degree at most $d$ by finiteness on the
+subvariety, and its pulled-back equation separates the point.
+Multiply up to $d$ without vanishing at that point. The hypersurface
+case is immediate. Here $d=3^rD$, so $Y$ is cut out in degree
+$b_*$ for $N$. Apply Theorem~\ref{cover} on $J$. Using upper bounds
+for the constants amounts to choosing the cuts in its proof with
+the larger scale. One can also divide both sides of the pure-dimensional
+weighted inequality by $M^r$ before increasing $M$. Translation
+preserves all geometric degrees.
+\end{proof}
+
+\paragraph{Limitations.}
+The argument still contains a logarithm in the degree of each cut,
+through the rank bound and Hadamard. The dependence on the original
+polarization degree enters both the principal quotient estimate and
+the rank bound. The theorem counts points outside positive-dimensional
+cosets in a specified sublevel. It does not count all points of a
+finite-rank group by itself.
+
+\begin{thebibliography}{99}
+
+\bibitem{Laz} R.~Lazarsfeld,
+\href{https://arxiv.org/abs/0901.0651}{A short course on multiplier
+ideals}, especially Theorem 2.4.
+
+\bibitem{mix} \emph{An angular heat estimate and geometric obstructions
+on products of abelian varieties and tori}, companion draft,
+\paperlink{mixed-obstruction}.
+
+\bibitem{Paz} F.~Pazuki,
+\href{https://arxiv.org/abs/0907.1458}{Theta height and Faltings height},
+Bull. Soc. Math. France \textbf{140} (2012), 19--49.
+
+\bibitem{rel} \emph{Relative heat flow and codimension in effective
+Bogomolov bounds}, companion draft,
+\paperlink{codimension-gap}.
+
+\bibitem{SP} \emph{An interpolation bound and the closure of small
+points}, unpublished draft, December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,800 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{elliptic}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ol}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bL}{\overline L}
+\newcommand{\bM}{\overline M}
+\newcommand{\bP}{\overline P}
+\newcommand{\bN}{\overline N}
+\newcommand{\bB}{\overline B}
+\newcommand{\bR}{\overline R}
+\newcommand{\bG}{\overline G}
+\newcommand{\bH}{\overline H}
+\newcommand{\bV}{\overline V}
+\newcommand{\bU}{\overline U}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\one}{\overline{\mathbf 1}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\K}{K_n}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\bD}{\overline D}
+\newcommand{\bX}{\overline X}
+\newcommand{\bY}{\overline Y}
+\newcommand{\bT}{\overline T}
+\newcommand{\bS}{\overline S}
+\newcommand{\bF}{\overline F}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\hh}{\mathfrak h}
+\numberwithin{equation}{section}
+
+\title[Projected equations and semiabelian heights]{Projected equations and a polynomial height bound\\
+for semiabelian subvarieties}
+\author{Zi Wang}
+\address{Peking University, Beijing, China}
+\email{1445734307wz@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 11G50; Secondary 14G40, 11G10, 14M25}
+\keywords{Semiabelian varieties, Newton polytopes, height bounds, toric stabilizers, essential minimum}
+\hypersetup{pdftitle={Projected equations and a polynomial height bound for semiabelian subvarieties}}
+
+\begin{document}
+\begin{abstract}
+Projecting the generic torus fibre to a hypersurface gives a
+dimension-uniform inverse-degree lower bound conditional on the
+abelian and semiabelian divisor estimates in the companion drafts.
+We then bound the heights of the flat classes occurring in vertex
+differences by the essential minimum times explicit geometric
+quantities. The argument also identifies the connected toric
+stabilizer and yields a further criterion for the obstruction
+bound under the higher-rank heat input.
+\end{abstract}
+\maketitle
+
+\section{Statement and assumptions}
+Over $\ol\Q$ write $G$ for the extension of an abelian variety $A$
+of dimension $g$ by $\Gm^b$ given by rigidified flat bundles
+$P_1,\ldots,P_b$. Fix an \emph{integral} symmetric ample bundle $M$
+on $A$. Use the fibre product of the projective bundles of lines
+$\PP(\cO\oplus P_i)$, and put
+\[
+   N_i=(D_i^0+D_i^\infty)/2,\qquad L=M+\sum_i N_i,\qquad
+   h_L(x,z)=\htc_M(x)+\tfrac12\sum_v n_v\sum_i
+                                         |\log\norm{z_i}_{\bP_i,v}|.
+\]
+Here $n_v$ are the usual absolute number-field weights. Degrees
+are ordinary powers on the compactification. Numerically $N_i$
+is the class of either section so the geometric degrees are integers.
+Weights in the statement are one. Auxiliary polarizations will also
+use positive rational weights. The zero and infinity metrics have
+Green functions $(-\log\norm{z_i})^+$ and $(\log\norm{z_i})^+$
+and $\bD_i^0-\bD_i^\infty=\bP_i$. We use their vertical
+semipositivity as in \cite[\S2]{Kuhne}.
+
+Let $X\subsetneq G$ be integral, transverse, and of dimension
+$r\ge1$. Thus the differences generate $G$. Let $\mu$ be its
+essential minimum for $h_L$. Put $D=\deg_L X$, $n=g+b$,
+$K=10^4(n+1)$ and $V=\deg_L G$. We use the obstruction
+\[
+      \delta_L(X)^{-1}=\max_{X\subseteq Z\subsetneq G}
+                  (V/\deg_L Z)^{1/(n-\dim Z)}
+\]
+over integral subvarieties. The results in this paper are
+conditional reductions from research drafts pending independent
+review. Write $v(W)=\deg W/(\dim W)!$ with the specified polarization,
+and put $c_n=10^{-20}/(34n^9)$.
+
+\begin{theorem}\label{main}
+Assume the abelian bound \cite[Thm.~1]{ab} and the semiabelian
+divisor bound \cite[Thm.~1]{div}. For transverse $X$ one has
+\begin{equation}\label{main-bound}
+  \mu\ge \frac{c_n}{D}
+      \max\left(1,\max_{X\subseteq Z\subsetneq G}
+             \left(\frac{v(G)}{v(Z)}\right)^{1/(n-\dim Z)}\right).
+\end{equation}
+For any integral noncoset $X$, without transversality, one has
+\[
+                    \boxed{\displaystyle \mu\ge
+                    \frac{10^{-20}}{136 n^9\,D}} .
+\]
+These estimates are independent of the extension classes and the
+field. The exponent of $D$ in the second estimate is one in every
+codimension. For codimension greater than one it is weaker than
+the conjectural reciprocal-codimension exponent. No higher-rank
+mixed heat estimate is needed for this theorem.
+\end{theorem}
+\begin{proof}
+Let $Y=\overline{\pi(X)}\subseteq A$, $t=\dim Y$. For any integral
+$W$ meeting the open, $v(W)\ge v_M(\overline{\pi(W)})$.
+Indeed choose a transcendence basis of the generic fibre from
+the torus coordinates using rational frames. In the expansion
+of the normalized volume keep that subset of distinct coordinates
+and the highest base power. The degree on the generic fibre of
+the associated projection is a positive integer. All other terms
+are nonnegative. Also $v(G)=v_M(A)$, including when $A$ is a point.
+
+If $Y\subsetneq A$, then $Y$ is positive-dimensional and transverse.
+Since $\mu\ge\mu_M(Y)$, the abelian input with obstruction $Y$ gives
+$\mu\ge c_n/D$: the normalized ambient volume is at least one by
+Riemann--Roch, $v_M(Y)\le D$ and
+$64\pi\,96^4 g^8\le c_n^{-1}$. If $v(G)>v(Z)$ then
+$\overline{\pi(Z)}$ is proper. Its codimension $a'$ in $A$ is at
+most $a=n-\dim Z$, so applying the abelian input to that obstruction
+gives even
+\[
+        \mu\ge c_n(v_M(A)/v_M(\overline{\pi(Z)}))^{1/a'}
+              \ge c_n (v(G)/v(Z))^{1/a}.
+\]
+These two cases give \eqref{main-bound}.
+
+If $Y=A$, put $s=r-g<b$. Keep $s$ coordinate functions independent
+on the generic fibre and any one further toric coordinate.
+For the resulting projection to a group of dimension $r+1$
+the closure of the image of $X$ in the open group is an integral
+divisor $W$. The map is generically finite on $X$. The image is
+transverse by surjectivity of the ambient homomorphism. Its degree
+is at most $D$ by projection and nefness of the omitted geometric
+classes, and its point height only decreases. The divisor input
+gives
+\[
+        \mu\ge\mu(W)\ge c_n\,\frac{r!v_M(A)}{\deg W}
+                        \ge c_n/D .
+\]
+Indeed the abelian divisor constant can be taken to be
+$(64\pi\,96^4 g^6\min(g,3)^2)^{-1}$ for $g\ge2$.
+This is at least $10^{-20}/n^6$, and the remaining loss in the
+divisor theorem is at most $34n^3$. Every $Z$ here dominates $A$,
+so $v(G)\le v(Z)$. This proves \eqref{main-bound} also for
+a point base.
+
+Finally translate any noncoset $X$ by the negative of a point
+of height at most $\mu+\epsilon$. Translation preserves geometric
+degrees. The new minimum is at most $4(\mu+\epsilon)$ by the abelian
+parallelogram inequality and additivity of the local logarithms
+before absolute values. Work in its smallest connected subgroup.
+Over its abelian image take a maximal independent subset of the
+restrictions of the ambient torus coordinates. Projection to those
+punctured lines over the abelian image is an isogeny on the subgroup,
+since the induced maps on the toric part and the abelian quotient
+are isogenies. The image is transverse and proper, with point height
+and degree at most the corresponding quantities after translation.
+Indeed the projection extends on closures by forgetting coordinates
+and the new abelian polarization is the integral restriction.
+Apply the transverse result there and let $\epsilon$ decrease to zero.
+\end{proof}
+
+\paragraph{A stronger case over a Picard-number-one base.}
+Suppose $b>0$, $g>0$, the geometric Picard number of $A$ is one,
+and $X$ is generically finite over its abelian image. Projecting
+onto any single toric coordinate and $A$ preserves the dimension
+of $X$, and the image is transverse of codimension $g+1-r>0$.
+If the rank-one argument of \cite[Thm.~1]{one} holds, it gives
+\[
+      \mu\ge (100(g+1))^{-122}
+         \left(\frac{(g+1)(M^g\mid A)}{D}\right)^{1/(g+1-r)}.
+\]
+In this range the exponent does not deteriorate as torus
+coordinates are added, though it can still fall short of $1/(n-r)$.
+The estimate for each projected image uses only the single-angle
+argument of that reference.
+
+\paragraph{Why study the equations as well?}
+The preceding proof does not bound the heights of the flat classes
+in terms of $\mu$. That additional comparison, useful for controlling
+the cost of theta sections, will follow from Proposition~\ref{edges}
+and the integer minor estimates in Section~\ref{quotient}. Those
+calculations are independent of the analytic heat input below.
+We also retain a geometric criterion in Section 5 which can be
+better than the degree-only bound.
+
+\paragraph{Additional heat input for Section 5.}
+For a product of flat lines over an abelian variety with positive
+rational weights $w_i$, write $N(a)$ for the rational symmetric
+boundary class of the monomial with exponents $w_i a_i$ on a
+common graph model. Clear denominators and divide by the same
+integer. For $R=M+\sum_i w_i N_i$ and a transverse integral
+$U$ of dimension $u>0$ define
+\[
+ p_{R,U}(a)=\frac{(N(a)R^{u-1}\mid U)}{\deg_R U},\qquad
+ \cD_{R,U}=\sup_{a\in\Q^b\setminus0}
+ \frac{h^\vee(\sum_i a_iw_iP_i)}
+      {\norm a_\infty p_{R,U}(a)},\qquad
+ h^\vee(P)=\htc_M(\varphi_M^{-1}P).
+\]
+Use $\varphi_M(e)=t_e^*M-M$. The hypothesis is
+\begin{equation}\label{input}
+       \mu_R(U)+b\cD_{R,U}\ge K^{-1402}\delta_R(U)^{-1}.
+\end{equation}
+This is the weakened dimension-uniform form of
+\cite[Prop.~9]{mixed}, and the split case of its Theorem~1 when
+there is no abelian or no toric factor. We need it on standard
+compactifications only. Write the additive term as zero if there
+are no toric directions. For the remaining arithmetic estimates
+assume both $g$ and $b$ positive.
+
+\section{A vertex inequality over a variable abelian image}
+Let $Y=\overline{\pi(X)}\subset A$ have dimension $t\ge1$,
+where $\pi:G\to A$. Let $B\to Y$ be a smooth projective resolution.
+Continue to denote pullback of the base polarization by $M$.
+Set
+\[
+      V_B=(M^t\mid B),\quad H_B=(\bM^{t+1}\mid B)/V_B
+                             \le(t+1)\mu .
+\]
+The inequality follows by the fundamental inequality since the
+projection of a dense sublevel is dense. Write $C_B$ for the
+mean tangent class of $Y$ relative to $M$, and $\lambda$ for
+its least eigenvalue, so $0<\lambda\le1$. We use the identity
+\begin{equation}\label{pair}
+   -(\bP^2\bM^{t-1}\mid B)/V_B=
+       \frac2t\htc_{C_B}(\varphi_M^{-1}P)
+                    \ge\frac{2\lambda}t h^\vee(P)
+\end{equation}
+proved in \cite[Lemma~2]{one}. It holds for every flat base
+bundle $P$, pulled back from $A$. In brief, on $A\times B$
+take the square of the rigidified mixed class from $M$ with
+$t-1$ copies of $M$ from $B$. Its Deligne pairing gives the
+mean tangent form times $-2V_B/t$, and evaluation at
+$\varphi_M^{-1}P$ gives the left intersection by
+\cite[Thm.~4.1.3]{YZ}. Transversality ensures positivity as
+$Y-Y$ generates $A$.
+
+\subsection{The relative measure on the compactification}
+Use any $l$ flat lines $F_1,\ldots,F_l$ from $A$ and let
+$\mathcal T$ be the associated compactification over $B$.
+Denote the unweighted half boundaries by $R_i$ and write
+$\bS=\bM^t\prod_i\bR_i$ for the ambient background product.
+We claim
+\begin{equation}\label{unit}
+                (\bS\bR_j\mid\mathcal T)=0
+                \qquad(1\le j\le l).
+\end{equation}
+It matters that $B$ need not itself be abelian.
+
+First take the one-line bundle $q:\PP(\cO\oplus F_j)\to A$ over
+$A$ itself. Its relative pairing $\bar T_j=q_*\langle\bR_j,\bR_j\rangle$
+has trivial underlying rational class in $\Pic(A)_\Q$. Indeed
+$R_j^2-D_j^0 D_j^\infty=q^*F_j^2/4$ in the Chow ring,
+$D_j^0 D_j^\infty=0$, and the last pullback pushes to zero.
+The base change by $[m]:A\to A$ carries a finite degree-$m$
+map from the original bundle over $A$, given by raising line
+coordinates to power $m$ using $[m]^*F_j=mF_j$.
+It pulls back the new metrized half boundary to $m\bR_j$.
+Projection and base change for Deligne pairings
+\cite[Thm.~4.1.3 and Lemma~4.6.1]{YZ} give
+$m[m]^*\bar T_j=m^2\bar T_j$. In a trivialization of an integral
+multiple the local weight $u$ satisfies
+$u([m]x)=m u(x)+\mathrm{const}$, so boundedness on the
+compactification forces it to be constant. The arithmetic degree
+of the resulting constant is zero by evaluating at the origin.
+The pairing thus contributes zero after base change to $B$.
+Project out the other directions once each and use
+\cite[Lemma~4.6.1]{YZ} to obtain \eqref{unit}.
+
+The top measures of $\bS$ are nonnegative, of mass $V_B$, and
+supported on the unit loci of all line coordinates. Indeed in the
+induction formula for \eqref{unit} the two boundary contributions
+cancel. The opposite boundary section is disjoint and has zero Green
+value there, giving restrictions $\pm\bF_j/2$ for $\bR_j$.
+The remaining integrals of $|\log\norm{z_j}|/2$ are nonnegative
+at every place and their global sum is zero. In particular the
+measures have no boundary mass. They are invariant under all
+torsion rotations of the toric coordinates and their projections
+are the top measures of $\bM$ on $B$ by the local projection formula.
+This argument does not require any equidistribution on the subvariety
+$Y$.
+
+\subsection{Height of a vertex}
+Let $W$ be a horizontal divisor in $\mathcal T$, with no vertical
+component, given on the open by a Laurent equation. It may be
+a multiple of a prime. Write the equation with minimum exponents
+zero, widths $p_i$, and coefficient sections
+\[
+         f=\sum_\alpha s_\alpha z^\alpha,\qquad
+         s_\alpha\in H^0(B,B_\infty-\sum_i\alpha_i F_i).
+\]
+This description follows from the projective bundle formula,
+using the infinity sections for homogenization.
+Choose any integrable metric on $B_\infty$ and the induced ones
+on the other coefficient bundles. Put $T_\alpha=\Div(s_\alpha)$
+for a nonzero coefficient and define
+\begin{align*}
+ Q_W&=t(M^{t-1}\mid T_\alpha)/V_B,&
+ H_W&=(\bS\mid W)/V_B,\\
+ H_\alpha&=(\bM^t\mid T_\alpha)/V_B,&
+ l_i&=(\bM^t\bF_i\mid B)/V_B .
+\end{align*}
+The value of $Q_W$ is independent of $\alpha$.
+\begin{lemma}\label{vertex}
+For every vertex $\alpha$ of the Newton polytope,
+\begin{equation}\label{vertex-eq}
+          H_\alpha\le H_W-\sum_i(\alpha_i-p_i/2)l_i,
+       \qquad |l_i|\le 2\sqrt{h^\vee(F_i)H_B}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the unit locus the norm of the defining section is the norm
+of the polynomial in the line $B_\infty$. Its local logarithmic
+integral is at least the logarithmic integral of $s_\alpha$ against
+the base measure. At infinity average over rotations and apply
+Jensen in a direction exposing the vertex. At a finite place,
+truncate logarithms from below at $-T$. At an analytic point
+on the unit locus evaluate in the completed residue field, using
+local frames. After dividing by a term of maximum norm the
+polynomial in the rotation variables has nonzero reduction.
+Among the tuples of $m$-th roots of unity with $m$ prime to
+the residue characteristic, at most a fraction $\deg(f)/m$
+can be zeros of the reduction, by induction in the number of
+variables and distinct reduction of these roots. Here the degree
+is total polynomial degree after the shift. Thus the limit of
+the averaged truncated logarithm dominates the truncated logarithm
+of every coefficient in its induced norm. The case in which all
+coefficients vanish is immediate. Invariance of the measure,
+bounded convergence for each truncation, then logarithmic
+integrability \cite{CT}, prove the local comparison.
+At infinity truncation is compatible with Jensen by convexity.
+
+By \eqref{unit} and $D_i^\infty=R_i-F_i/2$ with the indicated
+metrics, induction on the defining equation contributes
+$(\bM^t\bar B_\infty\mid B)/V_B-\sum_i p_i l_i/2$
+before its log integral. Induction on $s_\alpha$ gives
+$(\bM^t\bar B_\infty\mid B)/V_B-\sum_i\alpha_i l_i$
+before its log integral. Their difference proves the first
+inequality. For the second intersect a translate of $\bM$
+by $z\varphi_M^{-1}F_i$ with $\bM^t$ on $B$. This gives
+$H_B+z l_i+z^2 h^\vee(F_i)\ge0$ for all rational $z$.
+\end{proof}
+
+
+\section{The extension directions of a projected equation}
+Write $s=r-t$, the dimension of the generic torus fibre.
+Choose a set $J$ of $s$ original coordinates forming a
+transcendence basis over $\ol\Q(Y)$ in the generic torus.
+The torus torsor is trivial over this field and the coordinate
+functions generate the extension. For each $j\notin J$, project
+to the $s+1$ coordinates in $I=J\cup\{j\}$ over the abelian
+image and take the closure of the strict transform over $B$.
+It is a horizontal prime divisor $W_I$ in the compactification for
+these lines. Its image on the open is taken with reduced structure.
+The generic fibre has an irreducible Laurent equation over
+$\ol\Q(Y)$. There is no common divisorial factor of all its
+coefficients on $B$. Its Newton polytope will be denoted $\Delta_I$.
+Extend its exponents by zeros to the original $b$ coordinates.
+
+Each width and $Q_I=Q_{W_I}$ satisfy
+\begin{equation}\label{width}
+        Q_I+\sum_{i\in I} p_i\le D .
+\end{equation}
+Indeed the projection is generically finite on $X$, and the degree
+of its image for $M+\sum_{i\in I}N_i$ is at most $D$ by nef expansion
+and projection. This degree, also on the strict transform, is
+$r! V_B (Q_I+\sum p_i)/t!$ by the numerical projective bundle
+calculation. In particular $V_B\le D$ (a nontrivial Laurent
+hypersurface has some positive width). If there are no such $j$
+then $s=b$ and $X$ is the whole inverse image of $Y$, handled
+in Section~\ref{quotient}. The estimate $V_B\le D$ in that case
+also follows from direct expansion.
+
+\begin{prop}\label{edges}
+For every difference $u$ of two vertices of any $\Delta_I$,
+\[
+                 h^\vee\left(\sum_i u_i P_i\right)
+              \le K^{12} D^2 \lambda^{-4}\mu .
+\]
+\end{prop}
+\begin{proof}
+Let $l=\dim\Delta_I$. In the saturation of its difference lattice,
+choose $l$ vertex differences $u_1,\ldots,u_l$ of largest absolute
+determinant $m$ in a primitive lattice basis. First project to the
+saturated lattice. The original equation descends there up to a
+monomial. Indeed in an adapted integral basis it is a polynomial in
+only those $l$ variables up to that monomial. This operation twists
+the coefficient bundles by flat lines and preserves the coefficient
+divisors.
+
+The directions $u_i$ define a finite torus isogeny of degree $m$
+on this quotient, with new line classes
+$F_i=\sum_j u_{ij}P_j$. Let $W$ be the image cycle of the
+descended divisor, retaining its generic multiplicity.
+Its equation is the Laurent norm, whose pullback over the generic
+torus is the product over the kernel of the original equation.
+This follows locally by the determinant definition of the norm
+on a finite free Laurent algebra. In a frame over the local ring
+of any prime on $B$ there is no common factor after the norm,
+since reduction of a nonzero polynomial and its translates gives
+a nonzero product. Thus the projected equation has no vertical
+component and its vertex divisors are $m$ times the corresponding
+original ones. The Newton polytope pulls back to $m\Delta_I$
+up to translation since initial forms multiply. In particular,
+\[
+       Q_W=mQ_I,\qquad p'_i\le m,\qquad
+           \alpha_i^+-\alpha_i^-=m e_i
+             \quad\text{for some vertices }\alpha_i^\pm .
+\]
+Here $p'_i$ are the new widths. Indeed Cramer's rule and maximality
+imply that every original vertex difference has all coordinates of
+absolute value at most one in the chosen difference basis. This
+also shows $p'_i=m$.
+
+Set $H=H_W/m$ and $\Omega=\max_i h^\vee(F_i)$.
+Lemma~\ref{vertex} gives for every vertex
+\begin{equation}\label{vertexupper}
+                 H_\alpha/m\le H+l\sqrt{(t+1)\mu\Omega}.
+\end{equation}
+The two corresponding coefficient divisors for the difference
+$m e_i$ have bundle classes differing by $\pm mF_i$.
+Each number $b_\alpha=(\bF_i\bM^{t-1}\mid T_\alpha)/V_B$
+satisfies $|b_\alpha|\le2\sqrt{\Omega(mQ_I/t)H_\alpha}$ by
+translating one copy of $M$ on that divisor. For an index attaining
+$\Omega$, the absolute difference of the two $b_\alpha$ is at least
+$2m\lambda\Omega/t$ by \eqref{pair}. Indeed a flat curvature factor
+has zero mixed measure by comparison with $\epsilon\bM$ as
+$\epsilon\to0$, so induction on those divisors has no local error.
+Combining this with \eqref{vertexupper} and squaring gives
+\begin{equation}\label{cost}
+        \Omega\le\frac{4t Q_I}{\lambda^2}
+                              (H+l\sqrt{(t+1)\mu\Omega})
+\end{equation}
+when $\Omega>0$. We may henceforth assume $\Omega>0$.
+
+\paragraph{Upper bound without discarding the negative terms.}
+Choose $\tau=\lambda^2/(128 n^5 D)$, put $\alpha=1/(2tl)$ and
+$c_i=\tau^2 h^\vee(F_i)/(4\alpha)$, and write $R_i$ for the
+unweighted half boundaries of the new torus directions.
+The classes
+\[
+     \bU_i=\alpha\bM+\tau\bR_i+c_i\one
+\]
+are nef, where $\one$ is a constant class of degree one. On
+the two boundary sections $\bR_i$ restricts to $\pm\bF_i/2$,
+so pointwise nonnegativity follows from
+$\alpha v+c_i\ge\tau\sqrt{v h^\vee(F_i)}$ at abelian height $v$.
+On the open all point heights of the summands are nonnegative.
+Use vertical semipositivity and the ample perturbation argument
+of \cite[Lemma~3]{one} on the bundle over $A$, then pull back to
+the product over $B$. All calculations with real weights are
+limits of the rational statements.
+
+Consider the nef class
+\[
+   \bar R=(1-l\alpha)\bM+\sum_i\bU_i
+                    =\bM+\tau\sum_i\bR_i+\sum_i c_i\one .
+\]
+It is geometrically big on the support of $W$, since the base map is
+generically finite onto $Y$ and generic points are in the open.
+As $X$ maps dominantly to this support by the new characters,
+the essential minimum is at most
+$(1+\tau lD)\mu+\sum_i c_i$. Indeed $\norm{u_i}_\infty\le D$
+and the canonical log norms satisfy the triangle inequality, with
+all rigidifications matched. This holds on a dense open, which
+suffices. The total degree of $W$ with multiplicities is
+\[
+     (t+l-1)!\,\frac{V_B}{t!}\tau^l m
+                    \left(Q_I+\frac{\sum p'_i}{m\tau}\right).
+\]
+In the expansion of $(\bar R^{t+l}\mid W)$ retain just the term
+with $t$ copies of the first summand and each $\bU_i$ once. The
+arithmetic number $(\bM^t\prod_i\bU_i\mid W)$ is at least
+$\tau^l V_B H_W$. To check this, the term with all toric parts
+is exactly the claimed one. Replacing one toric part by a base
+or constant class gives a nonnegative number by projection
+along the missing coordinate. The generic degree is $p'_i$,
+and the remaining toric coordinates are used once each.
+Replacing two or more gives zero, since all remaining classes
+are then pulled back from a space of smaller dimension.
+These assertions also follow by the arithmetic projection
+formula, with constant classes handled by geometric degrees.
+Since $(1-l\alpha)^t\ge1/2$, the fundamental inequality on
+the support and the matching multinomial coefficient give
+\begin{align}
+ \tfrac12 H
+ &\le (Q_I+l/\tau)
+       \left((1+\tau lD)\mu+\tfrac12 t l^2\tau^2\Omega\right),\notag\\
+ H&\le 8n\mu/\tau+4 n^4\tau\Omega .                   \label{heightup}
+\end{align}
+This is where keeping the cycle multiplicity cancels the
+determinant $m$. In particular this comparison requires no
+a priori coefficient-height bound.
+
+By \eqref{width}, \eqref{cost} and \eqref{heightup},
+\[
+ \Omega\le 4096 n^7 D^2\lambda^{-4}\mu+
+       \tfrac18\Omega+\frac{4n^2D}{\lambda^2}\sqrt{(t+1)\mu\Omega}.
+\]
+Use $ab\le a^2/4+b^2$ on the last term with $a=\sqrt{\Omega}$.
+This gives $\Omega\le 2^{14} n^7 D^2\lambda^{-4}\mu$.
+Every other vertex difference is a combination of at most $l$ of
+the chosen ones with rational coefficients of absolute value at most
+one. The triangle inequality for $\sqrt{h^\vee}$ completes the proof.
+\end{proof}
+
+
+\section{The quotient retaining the geometric obstruction}\label{quotient}
+Let $E$ be the rational span of the vertex differences in all
+the equations above, $k=\dim E$ and $h=b-k$. The connected
+subtorus annihilating $E$ is exactly the connected toric stabilizer
+of $X$. In fact it preserves each equation over the generic point
+of $Y$. Their common zero set has $X$ as a component over the
+generic point, since on the open of the $J$ coordinates where
+all leading and constant coefficients are nonzero, the equations
+are finite over the $J$ torus and the generic fibre of $X$
+dominates it. A connected torus cannot permute finitely many
+components nontrivially. Thus this torus stabilizes $X$ by closure.
+Conversely any connected stabilizing subtorus preserves each
+projected prime and acts on its defining Laurent polynomial by
+scalars, by invariance of the exponent support. This proves the
+claim. When $s=b$, take $k=0$ and the empty system.
+
+\subsection{Two geometric estimates}
+The norm $p_X=p_{L,X}$ satisfies
+\begin{equation}\label{pfloor}
+            p_X(a)\ge\frac{\norm a_\infty}{b!(2D)^b}.
+\end{equation}
+Indeed on the normalization of the closure take the integer
+order vectors $v_i$ of the coordinates in local algebraic frames
+along its boundary primes. If $d_i$ are the positive integral
+$L^{r-1}$-degrees of these primes, then
+$2D p_X(a)=\sum_i d_i|v_i\cdot a|$. Additional exceptional
+divisors on graph models push down to zero. The vectors span,
+since a rational direction of zero degree would give a nowhere
+vanishing rational section after clearing denominators on the
+normalization since all prime orders are zero and normality extends
+the trivialization. Pullback from $\Pic^0(A)$ to a resolution
+has finite kernel by generation of $A$ and Albanese duality.
+A power would thus give a character constant on $X$, contrary
+to transversality. Now each coordinate of $v_i$ has absolute
+value at most $2D$ since $p_X(e_j)\le1$. Invert a nonsingular
+$b$-row minor using its nonzero integral determinant and the
+cofactor bound to obtain \eqref{pfloor}.
+
+The least eigenvalue in \eqref{pair} admits the comparison
+\begin{equation}\label{lfloor}
+                          \lambda\ge(2D)^{-g}.
+\end{equation}
+To see this let $\mathcal P$ be the Poincar\'e bundle on
+$A^\vee\times A$ and pull it back to $A^\vee\times B$.
+The class $J=-p_{1*}(c_1(\mathcal P)^2p_2^*M^{t-1})$ on
+$A^\vee$ is integral and
+$2V_B C_B=t\,\varphi_M^*J$ by the mixed-class description of the
+mean in \cite[Lemma~2]{one}. The polarization $M$ is integral here.
+Thus $J$ is ample since its pullback under an isogeny is ample.
+Riemann--Roch gives $(J^g\mid A^\vee)\ge g!$ and
+$\deg\varphi_M=((M^g\mid A)/g!)^2$. Hence the determinant of
+the mean is at least
+\[
+    \left(\frac{t}{2V_B}\right)^g
+       \frac{\deg\varphi_M\,g!}{(M^g\mid A)}
+                  \ge(2D)^{-g}.
+\]
+Every eigenvalue is at most one. This proves \eqref{lfloor}.
+
+\subsection{Straightening the torus directions}
+Choose $k$ independent vertex differences as rows of an integer
+matrix $U$ with $b$ columns. Take a $k$-column minor $U_0$ of
+largest absolute determinant and order these columns first.
+Write
+\[
+       B_* = U_0^{-1}U=(I_k,C),\qquad
+       T=\begin{pmatrix}I_k&C\\0&I_h\end{pmatrix}.
+\]
+Use the evident empty conventions for $k=0$. All entries of
+$C$ have absolute value at most one and the same bound holds
+for $T,T^{-1}$. Since each entry of $U$ has absolute value at most
+$D$, the cofactor formula and Proposition~\ref{edges} imply,
+for $k>0$,
+\begin{equation}\label{duals}
+ h^\vee\big(P(\beta B_*)\big)
+           \le K^{12} k^2(k!)^2 D^{2k}\lambda^{-4}\mu
+                                      \norm\beta_\infty^2 ,
+\end{equation}
+where $P(a)=\sum_i a_iP_i$. In detail the sum of the absolute
+coefficients of $\beta U_0^{-1}$ is at most
+$k\cdot k!D^{k-1}\norm\beta_\infty$, accounting for the factor $k^2$ in \eqref{duals}.
+
+Take an integer $m>0$ making $mT^{-1}$ integral. Choose a tuple
+of flat classes $P_i'$ over $A$ solving
+$(mT^{-1})P'=P$ in $\Pic^0(A)^b$, using surjectivity of the
+integer isogeny. This gives an isogeny $\Phi:G'\to G$ over $A$
+with monomial matrix $mT^{-1}$ of degree $m^b$. In rational
+classes $mP'=TP$. Write $L'=M+m\sum_i N'_i$ for the new
+polarization, with $N_i'$ unweighted. Let $X',Z'$ be components
+above $X\subseteq Z$ with $X'\subseteq Z'$. Each component maps
+onto its image by the finite \'etale map on the open. In
+particular $X'$ is transverse. Its connected toric stabilizer
+is the last $h$ coordinate torus by construction, and
+\[
+        X'=\rho^{-1}X_*,\qquad
+        \rho:G'\longrightarrow G_*,
+\]
+where $\rho$ forgets those coordinates and $X_*$ is transverse in
+the product $G_*$ of the first $k$ lines over $A$.
+Indeed the fibres are single orbits of that torus and the
+bundle projection is open, so the saturated closed set descends.
+Write $r_*=r-h=\dim X_*\ge t$ and $L_*=M+m\sum_{i\le k}N'_i$.
+
+On a common graph model the numerical differences
+$b\Phi^* L-L'$ and $bL'-\Phi^*L$ are sums of effective
+rational boundary classes and the nef class $(b-1)M$. For example each weighted new row
+is a linear combination of old rows with coefficients of absolute
+value at most one. In local frames the claim follows by the
+triangle inequality for the orders, and conversely using $T^{-1}$.
+The inequalities hold inside intersections of the
+closures with further geometric nef classes, because a nonnegative
+boundary difference meets the open properly or is disjoint and
+the base part is nef. The same triangle inequality for logarithms
+on the open gives
+\begin{equation}\label{change}
+   \mu_{L_*}(X_*)\le b\mu,\qquad
+   \deg_{L'}Z'\le b^d m^b\deg_L Z,\qquad
+   \deg_{L'}G'=m^b V,\qquad d=\dim Z .
+\end{equation}
+The indispensable point in the degree comparison is to pull
+back first and use a component on the cover. Projecting straight
+to the monomial image may lose a lattice index.
+
+For $k>0$ we additionally have
+\begin{align}
+ p_{L_*,X_*}(\beta)
+ &=\frac{r}{r_*}\,p_{L',X'}(\beta,0)
+       \ge b^{-(2r-1)}p_X(\beta B_*)\notag\\
+ &\ge \frac{\norm\beta_\infty}{b^{2r-1} b!(2D)^b}.
+                                                         \label{pnorm}
+\end{align}
+The equality follows from expansion on the full last $h$ projective
+fibres. The degrees acquire the factors
+$r!m^h/r_*!$ and $(r-1)!m^h/(r_*-1)!$ for the denominator and
+numerator, respectively. For the first inequality, the boundary
+class of the indicated weighted monomial on $G'$ agrees with the
+pullback of $N(\beta B_*)$ in the original coordinates. Apply
+the two nef comparisons to the other $r-1$ factors in its numerator
+and to the $r$ factors in the denominator. The generic degree of
+$\Phi$ on $X'$ cancels. The last inequality follows from
+\eqref{pfloor} and the identity pivot block.
+
+\subsection{Every obstruction survives}
+For $Z'\supseteq X'$ intersect the closure with the last zero
+section. This is a proper intersection since $Z'$ meets the open.
+It contains the closure of the full inverse image of $X_*$ under projection along all
+remaining free coordinates because $X'$ is a full inverse image.
+Take a component containing that irreducible set. It meets the
+open with the last coordinate forgotten. Repeat for each of the
+$h$ free coordinates. This gives an integral obstruction
+$W_*\supseteq X_*$ in $G_*$ of the same codimension $a=n-d$.
+At each step a direction of weight $m$ enters the degree with
+coefficient equal to $m$ times the current dimension, by numerical
+equivalence of half boundary and zero section and the square-zero
+identity on geometric classes. Thus
+\[
+ \deg_{L'} Z' \ge \frac{d!}{(d-h)!}m^h\deg_{L_*}W_*,
+ \qquad
+ \deg_{L'} G'=\frac{n!}{(n-h)!}m^h\deg_{L_*}G_* .
+\]
+In particular
+\begin{equation}\label{ratio}
+  \left(\frac{\deg_{L_*}G_*}{\deg_{L_*}W_*}\right)^{1/a}
+      \ge \frac{1}{n b^{d/a}}
+                      \left(\frac V{\deg_L Z}\right)^{1/a}
+\end{equation}
+by \eqref{change}. Indeed the factorial ratio is a product of
+$a$ fractions each at least $1/n$. Choosing components one at
+a time prevents improper intersections on deeper boundary strata.
+
+
+\section{Conclusion and a geometric refinement}
+For a more precise comparison use the vertex differences $\mathcal V$ occurring in
+all the projected equations above. For $u$ from $I$ let
+$D_I=\max(1,Q_I,\max_i p_i)$. This is at most $D$.
+Give the rational span of $\mathcal V$ the gauge
+\[
+   \gamma(a)=\inf\left\{\sum_{I,u}|c_{I,u}|D_I :
+                        a=\sum_{I,u}c_{I,u}u\right\}.
+\]
+The constants on the right of Proposition~\ref{edges} are unchanged
+with $D_I$ in place of $D$ for that one equation because only $Q_I\le D_I$
+and the bounds on the exponents of its vertex differences are used
+in \eqref{heightup} and \eqref{cost}. In particular
+\[
+   h^\vee(P(a))\le K^{12}\lambda^{-4}\mu\,\gamma(a)^2.
+\]
+For the geometry of the row frame define
+\[
+   \mathfrak B=
+     \sup_{\beta\ne0}
+     \frac{\gamma(\beta B_*)^2}
+          {\norm\beta_\infty\,p_X(\beta B_*)} ,
+\]
+over rational $\beta$, and put $\mathfrak B=0$ if $k=0$.
+It is finite by \eqref{pfloor} and finite-dimensional norm
+equivalence. By \eqref{pnorm}, the additive correction in the
+quotient therefore satisfies
+\begin{equation}\label{gauge}
+           \cD_{L_*,X_*}\le
+          b^{2r-1}K^{12}\lambda^{-4}\mathfrak B\,\mu
+                    \qquad(k>0).
+\end{equation}
+When the connected toric stabilizer is trivial we can take
+$B_*=I$ directly, omit all powers of $b$ from the coordinate
+and degree comparisons, and apply the input on $G$. This gives
+the particularly simple bound
+\[
+       \mu\ge
+       \frac{K^{-1402}}{1+bK^{12}\lambda^{-4}\mathfrak B}
+                                         \delta_L(X)^{-1}.
+\]
+This is an estimate from geometric equations, independent of the
+heights of their coefficients. If the character norm degenerates
+or the vertices become nearly dependent the gauge can be large.
+
+In general, combining \eqref{gauge}, \eqref{change}, \eqref{ratio}
+and \eqref{input} gives the additional comparison
+\[
+  \mu\ge
+   \frac{K^{-1402}}{n b^n(b+k b^{2r-1}K^{12}\lambda^{-4}\mathfrak B)}
+                      \delta_L(X)^{-1}.
+\]
+The larger of this estimate and Theorem~\ref{main} may be used.
+The arithmetic information from Proposition~\ref{edges} is also
+useful when the gauge is large. In particular, if the connected
+toric stabilizer is trivial, $k=b$ and $B_*=I$. Combining
+\eqref{duals} and \eqref{lfloor} without the additional heat input yields
+\begin{equation}\label{flat-final}
+          \max_i h^\vee(P_i)
+             \le K^{12}b^2(b!)^2D^{2b}(2D)^{4g}\mu
+             \le (KD)^{50n}\mu .
+\end{equation}
+This is the estimate needed in the companion interpolation argument.
+
+\paragraph{Scope.}
+The hypotheses exclude individual points and positive-dimensional
+cosets. The integral normalization is used in the integer degree
+bounds. The inverse-degree estimate does not supply a sharp bound in high
+codimension.
+
+\begin{thebibliography}{99}
+
+\bibitem{ab} \emph{Relative heat flow and codimension in effective
+Bogomolov bounds}, companion draft,
+\paperlink{codimension-gap}.
+
+\bibitem{div} \emph{A height gap for divisors on semiabelian varieties},
+companion draft,
+\paperlink{semiabelian-divisors}.
+
+\bibitem{CT} A.~Chambert-Loir and A.~Thuillier,
+\href{https://arxiv.org/abs/math/0612556}{Mesures de Mahler et
+\'equidistribution logarithmique}, Ann. Inst. Fourier \textbf{59} (2009).
+
+\bibitem{Kuhne} L.~K\"uhne,
+\href{https://arxiv.org/abs/1808.00855}{Points of small height on
+semiabelian varieties}, J. Eur. Math. Soc. \textbf{24} (2022), 2077--2131.
+
+\bibitem{mixed} \emph{An angular heat estimate and geometric obstructions
+on products of abelian varieties and tori}, companion draft,
+\paperlink{mixed-obstruction}, Theorem 1 and Proposition 9.
+
+\bibitem{one} \emph{An obstruction bound in one torus direction via a
+boundary pairing and angular refinement}, companion draft,
+\paperlink{one-torus-obstruction}, Lemma 2.
+
+\bibitem{YZ} X.~Yuan and S.-W.~Zhang,
+\href{https://arxiv.org/abs/2105.13587}{Adelic line bundles on
+quasi-projective varieties}, Theorems 4.1.3 and 5.3.2,
+Lemma 4.6.1.
+\end{thebibliography}
+\end{document}

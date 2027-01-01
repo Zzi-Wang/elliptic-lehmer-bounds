@@ -1,0 +1,966 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{elliptic}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ol}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bL}{\overline L}
+\newcommand{\bM}{\overline M}
+\newcommand{\bP}{\overline P}
+\newcommand{\bN}{\overline N}
+\newcommand{\bB}{\overline B}
+\newcommand{\bR}{\overline R}
+\newcommand{\bG}{\overline G}
+\newcommand{\bH}{\overline H}
+\newcommand{\bV}{\overline V}
+\newcommand{\bU}{\overline U}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\one}{\overline{\mathbf 1}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\K}{K_n}
+\numberwithin{equation}{section}
+
+\title[Weights in semiabelian height bounds]{Boundary heights and a change of weights\\
+in semiabelian Bogomolov bounds}
+\author{Zi Wang}
+\address{Peking University, Beijing, China}
+\email{1445734307wz@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 11G50; Secondary 14G40, 11G10, 14K05}
+\keywords{Semiabelian varieties, canonical heights, arithmetic intersections, essential minimum, angular equidistribution}
+\hypersetup{pdftitle={Boundary heights and a change of weights in semiabelian Bogomolov bounds}}
+
+\begin{document}
+\begin{abstract}
+We study how the heights of extension classes affect effective
+Bogomolov bounds. A Deligne pairing expresses a flat
+self-intersection in terms of the mean abelian tangent form.
+Two boundary divisors then bound the resulting height. Subject to
+the stated heat estimates, this gives a degree bound in every
+codimension for extensions by one torus direction over a base of
+geometric Picard number one. Extraction of a level measure followed
+by angular refinement gives the obstruction bound at the original
+weights. We explain the extra mixed-intersection hypothesis needed
+in higher rank.
+\end{abstract}
+\maketitle
+
+\section{Principal case and precise input}
+Work over $\ol\Q$. Let $P\in\Pic^0(A)$ be a rigidified line bundle
+on an abelian variety $A$ of dimension $g\ge1$. Use the extension
+$G=P^\times$ by $\Gm$, compactified by the bundle of lines in
+$\cO\oplus P$. Write $N_1$ for half the sum of the two boundary
+sections, and equip it with the average of their canonical metrics.
+Let $M$ be a symmetric ample rational polarization on $A$ and
+$N=wN_1$ with $w>0$ rational. For $L=M+N$ use the height
+\[
+ h_L(a,z)=\htc_M(a)+\frac{w}{2}\sum_v n_v
+                          |\log\norm z_{\bP,v}|.
+\]
+The weights at all places and all arithmetic intersections have
+absolute normalization. Degrees use ordinary powers on the closure,
+without factorials. Let $X\subsetneq G$ be irreducible, of positive
+dimension $r$, contained in no translate of a proper connected
+subgroup. Put $n=g+1$, $c=n-r$, $V=\deg_L G$ and $\K=10^4(n+1)$.
+Write $\mu$ for the essential minimum on $X$.
+
+\begin{theorem}[Degree in torus rank one]\label{rankone}
+Assume the corrected-height input \eqref{input} and the pure
+abelian bound of \cite{mixed}. If $\rk\NS(A_{\ol\Q})=1$, then
+\begin{equation}\label{goal}
+              \mu\ge\K^{-1420}\left(\frac V{\deg_L X}\right)^{1/c}.
+\end{equation}
+The constant is independent of the extension class and of $w$.
+\end{theorem}
+
+A proper generically finite projection to $A$ is allowed, including
+when its image has high codimension in $A$. The numerical powers of
+$\K$ are deliberately generous. Theorem~\ref{many} and Corollary~\ref{qrank} compare the arithmetic
+costs for general bases and obstructions. The main further step
+comes in Section~\ref{refinement}. Under the heat estimates stated
+there, Corollary~\ref{fullrankone} gives the stronger conclusion
+\[
+       \mu_L(X)\ge K_n^{-1640}
+        \max_{X\subseteq Z\subsetneq G}
+             \left(\frac{\deg_L G}{\deg_L Z}\right)^{1/\codim_G Z}
+\]
+in the setting of Theorem~\ref{rankone}.
+
+\paragraph{Heat input.}
+For the rest of the paper allow $G$ to be an extension of $A$ by
+$\Gm^b$ with $b\ge1$, $n=g+b$, and $c=n-r$. Present it by flat
+classes $P_i$ over $A$ and use weights $w_i>0$. Let $N(u)$ be
+the symmetric boundary class for the monomial with weighted
+logarithm $\sum u_i w_i\log\norm{z_i}$, for $u\in\Q^b$.
+Its underlying flat class is $P(u)=\sum u_i w_i P_i$ in
+$\Pic^0(A)\otimes\Q$. Clear denominators, take the graph
+compactification, and divide the metrized boundary class by the
+same integer. Put $N_i=N(e_i)$ and $L=M+\sum N_i$, so weights are
+included in these $N_i$. The notation $h^\vee(P(u))$ means
+$\htc_M(\varphi_M^{-1}P(u))$ with the polarization isogeny
+$\varphi_M(e)=t_e^*M-M$. It is a positive quadratic form modulo
+torsion. Write $h_{N(u)}$ for the height on the open group.
+
+For any basis $u_1,\ldots,u_b$ over $\Q$ put
+$R=M+\sum_j N(u_j)$ and
+\[
+ \cD_R=\sup_{\beta\in\Q^b\setminus\{0\}}
+ \frac{h^\vee(P(\sum_j\beta_j u_j))}
+      {\norm\beta_\infty\,
+       (N(\sum_j\beta_j u_j)R^{r-1}\mid X)/\deg_R X}.
+\]
+The analytic input for every integral $X\subseteq Z\subsetneq G$,
+$a=\codim_G Z$, is
+\begin{equation}\label{input}
+    \mu_R(X)+ b\cD_R\ge\K^{-1402}
+                 \left(\frac{\deg_R G}{\deg_R Z}\right)^{1/a}.
+\end{equation}
+For the coordinate basis this is Proposition~9 of \cite{mixed}.
+No claim of an independent proof of that proposition is made here.
+In the principal case of Theorem~\ref{rankone} only a change of the
+single positive weight is used.
+
+\paragraph{Basis convention for the additional results.}
+As in the analytic proof of the input, one may use independent characters
+that need not form an integral basis. Here are the changes. After
+clearing denominators their map on the open group is an isogeny over
+$A$ to another extension. Use a resolution of its graph and pull back
+its bundles, without quotienting $X$. Each degree on an irreducible
+subvariety meeting the open is the degree on its image times the
+generic degree on that subvariety. In particular
+\begin{equation}\label{det}
+         \deg_R G=|\det(u_j)|\,V,\qquad
+         V=\frac{n!}{g!}(M^g\mid A)\prod_i w_i .
+\end{equation}
+The open finite map preserves transversality. Positivity of the
+character-degree norm follows on the target normalization and hence
+on the graph by projection. Nef auxiliary classes pull back, and
+bigness in the index tests only needs generic finiteness. At infinity
+the weighted angular lattice has covolume multiplied by
+$|\det(u_j)|$, also in the presence of the flat holonomy shear.
+Both the Gaussian volume formula and the mixed curvature integrals
+on the graph count all sheets. More explicitly, for
+$y_j=\sum_i u_{ji}w_i\log\norm{z_i}$ and the corresponding flat angle
+$\theta_j$, a smooth probability density $f$ of compact support on
+the line gives the local form $f(y_j)\dd y_j\wedge\dd\theta_j/(2\pi)$
+in the class $N(u_j)$, by smoothing the max potential. Thus the
+slab calculation of \cite[\S\S7,10]{mixed} uses exactly the pulled-back
+degrees. This avoids asserting that a bound on the isogeny image
+alone would imply \eqref{input} on the source.
+
+\section{Flat self-intersections and two effective boundaries}
+Let $s$ be the dimension over $\Q$ of the kernel of $u\mapsto P(u)$,
+and $k=b-s$ its rank. Choose a rational basis $z_1,\ldots,z_s$
+of this kernel. The monomials in these directions, after taking
+powers, are characters on $G$. Use the split base polarization
+\[
+          B=M+\sum_{j=1}^s N(z_j).
+\]
+It is adelically nef. Suppose for now that
+\[
+                D=(B^r\mid X)>0.
+\]
+Equivalently the projection given by the abelian map and the split
+characters is generically finite on $X$ onto its image. All calculations
+can be made on a smooth projective resolution $Y$ of the graph, enlarged
+when necessary. Write $f:Y\to A$ and suppress the pullbacks from $A$.
+For a rational direction $u$ put
+\[
+         p_B(u)=\frac{(N(u) B^{r-1}\mid Y)}D,\qquad
+         H_B(u)=(\bN(u)\bB^r\mid Y).
+\]
+For $r=1$ the geometric empty product is understood. The class $B$
+may contract some subvarieties. The formula for $p_B$ as the
+sum of absolute weighted boundary orders still holds, omitting
+contracted primes. In particular $p_B$ satisfies the triangle
+inequality. The same inequality holds for $H_B$, since
+$\bN(u)+\bN(v)-\bN(u+v)$ has a small effective rational section since both its orders at boundary primes and its local Green functions
+are nonnegative by the triangle inequality. Apply arithmetic
+induction against $\bB^r$. The same argument proves $H_B(u)\ge0$,
+absolute homogeneity, and allows arbitrary finite rational linear
+combinations.
+
+\subsection{The mean abelian form}
+On $A\times Y$ let $a(x,y)=x+f(y)$, and let $p_1,p_2$ be the
+projections. Put
+\[
+ \bU=a^*\bM-p_1^*\bM-p_2^*f^*\bM,\qquad
+ C_B=-\frac r{2D}\,p_{1*}\big(U^2 p_2^*B^{r-1}\big).
+\]
+We use the symmetric rational class of $C_B$. Its Hermitian matrix
+$Q_B$ relative to $M$ satisfies
+\begin{equation}\label{mean}
+  0<Q_B\le I,\qquad
+  \tr Q_B=r\frac{(M B^{r-1}\mid X)}D,\qquad
+  \tr Q_B\ge r-\dim\overline{z(X)} .
+\end{equation}
+Here $z(X)$ is the image by the split characters alone, ignoring any
+choice of powers needed to trivialize torsion. To see this, use smooth
+positive representatives from the abelian factor and Fubini--Study
+forms in the split coordinates. Their sum gives a positive definite form
+on a dense open subset of $Y$. In an orthonormal frame for that sum,
+let $T_y$ be the differential of $f$ to the unitary space for $M$.
+The mean of $T_y T_y^*$ against $c_1(B)^r/D$ gives $Q_B$ because the
+mixed square of the two off-diagonal curvature terms in $U$ gives
+$-2/r$ times the contraction. This also follows from
+\cite[\S3]{mixed}. We have $T_y^*T_y\le I$, with equality on the
+kernel of the split differential, of dimension at least
+$r-\dim\overline{z(X)}$. A kernel of the mean would give an
+invariant one-form vanishing on all projected tangents, impossible
+since the abelian projection generates $A$ by differences. The
+trace formula follows by wedging with the abelian form.
+This computation uses geometric classes, so it is independent
+of the smoothing.
+
+\begin{lemma}\label{deligne}
+For $e\in A(\ol\Q)$ and $P=\varphi_M(e)$ one has
+\begin{equation}\label{deligne-eq}
+        -(\bP^2\bB^{r-1}\mid Y)=\frac{2D}{r}\htc_{C_B}(e).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take the Deligne pairing for the smooth projective projection
+$p_1:A\times Y\to A$ with the two entries $\bU$ and the $r-1$ entries
+$p_2^*\bB$. It is integrable and commutes with base change by
+\cite[Thm.~4.1.3]{YZ}. All the input classes are integrable and
+the fibres are geometrically integral. Its underlying divisor class
+is $-2DC_B/r$. The map $[m]\times1$ multiplies $\bU$ by $m$,
+by the canonical rigidified biextension identity. Thus the induced
+height of the pairing scales by $m^2$ under $[m]$ on $A$ and is
+the canonical height for its symmetric class. Indeed the underlying
+line bundle is symmetric by $[-1]$ and the difference from the
+canonical height is bounded on the projective base, so this difference
+vanishes. Restriction of $\bU$ to $\{e\}\times Y$ gives $f^*\bP$ because the constant fibre of $\bM$ at $e$ was subtracted in the definition
+of $\bU$. The base-change formula at $e$ gives \eqref{deligne-eq}.
+\end{proof}
+
+Choose $0<\lambda\le1$ such that for all the extension directions
+\begin{equation}\label{lambda}
+       \htc_{C_B}(\varphi_M^{-1}P(u))\ge
+                                  \lambda h^\vee(P(u)).
+\end{equation}
+The least eigenvalue of $Q_B$ works by canonical nef approximation.
+One can use a better lower bound on the indicated rational span.
+When $\rk\NS(A_{\ol\Q})=1$, $Q_B$ is scalar and the trace
+in \eqref{mean} divided by $g$ works. In particular for $s=0$
+in that case we can take $r/g$.
+
+\subsection{The boundary estimate}
+\begin{lemma}\label{boundary}
+For every rational $u$,
+\begin{equation}\label{boundary-eq}
+       h^\vee(P(u))\le
+       \frac{4r^2}{\lambda^2}\,p_B(u)\frac{H_B(u)}D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $P=P(u)$, $h=h^\vee(P)$, $p=p_B(u)$, and
+$D_+,D_-$ be the two effective rational boundary divisors on $Y$
+for this monomial. The difference of the metrized classes is $\bP$
+and their half sum is $\bN(u)$. Both geometric degrees against
+$B^{r-1}$ are $pD$ by numerical triviality of $P$. Set
+$H_\pm=(\bB^r\mid D_\pm)$. The induction formula with the two
+boundary sections gives $0\le H_\pm$ and
+$H_++H_-\le2H_B(u)$, since the Green functions are nonnegative.
+
+A canonical flat factor has zero signed curvature measure in
+mixed products at every place. Indeed $\epsilon\bM\pm\bP$ are
+vertically semipositive for any rational $\epsilon>0$, by the
+translation identity, up to constants. Apply positivity, subtract
+and let $\epsilon$ tend to zero, expanding other integrable
+classes by linearity. Hence induction on the boundary difference
+gives exactly
+\[
+      (\bP^2\bB^{r-1}\mid Y)=L_+-L_-,\qquad
+      L_\pm=(\bP\bB^{r-1}\mid D_\pm).
+\]
+For any rational $t$, the class $\bB+t\bP+t^2\bar c$ is nef
+with $\widehat{\deg}\bar c=h$, since it is obtained by translating
+the abelian summand by $t\varphi_M^{-1}P$ and keeping the split
+summands unchanged. This is the canonical translation formula
+up to an adelic constant of degree zero, which has no effect on
+the following arithmetic numbers. Intersect with $\bB^{r-1}$
+on $D_\pm$ to get
+\[
+             H_\pm+t L_\pm+t^2 hpD\ge0 .
+\]
+Thus $|L_\pm|\le2\sqrt{hpD H_\pm}$. Use Lemma~\ref{deligne} and
+\eqref{lambda} to deduce
+\[
+     2D\lambda h/r\le |L_+-L_-|
+              \le4\sqrt{hpD H_B(u)}.
+\]
+If $h=0$ there is nothing to prove. Otherwise square and divide
+by $h$ to obtain \eqref{boundary-eq}.
+\end{proof}
+
+\section{Absorbing the height of the extension}
+The point of changing weights is to control the height needed for
+nefness without having to evaluate the higher powers of a boundary
+class. Such powers can have either sign in an arithmetic expansion.
+
+\begin{lemma}\label{absorb}
+Let $u$ be a rational direction. Suppose a nonnegative height $h_0$
+on $X$ dominates $h_B+h_{N(u)}$ on the open, and let $\mu_0$ denote
+its essential minimum. If
+\[
+               p_B(u)\le\lambda^2/(64r^3),
+\]
+then $H_B(u)\le5D\mu_0$.
+\end{lemma}
+\begin{proof}
+Write $p=p_B(u)$, $H=H_B(u)$, $h=h^\vee(P(u))$.
+Set $\alpha=1/(2r)$, $C=h/(4\alpha)$ and use a constant class
+$\one$ of degree one. On the graph model,
+\[
+            \bV=\alpha\bB+\bN(u)+C\one
+\]
+is nef. All factors are vertically semipositive. Away from the two
+sections the boundary height is nonnegative. On either section the
+restriction of $\bN(u)$ is $\pm\bP(u)/2$ in the chosen normalization.
+At a point of abelian height $v$, its height is bounded below by
+$-\sqrt{v h}$ by Cauchy--Schwarz for the N\'eron--Tate pairing.
+The inequality $\alpha v+C\ge\sqrt{v h}$ suffices because the
+split heights are nonnegative everywhere. For the nef criterion
+one may first add an arbitrarily small multiple of an ample nef
+class and a positive constant. Approximate the vertically semipositive
+metric with a uniform positive margin on point heights by relatively
+nef models. These are nef, and passing to the limit gives the claim.
+Real constants are also obtained by such limits.
+
+Apply the fundamental inequality \cite[Thm.~5.3.2]{YZ} to
+$\bar R=(1-\alpha)\bB+\bV$. It is nef and big geometrically,
+its degree is $D(1+rp)$ since $N(u)^2$ is numerically zero, and its
+essential minimum is at most $\mu_0+C$. Keeping the term linear in
+$\bV$ in the nef expansion gives
+\begin{align*}
+  (r+1)(1-\alpha)^r H
+   &\le (\bar R^{r+1}\mid Y)\\
+   &\le (r+1)D(1+rp)(\mu_0+C).
+\end{align*}
+The discarded pieces of the linear term are nonnegative because
+$\bB$ is nef and $C\ge0$. Since $(1-\alpha)^r\ge1/2$ and $rp\le1$,
+\[
+        H/D\le4\mu_0+4C,\qquad
+        4C=2rh\le
+         \frac{8r^3p}{\lambda^2}\frac HD\le\frac18\frac HD
+\]
+by Lemma~\ref{boundary}. This proves the estimate.
+\end{proof}
+
+Choose the split basis $z_j$ to have $\norm{z_j}_\infty\le1$.
+Complete it by rational directions $u_1,\ldots,u_k$ with
+\begin{equation}\label{allowed}
+    \norm{u_i}_\infty\le1,\qquad
+    p_B(u_i)\le\ell,\qquad \ell=\lambda^2/(64n^3).
+\end{equation}
+Small nonzero scalar multiples always suffice. Let $U$ be the
+matrix of the resulting basis, split rows first, and
+$R=B+\sum_i N(u_i)$. Then $\deg_R X\le2D$, since the geometric
+mixed intersection inequality gives
+\[
+     \deg_R X/D\le (1+\sum_i p_B(u_i))^r
+                      \le\exp(rk\ell)<2.
+\]
+All the geometric classes are nef on a common graph.
+
+\begin{theorem}[Adapted basis]\label{many}
+Under \eqref{input}, for every $Z$ as there one has
+\begin{equation}\label{adapted}
+ \mu_L(X)\ \ge\
+   \K^{-1407}\lambda^2
+      \left(\frac{|\det U|\,V}{\deg_R Z}\right)^{1/a}.
+\end{equation}
+In particular for $Z=X$ the denominator $\deg_R X$ in this
+formula can be replaced by $2D$.
+\end{theorem}
+\begin{proof}
+Use $h_0=(b+1)h_L$. It dominates $h_B+h_{N(u_i)}$ for each $i$
+and $h_R$ by the triangle inequality for logarithmic norms.
+Set $\mu_0=(b+1)\mu_L(X)$. For $u$ a linear combination of all
+rows of $U$ with coefficients $\beta$ one has
+\begin{align*}
+ H_B(u)&\le\norm\beta_\infty
+            \left((\bB^{r+1}\mid Y)+\sum_i H_B(u_i)\right)\\
+       &\le(r+1+5k)\norm\beta_\infty D\mu_0 .
+\end{align*}
+The first bound uses subadditivity and the nefness of the individual
+split summands, whose sum is dominated by $\bB$. The second uses
+Lemma~\ref{absorb} and the fundamental inequality for $\bB$.
+In the opposite direction for geometric degrees,
+\[
+ \frac{(N(u) R^{r-1}\mid X)}{\deg_R X}
+       \ge \frac{p_B(u)}2 .
+\]
+Therefore Lemma~\ref{boundary} gives
+$\cD_R\le 8r^2(r+1+5k)\mu_0/\lambda^2$.
+If $p_B(u)=0$ that lemma already gives zero numerator.
+Apply \eqref{input} and \eqref{det}. Since $r,b,k\le n$,
+\[
+ (b+1)(1+8br^2(r+1+5k))\le 120(n+1)^5\le K_n^5 .
+\]
+Together with $\lambda\le1$ this gives \eqref{adapted}.
+\end{proof}
+
+
+\section{One independent extension class}
+Assume the $P_i$ span a one-dimensional space modulo torsion.
+Relabel the indices so that $P(e_i)=c_i P(e_b)$ with
+$c_i\in\Q$, $|c_i|\le1$. Take $z_i=e_i-c_i e_b$ for $i<b$ and
+put $N=N(e_b)$. The change of rows from the original basis to
+$(z_1,\ldots,z_{b-1},e_b)$ has determinant one. Write $L_1=B+N$,
+$L_t=B+tN$. On any integral $W$ of dimension $d$ set
+\[
+           D_W=(B^d\mid W),\qquad
+           E_W=d(NB^{d-1}\mid W).
+\]
+We will only use this notation for $d\ge1$.
+\begin{lemma}\label{change}
+For any such $W$ meeting the open,
+\[
+      \deg_{L_t} W=D_W+tE_W,\qquad
+      b^{-1}\deg_L W\le D_W+E_W\le b\deg_L W .
+\]
+\end{lemma}
+\begin{proof}
+The first equality follows from $N^2\equiv0$ in numerical
+intersections. In the expansion for $L_1$, use
+$N(z_i)\le N_i+|c_i|N_b$ in intersections with the other nef
+classes, by the effective boundary difference. Each term with a
+repeated toric coordinate in the original expansion vanishes,
+so first sum only over subsets of distinct coordinates. When
+replacing $N(z_i)$, at most one replacement by $N_b$ can survive.
+Any fixed monomial in the old coordinates is produced at most
+$b$ times (once without replacement and at most $b-1$ choices
+of the replaced index), with the same multinomial coefficient.
+This proves one direction. Use $e_i=z_i+c_i e_b$ for the reverse.
+\end{proof}
+
+\begin{cor}[One independent extension, arbitrary codimension]\label{qrank}
+Suppose $D_X>0$. Write $p=p_B(e_b)$, so $E_X=rpD_X$.
+For any obstruction $Z$ as in \eqref{input}, take
+$t_*=\min(1,\ell/p)$, interpreting this as one if $p=0$.
+Then
+\begin{align}
+ \mu_L(X)&\ge \K^{-1407}\lambda^2
+   \left(\frac{V}{b\deg_L Z}\,
+     \frac{t_*(D_Z+E_Z)}{D_Z+t_*E_Z}\right)^{1/a},
+                                                            \label{obst}\\
+ \mu_L(X)&\ge \K^{-1407}\lambda^2
+   \left(\frac{\lambda^2}{128\,b n^3}
+                         \frac{V}{\deg_L X}\right)^{1/c}.
+                                                            \label{qdeg}
+\end{align}
+If the geometric Picard number of $A$ is one and
+$\dim\overline{z(X)}<r$, then \eqref{goal} holds also for this
+case with $n=g+b$.
+\end{cor}
+\begin{proof}
+Use $u_1=t e_b$ in Theorem~\ref{many}, first with rational
+$0<t\le t_*$ and then let $t$ increase to $t_*$. The determinant
+is $t$ and the denominator is $D_Z+t E_Z$. Apply
+Lemma~\ref{change}. For $Z=X$ the second ratio in \eqref{obst}
+is one when $p\le\ell$. If $p>\ell$, it is
+\[
+         \frac{\ell/p+r\ell}{1+r\ell}\ge\frac{\ell}{2}.
+\]
+This proves \eqref{qdeg}. Under the last hypotheses,
+\eqref{mean} gives $\lambda\ge1/g$ as an available choice, so
+the loss outside $K_n^{-1407}$ is at most
+$128 b n^3 g^4\le K_n^{13}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rankone}]
+If $P$ is torsion, $\cD_L=0$ and the input suffices. Otherwise
+$b=k=1$, $s=0$. If $D_X>0$, \eqref{qdeg} applies with $\lambda=r/g$.
+If $D_X=0$, the image $Y$ in $A$ has dimension $r-1$ since
+the kernel has dimension one. The full inverse image of $Y$ is
+irreducible of dimension $r$, hence equals $X$. The image $Y$ is
+transverse in $A$ by transversality of $X$, and is proper.
+Thus $\dim Y\ge1$. By projection $\mu_L(X)\ge\mu_M(Y)$.
+Moreover
+\[
+  \deg_L X=r w\deg_M Y,\qquad V=n w\deg_M A,\qquad
+  \codim_A Y=c.
+\]
+Use the pure abelian case of Theorem~1 of \cite{mixed} for $Y$
+and absorb $(n/r)^{1/c}\le n$ into the stated constant.
+\end{proof}
+
+\paragraph{What the ratio measures.}
+For $D_Z=0$ the additional ratio in \eqref{obst} is exactly one.
+For $D_Z>0$ it is bounded away from zero if
+$E_Z/D_Z$ is at least a fixed positive multiple of $E_X/D_X$ and
+$\lambda$ is bounded below. There is no general monotonicity of
+these slopes under inclusion proved here. If $D_Z$ dominates $E_Z$
+and $p$ is arbitrarily large, the comparison alone loses a factor
+of order $p^{-1/a}$. Section 6 treats this loss using
+additional analytic information.
+
+\section{A geometric criterion for several extension classes}
+Choose $k$ of the original directions whose images in the extension
+space have maximal absolute determinant in any fixed rational frame
+for that space. Subtract their linear combinations from the other
+directions to obtain the $z_j$. The subtraction coefficients have
+absolute value at most one by Cramer's rule. In particular the
+$z_j$ satisfy the norm condition and the resulting basis, before
+any rescaling, has determinant of absolute value one.
+
+Assume $D>0$. Use the following invariant of the chosen complement,
+defined purely from geometric intersection numbers and the choice of
+the extension kernel, namely
+\[
+ \omega=\sup\{|\det A|: A\in\Q^{k\times k},\
+    \norm{A_i}_\infty\le1,\ p_B(A_i)\le1\ \text{for every row }A_i\}.
+\]
+Here $A_i$ is supported on the $k$ selected original coordinates.
+This supremum is finite and positive. Rows multiplied by $\ell$
+satisfy \eqref{allowed}, so Theorem~\ref{many} gives
+\begin{equation}\label{manydeg}
+ \mu_L(X)\ge K_n^{-1407}\lambda^2
+    \left(\frac{\ell^k}{2}\,\frac{\omega\,\deg_L X}{D}
+                             \frac V{\deg_L X}\right)^{1/c}.
+\end{equation}
+In particular the extension heights have disappeared from the
+right side if one uses the least eigenvalue in \eqref{lambda}.
+If all the selected directions have $p_B(e_i)\le1$, take the
+identity matrix in the supremum. Then
+$D\le b^r\deg_L X$ by effectiveness of the triangle differences
+and nefness of the geometric factors. For bounded dimension and
+a lower bound on $\lambda$, the degree exponent in \eqref{goal}
+therefore holds in this range, with a possibly smaller constant.
+Formula \eqref{manydeg} alone does not give a uniform lower bound
+for $\omega\,\deg_L X/D$ for general $k$.
+
+\section{Recovering the original angular scales}\label{refinement}
+The degree comparison in Section 4 has a limitation. The slope of
+$Z$ need not be comparable to that of $X$. We now give an analytic
+step which avoids that comparison altogether in torus rank one.
+It also yields a criterion for arbitrary rank.
+
+\subsection{The heat input used in this section}
+Use a row basis as in Section 3 with split rows $z_j$ and
+additional rows $u_1,\ldots,u_k$ of max norm at most one.
+For this section write $N_i'=N(u_i)$ and put
+\[
+   L^\circ=B+\sum_{i=1}^k N_i',\quad
+   I=\{i:p_i>\ell\},\quad m=|I|,\qquad
+   B_0=B+\sum_{i\notin I} N_i' .
+\]
+Here $p_i=p_B(u_i)$ for every $i$.
+Choose $\lambda$ rational in \eqref{lambda} and set
+\[
+    t_i=\ell/p_i\quad(i\in I),\qquad
+    R_{\mathbf v}=B_0+\sum_{i\in I}v_iN_i',
+     \qquad v_i\in\{t_i/2,t_i\}.
+\]
+An index in $I$ will be called active. All toric coordinates
+outside $I$, including the split rows, will be called inactive.
+Let $y_i,\theta_i$ denote the weighted logarithm and flat angle
+for the rows \emph{before} multiplying by $v_i$. They are real
+coordinates and local coordinates modulo the period lattice,
+respectively. The notation covers the split rows as well. We use
+one common graph resolution.
+
+We spell out the precise conditional input. Put
+$\rho_{\mathbf v}=c_1(\bar R_{\mathbf v})^r/\deg_{R_{\mathbf v}}X$
+on $X$ at each complex embedding, $\rho_{\mathbf v}^0$ for projection
+to the compact group by setting all logarithms to zero, and
+$\Lambda$ for Haar probability there. Let $\langle\cdot\rangle$
+denote the archimedean average with absolute weights. The argument
+of Proposition~9 of \cite{mixed} uses the following estimates with
+\[
+          H_{\mathbf v}=32\left(\mu_{R_{\mathbf v}}(X)
+                                   +b\cD_{R_{\mathbf v}}\right).
+\]
+At any $S>0$ with $H_{\mathbf v}\le\epsilon S$ and $0<\epsilon<1$,
+\begin{align}
+ \left\langle\norm{\mathcal P_{S,\mathbf v}\rho_{\mathbf v}^0-
+                          \Lambda}_{\rm TV}\right\rangle
+        &\le K_n^{80}\epsilon^{1/16},                       \label{angle-input}\\
+ \left\langle\int\sum_{\rm inactive}|y_j|\,\dd\rho_{\mathbf v}\right\rangle
+        &\le 16n^2 H_{\mathbf v}.                           \label{log-input}
+\end{align}
+The variance of $\mathcal P_{S,\mathbf v}$ is $2S$ in the
+abelian axes, $2S^2$ in the inactive angles and $2(S/v_i)^2$
+in the active angles. The powers $v_i$ do not change the radial
+projection. Total variation is dual to the bound one.
+These inputs are the heat and first-moment statements, prior to
+testing an obstruction. The numerical lower bound \eqref{input}
+alone would not give \eqref{angle-input}. The auxiliary rational
+shift in the proof of Proposition~9 can be taken down to its
+infimum by continuity of the bounds. Equivalently work with a
+strict margin in $H_{\mathbf v}<\epsilon S$.
+Each weighted basis satisfies \eqref{allowed}. The proof of
+Theorem~\ref{many} therefore gives
+\begin{equation}\label{budget}
+     H_{\mathbf v}\le K_n^6\mu_L(X)/\lambda^2,\qquad
+                D\le \deg_{R_{\mathbf v}}X\le2D .
+\end{equation}
+
+\subsection{A simultaneous level measure}
+When $1\le m\le r$, put
+\[
+     E=\left(B_0^{r-m}\prod_{i\in I}N_i'\mid X\right),\qquad
+     E_i=\left(B_0^{r-m+1}\prod_{j\in I\setminus\{i\}}N_j'\mid X\right).
+\]
+Suppose $E>0$ and set
+\[
+     \vartheta=\frac{r!}{(r-m)!}\frac E D\prod_{i\in I}t_i,\qquad
+     \xi=\frac{\vartheta}{4^m}.
+\]
+We have $\vartheta\le2$ and
+\begin{equation}\label{energy-ratio}
+                         \frac{E_i}{E}\le\frac{2r t_i}{\vartheta}.
+\end{equation}
+Indeed the top monomial and the monomial missing just the $i$-th
+variable in the expansion of $\deg_{R_{\mathbf t}}X$ are each at
+most $2D$. The coefficient of the latter is
+$r! E_i/(r-m+1)!$.
+
+On the resolution define
+\[
+   \nu=\frac{c_1(\bar B_0)^{r-m}\prod_{i\in I} c_1(\bN_i')}{E},
+   \qquad
+   T_i=\frac{c_1(\bar B_0)^{r-m}
+                  \prod_{j\in I\setminus\{i\}}c_1(\bN_j')}{E}.
+\]
+These are a probability and a closed positive current, with
+$c_1(\bN_i')\wedge T_i=\nu$. Every active logarithm is zero
+$\nu$-almost everywhere. A product with two copies of one toric
+curvature vanishes as a top measure by its geometric mass and
+positivity. On the open this also follows by smooth approximation
+of the max potential in that logarithm. The repeated smooth factor
+has square zero. All products in question are of continuous
+semipositive potentials and do not charge the boundary in top degree.
+Consequently $\deg_{R_{\mathbf v}}X\,\rho_{\mathbf v}$ depends
+multi-affinely on the weights. Taking one finite difference in
+each active variable gives the identity of measures
+\begin{equation}\label{extract}
+       \sum_{\mathbf v}(-1)^{\#\{i:v_i=t_i/2\}}
+                    \deg_{R_{\mathbf v}}X\,\rho_{\mathbf v}
+                 =2^{-m}D\vartheta\,\nu .
+\end{equation}
+The same coefficient on the right is the signed sum of the masses.
+The sum of the absolute coefficients after division is at most
+$2/\xi$. In particular the average of the inactive radial first
+moment of $\nu$ is at most $32n^2\max H_{\mathbf v}/\xi$ by
+\eqref{log-input}. Positivity of the single top term gives
+the alternative bound $16n^2\cdot 2\max H_{\mathbf v}/\vartheta$.
+
+\subsection{Sharpening a single angle}
+Work at one archimedean place and fix $R>0$. Let $f$ be a real
+test with $|f|\le1$ on the compact group. Let $f_h$ denote its
+Gaussian smoothing with variances $2R$ on the abelian axes,
+$2R^2$ in the inactive angles, $2h^2$ in the active angle $i$,
+and arbitrary fixed positive variances in the other active angles.
+Lift it independently of all logarithms. Write
+\[
+          \psi=\prod_{\rm inactive}\chi(y_j/R),
+\]
+where $\chi$ is a smooth even function between zero and one,
+one on $[-1,1]$, zero off $[-2,2]$, nonincreasing on $[0,\infty)$
+and $|\chi'|\le3$. The empty product is one.
+
+\begin{lemma}[Angular refinement]\label{angle}
+For every $h>0$ one has
+\begin{equation}\label{derivative}
+    \left|\int\psi\, h^2\partial_{\theta_i}^2 f_h\,\dd\nu\right|
+                    \le K_n^3\sqrt{\frac{h E_i}{R E}} .
+\end{equation}
+Consequently, for $0<h_1<h_2$,
+\[
+ \left|\int\psi(f_{h_2}-f_{h_1})\,\dd\nu\right|
+                    \le 4K_n^3\sqrt{\frac{h_2 E_i}{R E}} .
+\]
+\end{lemma}
+\begin{proof}
+Use the measure pairing
+$[\alpha,\beta]=-\alpha\wedge(\beta\circ J)\wedge T_i/(2\pi)$
+on real forms and write $|Dg|^2=[\dd g,\dd g]$.
+All estimates use Cauchy--Schwarz with respect to a common trace
+measure. On the open $y=y_i$ is pluriharmonic and
+$\dd\theta_i=2\pi\dc y$. In particular
+\begin{equation}\label{orth}
+      [\dd\theta_i,\dd y]=0,\qquad
+      \dd y\wedge\dd\theta_i\wedge T_i/(2\pi)=|Dy|^2 .
+\end{equation}
+The differentials of all other active logarithms and angles wedge
+to zero with $T_i$. To see this before taking the limit, smooth
+their max potentials by convolution in the respective real variable.
+Their curvature forms are multiples of
+$\dd y_j\wedge\dd\theta_j$. Uniform convergence of local potentials
+gives the assertion after testing on compact subsets. The current
+$T_i$ is supported over $y_j=0$ for $j\in I\setminus\{i\}$.
+
+The relevant strip and energy bounds are
+\begin{align}
+ \int_{|y|\le2h}|Dy|^2 &\le 4h,\label{stripspecial}\\
+ \int_{|y_j|\le2R}|Dy_j|^2 &\le 4R E_i/E
+                                      \quad(j\ {\rm inactive}),\notag\\
+ \sum_{\text{real abelian axes }a}\int|\dd x_a|_{T_i}^2
+                              &\le E_i/E.\notag
+\end{align}
+The strip estimate of \cite[\S2]{mixed} is just integration of
+shifted max curvatures against $T_i$. Their masses are one in
+direction $i$, and at most $E_i/E$ in an inactive direction by
+the definition of $B_0$. The last bound uses the abelian part
+of the same geometric intersection and the factor $1/\pi$ for
+the two real axes of each complex coordinate.
+
+Write $F=h\partial_{\theta_i} f_h$ and $H=h\partial_{\theta_i}F$.
+For either $\psi F$ or $\psi H$, erase from its differential the
+active logarithm and angle terms and denote the result by $d_0$.
+For each, one has
+\begin{equation}\label{horizontal}
+          \int |d_0|_{T_i}^2\le K_n^4 E_i/(RE).
+\end{equation}
+Indeed the scaled Gaussian derivatives of orders one through three
+are bounded by two by the Hermite kernel estimate on the cover.
+Hence each abelian coefficient is at most $2/\sqrt R$.
+Each inactive angular or radial coefficient is at most $8/R$ and
+vanishes for $|y_j|>2R$ in that direction. Sum by Cauchy--Schwarz
+over at most $2n$ real axes using \eqref{stripspecial}.
+There is no dependence on the smoothing of other active angles.
+
+Set $\chi_h(y)=\chi(y/h)$ and
+$\kappa_h(y)=-\operatorname{sgn}(y)\chi_h'(y)$, so
+$0\le\kappa_h\le3/h$ and its support is contained in $h\le|y|\le2h$.
+Since $\nu=\tfrac12\dd\dc |y|\wedge T_i$ on the open,
+integration by parts gives
+\begin{align}
+  \int\psi H\,\dd\nu
+    &=-\tfrac12\int\chi_h(y)\operatorname{sgn}(y)
+                           [\dd(\psi H),\dd y]\notag\\
+    &\quad+\tfrac12\int\kappa_h(y)\psi H\,|Dy|^2 .          \label{parts}
+\end{align}
+Insert auxiliary cutoffs equal to one near zero in the other active
+logarithms if needed for compact support. The derivative of each
+such cutoff vanishes on the support of $T_i$. The absolute value
+may be approximated by smooth convex functions since \eqref{stripspecial}
+gives zero $|Dy|^2$-mass on $y=0$. The first integral in
+\eqref{parts}, with its factor $1/2$, is at most
+$K_n^2\sqrt{h E_i/(RE)}$ in absolute value by \eqref{orth}
+and \eqref{horizontal}.
+
+For the second use the closed one-form $\kappa_h(y)\dd y$.
+Stokes on the resolution over the open gives
+\[
+ 0=\int\kappa_h(y)\dd y\wedge\dd(\psi F)\wedge T_i/(2\pi).
+\]
+The integrand is obtained by differentiating a compactly supported
+form after the same cutoffs. The $i$-th angular term is
+$h^{-1}\int\kappa_h\psi H |Dy|^2$ by \eqref{orth}. Pairing the
+remaining differential with $\dd y$ costs at most
+$(3/h)\sqrt{4h K_n^4 E_i/(RE)}$. Multiply by $h/2$ to
+bound the second integral in \eqref{parts}. This proves
+\eqref{derivative}. Finally $\partial_h f_h=2h\partial_{\theta_i}^2 f_h$.
+Integrate in $h$ to get the last assertion.
+\end{proof}
+
+\subsection{The obstruction at the original weights}
+\begin{theorem}\label{sharpened}
+Assume \eqref{angle-input}, \eqref{log-input} and the analytic
+obstruction test of \cite[\S7]{mixed}. Let $D>0$, $1\le m\le r$
+and $E>0$ as above. For every integral $Z\supseteq X$ of
+codimension $a\ge1$,
+\begin{equation}\label{sharp}
+ \mu_L(X)\ge K_n^{-1451}\lambda^2\xi^{33}
+         \left(\frac{\deg_{L^\circ} G}{\deg_{L^\circ} Z}\right)^{1/a}.
+\end{equation}
+For $m=0$ the same bound holds with $\xi=1$ by
+Theorem~\ref{many}.
+\end{theorem}
+\begin{proof}
+Write $d=n-a$ and take
+\[
+ R=\frac1{64\pi}
+        \left(\frac{d!\deg_{L^\circ}G}{n!\deg_{L^\circ} Z}\right)^{1/a}.
+\]
+Suppose $\mu_L(X)\le K_n^{-1450}\lambda^2\xi^{33}R$.
+Use $S=\xi R K_n^{-20}$ and $\epsilon=K_n^{-1400}\xi^{32}$.
+As $1450-6>1400+20$, \eqref{budget} gives
+$H_{\mathbf v}<\epsilon S$ at every vertex of
+the weight box. Make all the compact heat laws in \eqref{angle-input}
+have the same variances by extra convolution. Use $2R$ and $2R^2$
+in the abelian and inactive directions, respectively, and in the
+active angles use variance $2h_i^2$ with
+\[
+                          h_i=\max(R,2S/t_i).
+\]
+All are at least the initial variances. By linearity of \eqref{extract}
+and contraction of total variation, the resulting heat law of
+$\nu^0$ has mean total variation from $\Lambda$ at most
+\[
+                 (2/\xi)K_n^{80}\epsilon^{1/16}
+                         =2K_n^{-15/2}\xi .
+\]
+
+Lower the $h_i$ to $R$ one at a time using Lemma~\ref{angle}.
+Insert $\psi$ only once for the difference between the two endpoint
+tests. Its removal at the two endpoints costs at most
+$2\langle\int\sum_{\rm inactive}|y_j|\,\dd\nu\rangle/R$.
+For every index requiring a change, \eqref{energy-ratio} gives
+\[
+          \frac{h_i E_i}{R E}
+                   \le\frac{4r S}{R\vartheta}\le4n K_n^{-20}.
+\]
+Thus all changes together cost at most
+$8n^{3/2}K_n^{-7}$ in averaged absolute value. This step uses
+an integrable power of $h$ in logarithmic time even for arbitrarily
+small $t_i$.
+
+Finally add independent radial heat of variance $2R^2$ to the
+projected laws. Replacing $\nu^0$ by $\nu$ before this full smoothing
+costs at most $\langle\int\sum_{\rm inactive}|y_j|\,\dd\nu\rangle/R$,
+because active logarithms are already zero. By \eqref{log-input}
+and \eqref{extract} the total distance between the full heat
+laws of $\nu$ and $\Lambda$ is therefore at most
+\[
+    2K_n^{-15/2}\xi+8 n^{3/2}K_n^{-7}
+                  +96 n^2\epsilon S/(\xi R)<1
+\]
+on average. But the reciprocal heat-density calculation of
+\cite[\S7]{mixed}, using the smoothed log potentials in its
+Section 10 for the volume estimate, gives distance at least one
+at each place for \emph{any} probability supported on $Z$.
+Indeed in its scaled coordinates the two Cauchy--Schwarz factors
+squared are at most $(16\pi)^a$ and
+$R^a n!\deg_{L^\circ}Z/(d!\deg_{L^\circ}G)$, respectively, so
+the overlap is at most $2^{-a}$. Our $\nu$ is supported on $X$
+and charges no boundary. This contradiction and
+$(d!/n!)^{1/a}\ge1/n$ prove \eqref{sharp}.
+\end{proof}
+
+\begin{cor}[Full obstruction for one independent direction]\label{fullrankone}
+Suppose the extension classes have rational rank one, and $D_X>0$
+in Section 4. Under the heat inputs just stated,
+\[
+  \mu_L(X)\ge K_n^{-1561}\lambda^{68}
+        \max_{X\subseteq Z\subsetneq G}
+          \left(\frac{\deg_L G}{\deg_L Z}\right)^{1/\codim_G Z}.
+\]
+In particular if $b=1$ and $\rk\NS(A_{\ol\Q})=1$, the constant
+$K_n^{-1640}$ works for every transverse $X$ and every obstruction,
+including the case $D_X=0$. For one independent extension class
+with additional split directions the same dimension-only constant
+works if $D_X>0$, $\rk\NS(A_{\ol\Q})=1$ and
+$\dim\overline{z(X)}<r$.
+\end{cor}
+\begin{proof}
+For the basis of Section 4, $\deg_{L^\circ}G=V$ and
+$\deg_{L^\circ}Z\le b\deg_L Z$. When $p>\ell$ there is only one
+active direction and $\vartheta=r p t_1=r\ell$, so
+$\xi\ge\lambda^2/(256 n^3)$. Otherwise take $\xi=1$.
+Insert these inequalities into \eqref{sharp}, using
+$256n^3\le K_n^3$ and $b^{1/a}\le K_n$. The total denominator
+exponent is at most $1451+3\cdot33+1=1551\le1561$,
+and the power of $\lambda$ is $2+2\cdot33=68$. Approximate the available
+$\lambda$ from below by positive rationals. The trace estimate
+\eqref{mean} supplies $1/g$ in the stated Picard number one cases.
+
+It remains to handle $b=1$, $D_X=0$. Here $X=\pi^{-1}Y$ as in
+Theorem~\ref{rankone}. The closure of any $Z$ in question contains
+the entire projective bundle over $Y$. Intersect it with the zero
+section. This is a proper intersection since $Z$ meets the open.
+It gives an effective cycle on $A$ of codimension $a$ containing
+$Y$. Choose a component $W$ containing $Y$. With $d=n-a$,
+\[
+          \deg_L Z\ge d w\,\deg_M W ,
+\]
+since $D^0$ and $N_1$ in the unweighted rank-one convention are
+numerically equivalent. Also $V=n w\deg_M A$. Use the pure
+abelian obstruction bound for $Y\subseteq W$, losing at most $n$.
+This proves the assertion. For torsion $P$ use \eqref{input} directly.
+\end{proof}
+
+\paragraph{Remaining restriction.}
+For several independent extension classes, \eqref{sharp} is useful
+if the required mixed intersection $E$ carries a significant fraction
+of the tilted volume. When $m>r$ the product defining $\nu$ is
+unavailable, and even for $m\le r$ its mass can be zero. Neither
+\eqref{sharp} nor \eqref{manydeg} removes both this issue and
+small eigenvalues of $Q_B$ in general.
+
+\section{A test family where the simultaneous level method loses degree}
+Consider $E:y^2=x^3-25x$ and $Q=(25/4,-75/8)$. Substitution
+checks the equation and the Nagell--Lutz theorem gives nontorsion
+since $x(Q)$ is not integral. The points $Q$ and $[\ii]Q$ are
+independent modulo torsion since a nonzero Gaussian integer acts by
+an isogeny. Use the corresponding two flat classes to form an
+extension of $E$ by $\Gm^2$. Give all three factors weight one,
+using the origin divisor on $E$.
+
+For each $m\ge3$ choose a meromorphic section of each flat line
+whose zeros and poles are reduced of degree $m$, with all four
+supports disjoint. Indeed first choose a general divisor of poles,
+then a general section of the flat line twisted by that divisor.
+Line bundles of degree $m$ on $E$ are basepoint free, so the
+stated avoidance and reducedness conditions are open and achievable.
+The graph over the complement of the four supports is a closed
+curve $X_m$ in the open group, since its closure in the compactification
+over a missing point is on the boundary. This curve is transverse.
+Any proper connected subgroup projecting onto $E$ would give
+a nontrivial torus quotient of the ambient group, hence a nonzero
+character, contradicting independence of the flat classes.
+
+Here $B$ is the base polarization, $D=1$, $\lambda=1$, and
+\[
+          p_B(u)=m(|u_1|+|u_2|),\qquad
+          \deg_L X_m=1+2m,\qquad \omega=m^{-2}.
+\]
+The equalities follow by counting orders on $E$ and maximizing
+the determinant on two diamonds. Thus even the ratio
+$\omega\deg_L X_m/D$ of Section 5 tends to zero.
+For two independent directions of order one in the original
+basis the number of active coordinates can exceed $r=1$.
+This problem persists under an attempt to choose just one
+active direction. In fact if the altered row basis has at most
+one active direction then one row has $\ell^1$-norm at most
+$\ell/m$. If $L'$ is its associated polarization and the other
+row has norm $t$, then
+\[
+   \frac{\deg_{L'}G/\deg_{L'}X_m}{\deg_LG/\deg_L X_m}
+       \le\frac{(\ell/m)t(1+2m)}{1+mt}
+       \le\frac{\ell(1+2m)}{m^2}.
+\]
+Hence the loss in translating the estimate to the original
+weights is genuine for this argument. This family imposes no
+upper bound on the essential minimum and does not disprove the
+desired uniform theorem.
+
+\begin{thebibliography}{99}
+
+\bibitem{NL} J.~Nekov\'a\v r,
+\href{https://webusers.imj-prg.fr/~jan.nekovar/co/ln/el/el2.pdf}
+{Elliptic curves}, lecture notes, Theorem 3.2.6.
+
+\bibitem{mixed} \emph{An angular heat estimate and geometric obstructions
+on products of abelian varieties and tori}, companion draft,
+\paperlink{mixed-obstruction}, especially Sections 3 and 10.
+
+\bibitem{K} L.~K\"uhne,
+\href{https://arxiv.org/abs/1808.00855}{Points of small height on
+semiabelian varieties}, J. Eur. Math. Soc. \textbf{24} (2022),
+2077--2131. We use the canonical boundary metrics of Section 2.
+
+\bibitem{YZ} X.~Yuan and S.-W.~Zhang,
+\href{https://arxiv.org/abs/2105.13587}{Adelic line bundles on
+quasi-projective varieties}, Theorems 4.1.3 and 5.3.2.
+\end{thebibliography}
+\end{document}

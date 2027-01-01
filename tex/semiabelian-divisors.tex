@@ -1,0 +1,918 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{elliptic}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ol}{\overline}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dc}{\mathrm d^c}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\bG}{\overline G}
+\newcommand{\bX}{\overline X}
+\newcommand{\bN}{\overline N}
+\newcommand{\bL}{\overline L}
+\newcommand{\bM}{\overline M}
+\newcommand{\bD}{\overline D}
+\newcommand{\bR}{\overline R}
+\newcommand{\bB}{\overline B}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\Kgap}{\kappa_g}
+\numberwithin{equation}{section}
+
+\title[Heights of semiabelian divisors]{A height gap for divisors on semiabelian varieties}
+\author{Zi Wang}
+\address{Peking University, Beijing, China}
+\email{1445734307wz@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 11G50; Secondary 14G40, 11G10, 14C20}
+\keywords{Semiabelian varieties, divisors, canonical heights, Mahler measure, torsion specialization}
+\hypersetup{pdftitle={A height gap for divisors on semiabelian varieties}}
+
+\begin{document}
+\begin{abstract}
+We give a candidate explicit lower bound for the essential minimum of
+a transverse divisor on a semiabelian variety over the algebraic numbers.
+It uses the product of projective lines compactification and the
+symmetric boundary height. We compare level measures on curves by
+testing the arithmetic Hodge index inequality with logarithmic
+differentials. A calculation with the vertex coefficients of a
+Laurent equation controls the negative terms from nonsplit extensions.
+The only abelian input beyond standard results is a height gap for
+noncoset divisors, stated separately. No claim for arbitrary codimension
+or for isolated algebraic points is made.
+\end{abstract}
+\maketitle
+
+\section{The proposed bound}
+Let $G$ be an extension of an abelian variety $A$ of dimension $g$
+by $\Gm^b$ over $\ol\Q$. Fix torus coordinates, and present $G$ as
+the fibre product over $A$ of the complements of the zero sections of
+rigidified $M_i\in\Pic^0(A)$. The compactification $\bG$ replaces
+each punctured line by $\PP(\cO\oplus M_i)$, using lines as points.
+Write $\pi$ for projection to $A$. Put $d=g+b$,
+$N_i=(D_i^0+D_i^\infty)/2$ for the two boundary sections in the
+$i$-th direction, and
+\[
+ \cL=\pi^*L+\sum_{i=1}^b t_i N_i,\qquad t_i>0,
+\]
+with $L$ symmetric ample on $A$. Use rational classes and weights.
+For $x=(a,z_1,\dots,z_b)\in G(\ol\Q)$ set
+\begin{equation}\label{height}
+ h_{\cL}(x)=\htc_L(a)+\sum_i t_i h_i^{\rm tor}(x),\qquad
+ h_i^{\rm tor}(x)=\tfrac12\sum_v n_v
+                      \left|\log\norm{z_i}_{\bM_i,v}\right|.
+\end{equation}
+Here $\bM_i$ has its canonical flat metric,
+$n_v=[K_v:\Q_{v_0}]/[K:\Q]$ in a common number field, and all arithmetic
+degrees have the same absolute normalization. For split coordinates
+$h_i^{\rm tor}$ is the usual Weil height by the product formula.
+Let $\mu_\cL(X)$ be the infimum of sublevels Zariski dense in $X$.
+
+We isolate the abelian input. For $g\ge2$ assume that for every
+integral divisor $T$ on $A$ which is not a coset one has
+\begin{equation}\label{ab}
+     \hh_A(T):=\frac{(\bL^g\mid T)}{(L^g\mid A)}\ge \gamma_g>0 .
+\end{equation}
+For example the argument of \cite[Thm.~1]{rel} gives
+$\gamma_g=(64\pi\,96^4g^6\min(g,3)^2)^{-1}$ by taking $Z=X=T$.
+The sharper divisor estimate of \cite{div} can instead be used
+if assumed. For $g\le1$ set $\gamma_g=1$ since no input is needed.
+Put $\Kgap=\min(\gamma_g,10^{-6})$.
+
+\begin{theorem}\label{main}
+Let $X\subset G$ be an integral divisor which is not a translate
+of a connected algebraic subgroup. Write $\bX$ for its closure and
+\[
+   \Delta_\cL(X)=d\,\frac{(\cL^{d-1}\mid\bX)}{(\cL^d\mid\bG)} .
+\]
+Under \eqref{ab},
+\begin{equation}\label{bound}
+ \mu_\cL(X)\ \ge\
+ \frac{\min(\gamma_g,10^{-20})}
+      {34\max(1,b)^3\,\Delta_\cL(X)} .
+\end{equation}
+For split $G$ one can omit $34\max(1,b)^3$. If the Laurent equation
+on the generic fibre has Newton dimension one, one can use
+$\Kgap/(9\Delta_\cL(X))$, or $\Kgap/\Delta_\cL(X)$ in the split case.
+\end{theorem}
+
+For example on any extension of an elliptic curve by $\Gm$ the
+one-dimensional Newton case applies to every horizontal noncoset
+curve, without \eqref{ab}. With $L$ the origin and $t_1=1$ its
+denominator $\Delta_\cL$ is the sum of the degree over the elliptic
+curve and the degree of the zero boundary on its normalization.
+This includes multisections. The constants are chosen for transparent
+estimates. The result targets one part of the range of \cite{Go},
+and uses a different argument in torus rank one from the mean-height
+bound for rational functions in \cite{div}.
+
+\section{The height of a divisor and torsion specialization}
+\subsection{Canonical metrics}
+Give $D_i^0,D_i^\infty$ the Green functions
+$(-\log\norm{z_i})^+,(\log\norm{z_i})^+$ respectively, with
+$u^+=\max(0,u)$. These are the canonical boundary metrics. Thus
+$\bD_i^0-\bD_i^\infty=\pi^*\bM_i$, and $\bN_i$ gives \eqref{height}.
+Under $[m]$, $m>1$, the metrized boundary classes and flat classes
+have eigenvalue $m$, and $\bL$ has eigenvalue $m^2$.
+These boundary metrics are vertically semipositive
+\cite[\S2, especially pp.~17--18]{K}. Their restrictions to the boundary
+can have negative heights. The underlying $N_i$ are nef, numerically
+$N_i^2=0$ since $M_i$ is numerically trivial. The class $\cL$ is ample
+by relative ampleness and the numerical criterion, or
+\cite[\S2]{K}. For real linear combinations needed below, work by
+rational approximation. Symmetric and flat summands of any rational
+line bundle on $A$ are metrized canonically after rigidification.
+Their sum will be called its canonical decomposition. Changes of
+rigidification do not change absolute numbers.
+
+Put $V=(L^g\mid A)$, taking $V=1$ for a point. For an effective
+divisor $Y$ on $G$ let
+\[
+ \hh_G(Y)=\frac{(\bL^g\bN_1\cdots\bN_b\mid\ol Y)}{V},
+ \qquad
+ \lambda_{G,v}=\frac{c_1(\bL_v)^g\prod_i c_1(\bN_{i,v})}{V}.
+\]
+We suppress pullbacks. The probability $\lambda_{G,v}$ is the limit
+of the local orbital measures of any generic sequence of torsion points
+by K\"uhne \cite[Thm.~1, Prop.~12]{K}. Indeed the expansion of the
+top measure of the sum has only the indicated terms since other mixed
+measures are nonnegative with zero geometric mass. Weak convergence
+also holds on the compactification, since the limit on $G$ has full
+mass. In particular the probability is supported on
+$\norm{z_i}=1$ at every place. Torsion points satisfy these equations
+by the multiplication identities, and the unit locus is closed in the
+compactification.
+
+The projective bundle formula writes $\cO(\ol Y)$ as
+$\pi^* B+\sum_i p_i N_i$ in rational classes. Metrize this expression
+by the canonical decomposition of $B$ and the indicated boundary
+metrics. Let $s_Y$ be the defining section (or take a power and divide
+all logarithms accordingly). Then
+\begin{equation}\label{log}
+ \hh_G(Y)=\sum_v n_v\int\log\norm{s_Y}_v\,\dd\lambda_{G,v}.
+\end{equation}
+Indeed the full ambient arithmetic intersection with this additional
+class is zero by the eigenvalues above and $\deg[m]=m^{2g+b}$. Apply
+the induction formula for integrable metrics \cite{CT,YZ2}.
+The logarithms are integrable. The formula is additive, and local
+sup norms are at most one outside a fixed finite set, by spreading
+out the data and the canonical multiplication identities.
+
+\begin{lemma}[Specialization]\label{specialize}
+Take $B_0\subset A$ an abelian subvariety, possibly zero, and
+$G_0=\pi^{-1}B_0$. Suppose that for each torsion coset over some
+nonempty open subset of $A/B_0$, restriction of the section is
+proper and the divisor of the restricted section has normalized
+height at least $\kappa$, using the restricted polarization and a
+torsion lift. Then $\hh_G(Y)\ge\kappa$. In using this statement
+the restriction must have no extra boundary component, or its
+height must include that component.
+\end{lemma}
+\begin{proof}
+Torsion lifts exist by divisibility of $G_0(\ol\Q)$. Restrictions
+to such a translate, transported to $G_0$, still give the
+eigenclasses used in \eqref{log} by using $[m]$ with $m>1$ congruent to one
+modulo the order of the lift. Equivalently torsion translation commutes
+with this map on the compactifications, and the canonical metrics with
+the prescribed eigenvalue are unique by boundedness of log ratios.
+For $\bL$ the torsion translation also preserves its rational class.
+The boundary functions are preserved because the lift has unit norms.
+Thus the restricted integrals give the restricted height.
+
+Fix a finite set of places $\Sigma$ containing infinity and the bad
+places for the section. Truncate each logarithm from below at $-T$.
+Dropping the nonpositive terms outside $\Sigma$ and truncating can
+only increase the integrals. On each indicated coset apply torsion
+equidistribution over a field defining its lift. The resulting averages,
+summed with the weights over places above $\Sigma$, are exactly the
+orbital averages over the original field. Consequently for every
+$\eps>0$ torsion points with summed truncated average at least
+$\kappa-\eps$ are Zariski dense in the coset. The union is dense in $G$.
+Choose a generic sequence from it by enumerating proper subvarieties
+over $\ol\Q$. A second use of equidistribution now on $G$ gives the
+same lower bound for the truncated integrals. Let $\eps\to0$,
+$T\to\infty$, and finally exhaust the places in \eqref{log}.
+\end{proof}
+
+
+\subsection{Vertex coefficients}
+If $Y$ dominates $A$, use the equation of its generic fibre
+\[
+                 P=\sum_{\alpha\in S}s_\alpha z^\alpha .
+\]
+Normalize each minimum exponent to zero. Each $p_i$ is the width
+of the Newton polytope in coordinate $i$. In the expression
+$\pi^*B_\infty+\sum p_i D_i^\infty$ for the bundle, the coefficients
+are global sections of $B_\infty-\sum\alpha_iM_i$ on $A$, with
+no common divisorial factor for an integral horizontal divisor.
+This follows by trivializing the projective bundles locally.
+The class $B=B_\infty-\sum p_i M_i/2$ is numerically the class of each
+coefficient divisor $T_\alpha$. Put
+\[
+       Q_Y=g(L^{g-1}\mid T_\alpha)/V
+                    \quad (Q_Y=0\text{ if }g=0).
+\]
+In particular $Q_Y\ge0$. Direct expansion gives
+\begin{equation}\label{delta}
+        \Delta_\cL(Y)=Q_Y+\sum_i p_i/t_i .
+\end{equation}
+Use the same notation for a positive multiple of a prime divisor.
+For a vertex $\alpha$ one has
+\begin{equation}\label{vertex}
+                       \hh_G(Y)\ge\hh_A(T_\alpha).
+\end{equation}
+Here the zero divisor of a nowhere vanishing coefficient has height
+zero. To verify \eqref{vertex}, on a torsion fibre of $A$ choose a
+torsion lift and identify the fibre with the torus using unit frames.
+On this torus the local integral of the untruncated logarithm is at
+least $\log\norm{s_\alpha}$, by the Gauss norm at finite places, and
+by Jensen in a primitive integral direction exposing the vertex at
+infinity. The coefficient metrics match because the differences
+are the flat bundles indicated above, with unit frames along the fibre.
+More explicitly the norm on the unit locus is the norm of the
+evaluation of $P$ in $B_\infty$, using the Green functions of the
+infinity sections. The metric on a coefficient is obtained by
+tensoring that of $B_\infty$ with the corresponding inverse flat metrics.
+
+The same comparison holds after truncating both logarithms at $-T$.
+For completeness, fix one place. Average this comparison over each
+Galois orbit of a generic sequence of base torsion points. The right
+side converges to the truncated integral on $A$. The left side converges
+to the truncated integral on $G$ by approximating each fibre average by an
+orbital average of a torsion point over a field of definition of its
+lift, with error tending to zero simultaneously over the places above
+the given one. Choose these points to be generic on $G$ by avoiding
+successively the first finitely many members of an enumeration of
+proper closed sets. The generic base sequence may first be thinned
+since a general fibre is contained in none of those finitely many
+sets. Apply equidistribution on $G$ and let $T$ tend to infinity.
+Summing the untruncated local inequalities proves \eqref{vertex}.
+
+\section{Two computations on the abelian base}
+For a flat class $\bM$ write $M=\varphi_L(e)$ with
+$e\in A(\ol\Q)\otimes\Q$ and write $h^\vee(M)=\htc_L(e)$.
+Here $\varphi_L(e)=t_e^*L-L$ and the assertion for rational points
+of the tensor product uses divisibility and passage to rational classes.
+Assume $g\ge1$ in this section. The metrized translation identity is
+\begin{equation}\label{translation}
+        t_{ne}^*\bL=\bL+n\bM+n^2\bar c_e,\qquad
+        \widehat{\deg}\bar c_e=h^\vee(M),
+\end{equation}
+where the last term comes from the ground field. This is the
+rigidified theorem of the cube with canonical metrics, restricting
+the Poincar\'e bundle to $A\times\{e\}$. One may choose an actual
+point representing $e$ modulo torsion. The identity applies to
+rational parameters by division modulo torsion, at the level of
+arithmetic numbers.
+
+\begin{lemma}\label{translation-lemma}
+For any effective divisor $T$ of base class $B$ with canonical
+decomposition $\bB$, let $Q_T=g(L^{g-1}\mid T)/V$. One has
+\begin{align}
+ (\bM^2\bL^{g-1}\mid A)/V
+          &=-2h^\vee(M)/g, \label{flat}\\
+ \frac{g(g-1)}{2V}(\bM^2\bL^{g-2}\bB\mid A)
+          &\ge -Q_T h^\vee(M)\qquad(g\ge2).\label{flatT}
+\end{align}
+If two such divisors $T,T'$ differ in line bundle class by $mM$,
+then
+\begin{equation}\label{vertex-energy}
+   m^2 h^\vee(M)\le
+        4 Q_T\max\{\hh_A(T),\hh_A(T')\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take the coefficient of $n^2$ in
+$((t_{ne}^*\bL)^{g+1}\mid A)=0$ to get \eqref{flat}.
+For any $j\ge1$, the induction formula gives
+\[
+  (\bM^j\bL^{g-j}\mid T)=(\bM^j\bL^{g-j}\bB\mid A).
+\]
+Indeed for a flat canonical base factor the signed curvature
+measure in such a mixed product vanishes. For each rational
+$\eps>0$, both $\eps\bL\pm\bM$ are vertically semipositive by
+\eqref{translation}, being translates of $\eps\bL$ up to constants.
+Expand the other integrable factors as differences of vertically
+semipositive ones, bound the signed measure between the two multiples
+$\pm\eps$ of the corresponding measure with $\bL$, and let $\eps\to0$.
+Thus the induction identity holds for every $j$.
+By $[m]$-scaling its right side vanishes for $j\ge3$.
+
+It follows that $\hh_A(T+ne)$, with $T+ne$ denoting translation,
+is a quadratic polynomial with linear coefficient
+$g(\bM\bL^{g-1}\bB\mid A)/V$ and quadratic coefficient
+\[
+          Q_T h^\vee(M)+
+             \frac{g(g-1)}{2V}(\bM^2\bL^{g-2}\bB\mid A),
+\]
+where the second summand is omitted in dimension one. The latter
+summand is nonpositive by the index theorem on a resolution of
+each component of $T$, since $M$ is numerically trivial. The
+polynomial is nonnegative at every rational parameter by nefness of
+$\bL$. This proves \eqref{flatT} and bounds the absolute linear
+coefficient by $2\sqrt{Q_T h^\vee(M)\hh_A(T)}$. The difference of
+the linear coefficients for $T,T'$ has absolute value
+$2|m| h^\vee(M)$ by \eqref{flat}. The triangle inequality proves
+\eqref{vertex-energy}, including the case $h^\vee(M)=0$.
+\end{proof}
+
+
+\section{The arithmetic polynomial for the compactification}
+Write $H=\hh_G(Y)$ and $e_i^*=h^\vee(M_i)$, zero if the base is a
+point. Use positive rational weights $\tau_i$ and put
+$\bR=\bL+\sum\tau_i\bN_i$. Write
+\[
+    P_\tau=\sum_j p_j/\tau_j,\qquad
+    E_\tau=\frac1{12}\sum_i\tau_i^2 e_i^*
+                        (P_\tau+2p_i/\tau_i).
+\]
+We claim
+\begin{align}
+ \frac{(\bR^d\mid\ol Y)}{d!\,(V/g!)\prod_i\tau_i}
+ &= H-E_\tau+\frac{g(g-1)}{24V}
+       \sum_i\tau_i^2(\bL^{g-2}\bM_i^2\bB\mid A)\notag\\
+ &\ge H-E_\tau-\frac{Q_Y}{12}\sum_i\tau_i^2 e_i^* .
+                                                        \label{poly}
+\end{align}
+Terms requiring more base dimensions than available are omitted.
+This calculation keeps the negative contributions at the boundary.
+
+\begin{proof}
+In the expansion on $\ol Y$ the product $\bL^g\prod_i\bN_i$ gives
+the leading term $H$. For every other monomial the corresponding
+top measure on $\bG$ is zero by nonnegativity and zero geometric
+mass. By induction with $s_Y$ the intersection equals the one on
+$\bG$ with extra factor $\bB+\sum p_i\bN_i$. If $l$ is the exponent
+of $\bL$, multiplication by $m$ has weight $m^{d+l}$ on the original
+monomial. The extra factor has weight $m$ or $m^2$, while
+$\deg[m]=m^{d+g}$. Thus only $l=g-1,g-2$ require computation.
+
+For these ambient intersections eliminate one projective bundle at
+a time. An absent direction gives zero by projection. An exponent
+$j\ge1$ of $\bN_i$ contributes, after eliminating that direction,
+\begin{equation}\label{push}
+              \tfrac12\left[(\bM_i/2)^{j-1}
+                            +(-\bM_i/2)^{j-1}\right].
+\end{equation}
+Indeed apply induction with half the sum of the two boundary divisors.
+The restrictions of $\bN_i$ to the two sections are
+$\pm\bM_i/2$, since the opposite section is disjoint and its
+Green function is zero there. In the local integral the remaining
+top measure either vanishes or is supported on the unit locus where
+both Green functions vanish. For the support statement at each elimination, any term with a flat
+base factor vanishes as a measure by the curvature order argument in
+Lemma~\ref{translation-lemma}. A symmetric base factor is a difference
+of canonical ample classes dominated in curvature order by a fixed
+multiple of $\bL$. Repeated toric directions and too many base factors
+give zero by geometric degree and positivity. The remaining measures
+are dominated in absolute value by a multiple of the canonical
+probability on the smaller compactification, which is supported
+on the unit locus. This proves \eqref{push} by induction, including
+at the finite places.
+
+For $l=g-1$ the extra factor must be $p_j\bN_j$, since the
+flat base part leaves at least one even or missing exponent.
+After insertion the only nonzero pattern is three copies of
+one $\bN_i$ and one of every other direction. There are two cases.
+If $j=i$, the original product has two copies of $\bN_i$.
+Its normalized coefficient is $g\tau_i p_i/2$.
+If $j\ne i$, it has three copies of $\bN_i$ and no $\bN_j$.
+Its normalized coefficient is $g\tau_i^2 p_j/(6\tau_j)$.
+In both cases \eqref{push} contributes $\bM_i^2/4$.
+By \eqref{flat} the sum is
+\[
+    -\frac14\sum_i\tau_i p_i e_i^*
+    -\frac1{12}\sum_{i\ne j}\frac{\tau_i^2 p_j}{\tau_j}e_i^*
+    =-E_\tau .
+\]
+For $l=g-2$ the extra factor must be the symmetric
+part of $\bB$. Three original copies of one $\bN_i$ and one of
+every other direction give $g(g-1)\tau_i^2/6$ times $\bM_i^2/4$.
+All other products vanish. This proves the identity. Apply
+\eqref{flatT} with any coefficient divisor to get the lower bound.
+\end{proof}
+
+For a prime divisor or a positive multiple with support $Y_0$ the
+fundamental inequality now gives
+\begin{equation}\label{fund}
+ \mu_R(Y_0)\ \ge\
+ \frac{H-E_\tau
+             -\frac{Q_Y}{12}\sum_i\tau_i^2 e_i^*}
+      {Q_Y+\sum_i p_i/\tau_i}.
+\end{equation}
+Indeed $R$ is ample with vertically semipositive metric, so one may
+add a sufficiently large constant to make it nef and apply
+\cite[Thm.~5.3.2]{YZ2}, then subtract the same constant on both
+sides. To see the constant shift, the height of an ample bundle is
+bounded below on the compactification. Approximate the vertically
+semipositive metric by relatively nef model metrics, with a uniform
+positive margin on all point heights after the shift. The resulting
+models are nef. The boundary is a proper closed subset on $Y_0$, hence
+does not change its essential minimum. The numerator and denominator
+before applying the inequality scale by the same multiplicity.
+
+
+\section{Local tests on a curve}
+For a compact Riemann surface use $\dd\dc=(\ii/\pi)\partial\bar\partial$
+and the conformally invariant energy
+\[
+  \mathcal E(F)=\frac1{2\pi}\int|\nabla F|^2\dd A .
+\]
+Write $\dd a=\dd A/(2\pi)$ in a local conformal coordinate. For a
+harmonic function $u$ off logarithmic poles, with total positive and
+negative orders each $p>0$, write
+\[
+           \dd\nu_{u,s}=\frac{|\nabla u|\,\dd l}{2\pi p}
+                    \quad\hbox{on }\{u=s\},\qquad \nu_u=\nu_{u,0}.
+\]
+Flux and coarea give probabilities and the identity
+\begin{equation}\label{coarea}
+ \int_{a<u<b} F|\nabla u|^2\dd a
+          =p\int_a^b \nu_{u,s}(F)\,\dd s,\qquad
+ |\nu_{u,s}(F)-\nu_{u,0}(F)|
+          \le \sqrt{|s|\mathcal E(F)/p}.
+\end{equation}
+The second assertion follows by integrating
+$\operatorname{div}(F\nabla u)$ over the intervening strip and using
+Cauchy--Schwarz. Critical levels are interpreted by continuity since the local
+form at a critical point is a constant plus the real part of a power,
+and flux has no atom there. The curvature of the max metric with
+potential $u^+$, including the compensating divisor at its poles, is
+$p\nu_u$.
+
+For two integrable metrized rational bundles $\bar U,\bar W$ of
+positive degrees $p,q$ on a smooth projective curve, let their normalized
+curvatures at infinity be $\nu_1,\nu_2$. For compatible tests $F_v$
+one has
+\begin{equation}\label{index}
+ \sum_v n_v|\nu_1(F_v)-\nu_2(F_v)|
+ \le \sqrt{-(\bar U/p-\bar W/q)^2
+                         \sum_v n_v\mathcal E(F_v)} ,
+\end{equation}
+where sums in such analytic estimates are archimedean. Apply
+\cite[Thm.~1.3]{YZ} to this degree-zero difference plus a real
+multiple of the trivial bundle with weights $\pm F_v$ at infinity.
+Choose signs independently at representative embeddings and use
+the discriminant. Work after a totally imaginary extension, with
+conjugate pullbacks. Lipschitz tests are allowed by smooth approximation
+in the uniform and first-order $L^2$ norms.
+
+We use the meromorphic ratio of two differentials. For a meromorphic
+function $w$ of degree $m$, a test pulled back from the complex plane
+has energy $m$ times its planar energy by conformal change of variables.
+In particular a cutoff equal to one on a disk of radius $R$, decreasing
+linearly to zero at radius $2R$ and zero outside, costs at most $2m$,
+uniformly in the centre and radius. All estimates below are made
+place by place except where \eqref{index} or the product formula is used.
+
+\section{An extension of an elliptic curve by one torus}
+\begin{prop}\label{ell}
+Let $A=E$ be elliptic, $b=1$, and take $L$ the origin divisor.
+For an integral horizontal curve $C$ of degree $p>0$ over $E$, put
+$q=\deg N|_{\ol C}$. If $q>0$, then
+\[
+                         H=\hh_G(C)>10^{-6}.
+\]
+\end{prop}
+\begin{proof}
+Work on the smooth projective normalization. Both boundary divisors
+there have degree $q$, and their pushforwards are the two extreme
+coefficient divisors, with multiplicities. There is no vertical
+component. Put $h^*=h^\vee(M)$. From \eqref{vertex-energy} and
+\eqref{vertex}, $p^2 h^*\le 4qH$. Moreover
+\[
+        \bL^2=0,\qquad \bN^2=-p h^*/2,\qquad \bL\bN=H
+                        \quad\text{on the normalization}.
+\]
+The middle identity follows from \eqref{poly} in dimension two
+by comparing coefficients, or from disjointness of the boundaries
+and the zero Green values on the opposite section and the unit locus.
+It follows that $-(\bL/p-\bN/q)^2\le 4H/(pq)$.
+
+At infinity let $\alpha$ be the pullback of an invariant holomorphic
+differential on $E$, normalized by
+$c_1(\bL)=|\alpha|^2\dd a$ on the curve. Set
+$v=\log\norm z$, $\beta=2\partial v$ and $w=\beta/\alpha$.
+In local flat frames $v$ is harmonic away from the boundary, and
+$\beta$ is meromorphic with simple poles there. Let
+$\dd\nu_E=|\alpha|^2\dd a/p$. Then $c_1(\bN)=q\nu_v$.
+Here the subscript $v$ on $\nu_v$ denotes the level measure of
+the function $v$, not a place. The induction formula averaged over
+the two boundaries gives
+\begin{equation}\label{concentrate}
+    \sum_{\sigma\mid\infty} n_\sigma\,
+                       p\int |v|\,\dd\nu_E\le 2H .
+\end{equation}
+Indeed the other terms are nonnegative heights of the boundary points
+and nonnegative local integrals at the finite places.
+
+The degree of $w$ is at most $2pq$. The numerical class of $\ol C$ is
+$pN+q[\text{fibre}]$ and the canonical class of the ruled surface is
+numerically $-2N$. Adjunction bounds $2g(C)-2$ for the normalization
+by $2(p-1)q$. Add at most $2q$ simple poles for the two differentials
+viewed as sections of the logarithmic canonical bundle. Common zeros
+can only decrease the degree.
+
+Suppose $H\le10^{-6}$. Set $t=10^{-4}/p$ and $R^2=16tq/p$.
+Use the disk cutoff $F$ at radius $R$ in $w$, so
+$\mathcal E(F)\le4pq$. By \eqref{concentrate} and \eqref{coarea}
+the archimedean average (denoted by brackets) satisfies
+\[
+ \langle\nu_E(F)\rangle\ge
+      1-\frac{2H}{pt}-\frac{2tq}{pR^2}\ge 0.855.
+\]
+Indeed on $|v|\le t$ and $|w|>R$, one has
+$|\alpha|^2\le|\beta|^2/R^2$. By \eqref{index} one loses at most
+$4\sqrt H$ on changing to $\nu_v$, and by \eqref{coarea} at most
+$\sqrt{512pt}$ further on changing to $\nu_{v,s}$ for $|s|\le128t$.
+Thus $\langle\nu_{v,s}(F)\rangle\ge1/2$ there. Integrating over the
+strip yields
+\[
+        128tq\le
+        \left\langle\int_{|v|\le128t} F|\beta|^2\,\dd a\right\rangle
+                 \le 4R^2p=64tq,
+\]
+a contradiction. For any polarization on $E$ the ratio defining $H$
+is the same, by numerical proportionality of the canonical symmetric
+classes.
+\end{proof}
+
+\begin{prop}\label{rankone}
+Suppose $b=1$, $Y$ is horizontal, integral and not a coset.
+Under \eqref{ab} one has $\hh_G(Y)\ge\Kgap$.
+\end{prop}
+\begin{proof}
+Write $p$ for the degree of its Laurent equation after shifting.
+If $Q_Y=0$, any nonzero coefficient is nowhere vanishing, since an
+effective nonzero divisor has positive degree. The two extreme
+coefficients then trivialize $M^p$. In a trivialization of one
+coefficient, every other nonzero one is constant after trivializing
+the corresponding power of $M$. More precisely the differences
+of exponents are divisible by the order of $M$, and this power
+of the fibre coordinate is a character after rigidification.
+Irreducibility over $\ol\Q$ forces a coset. Hence $Q_Y>0$.
+
+Use one extreme coefficient divisor $T$. If it has a noncoset
+component, apply \eqref{vertex} and \eqref{ab}. Otherwise choose an
+elliptic complement $E$ to the subgroup of one of its components
+by complete reducibility. General translates of $E$ meet $T$ in
+positive degree and avoid the common zero set of all coefficients,
+of codimension at least two. They also avoid being contained in
+either extreme coefficient divisor. On such a translate the
+restricted divisor has no vertical or boundary components and has
+positive total degree against $N$. Each component has nonnegative
+such degree, and nonnegative normalized height by the boundary
+formula used in \eqref{concentrate}. For each torsion translate
+one component therefore satisfies Proposition~\ref{ell}.
+Lemma~\ref{specialize} proves the claim.
+\end{proof}
+
+
+\section{The pure torus input}
+For a nonzero Laurent polynomial $P$ over $\ol\Q$ let $m(P)$ be the
+sum of logarithmic Mahler measures at infinity and logarithmic
+coefficient sup norms at finite places, with absolute weights.
+By \eqref{log} this is $\hh_{\Gm^b}(\Div P)$, using the unit torus
+and the Gauss point. It is nonnegative by a vertex and the product
+formula, additive on products, and invariant under injective
+substitutions on the exponent lattice. These facts use Haar invariance
+and distinctness of the substituted monomials. The estimate below
+only seeks a positive absolute constant.
+
+\begin{prop}\label{two}
+If $C\subset\Gm^2$ is an integral noncoset curve, then
+$\hh_{\Gm^2}(C)>10^{-20}$.
+\end{prop}
+\begin{proof}
+Let $x,y$ be monomial coordinates, $p,q$ their degrees on the
+normalization, and $H=\hh_{\Gm^2}(C)$. The degree of $x^a y^b$
+extends to a norm on $\R^2$ given by half the sum of the absolute
+orders at the punctures. A kernel would be rational and give a
+constant nontrivial monomial. Choose a primitive vector of minimum
+nonzero degree and complete to a unimodular basis, reducing the
+second vector by an integral multiple of the first. We can arrange
+\begin{equation}\label{balance}
+   \deg(x^a y^b)\ge \tfrac13\max(|a|p,|b|q).
+\end{equation}
+In fact minimize the second norm modulo real multiples of the first
+and round. The minimum is at least $q-p/2\ge q/2$, so the norm of
+the combination is at least $|b|q/2$. The triangle inequality gives
+$|a|p\le3\deg(x^ay^b)$. This proves the symmetric estimate.
+
+For any two independent characters $f,g$ of determinant $D'$ in
+these coordinates, denote their pullbacks of the canonically
+metrized $\cO(1)$ by $\bar U_f,\bar U_g$. On the smooth projective
+normalization,
+\begin{equation}\label{det}
+        \bar U_f^2=0,\qquad
+        \bar U_f\bar U_g=|D'|H,\qquad
+  \sum_{\sigma\mid\infty}n_\sigma\deg(f)
+        \int|\log|g||\,\dd\nu_{\log|f|}\le 2|D'|H .
+\end{equation}
+The first identity is by projection. For the second, the finite
+monomial map sends the cycle to a hypersurface with its generic
+multiplicity. Pulling its equation back gives, up to a unit, the
+product of the $|D'|$ kernel translates of the original equation,
+by finite \'etale pull-push on the torus. Apply \eqref{log},
+multiplicativity of the Gauss norm and the projection formula.
+For the last assertion apply induction with the zero and pole
+sections of $g$ and add. The omitted terms are nonnegative.
+
+Write $u=\log|x|$, $v=\log|y|$ and
+$W=(p/q)(\dd y/y)/(\dd x/x)$ at each complex embedding.
+We have $\deg W\le 2pq$ since the normalization has genus at most
+$(p-1)(q-1)$ by the bidegree on $\PP^1\times\PP^1$, and there
+are at most $2p+2q$ logarithmic poles. The ratio is nonconstant
+because otherwise residues would force a constant monomial.
+Suppose $H\le10^{-20}$ and put $\epsilon=10^{-12}$, $M=128$.
+Again brackets mean the archimedean average.
+
+\subsection*{Controlling the imaginary part}
+Let $F=\chi(W)\Im W$, where $\chi$ is the disk cutoff of radius
+one at zero. Its planar Lipschitz constant is at most three,
+so $\mathcal E(F)\le36pq$. Use a continuous cutoff $0\le\psi\le1$
+on the real line, one on $[-t,t]$, zero off $[-2t,2t]$.
+On $u=0$, oriented along increasing argument of $x$, the restriction
+of $\dd v$ is $-(q/p)\Im W\,\dd\arg x$. Stokes on $\{u>0\}$ gives
+\begin{align*}
+ q\left|\int F\psi(v)\Im W\,\dd\nu_u\right|
+   &\le \frac{1}{2\pi}
+           \left|\int_{u>0} \dd F\wedge\psi(v)\dd v\right|\\
+   &\le \sqrt{\mathcal E(F)\,4tq}.
+\end{align*}
+The form $\psi(v)\dd v$ is closed. It vanishes near the logarithmic
+poles of $v$ and is smooth at the remaining punctures for smooth
+$\psi$. Boundary circles about those punctures have vanishing
+contribution. Regular levels tending to zero and Lipschitz
+approximation give the stated formula. Since $0\le F\Im W\le4$,
+the last inequality of \eqref{det} with $t=\epsilon/p$ gives
+\begin{equation}\label{imag}
+ \left\langle\nu_u\{|W|\le1,\ |\Im W|>1/M\}\right\rangle
+             \le M^2(12\sqrt\epsilon+8H/\epsilon).
+\end{equation}
+
+\subsection*{Excluding concentration near a real slope}
+Fix $-M\le k\le M$ integral. Let $F$ be the disk cutoff of radius
+$2/M$ at $k/M$ in $W$, with energy at most $4pq$. Set
+\[
+       y'=y^{Mp}x^{-kq},\quad v'=\log|y'|,\quad
+       q'=\deg y'\ge Mpq/3,\quad m=\langle\nu_u(F)\rangle .
+\]
+On the support of $F$ and almost everywhere on the support of its
+derivative,
+\[
+      |\nabla v'|\le \delta(q'/p)|\nabla u|,
+      \qquad \delta=12/M<1/10,
+\]
+because $\dd y'/y'$ divided by $\dd x/x$ is $Mp(q/p)(W-k/M)$.
+By \eqref{det} and \eqref{index} the difference between $m$ and
+$\langle\nu_{v'}(F)\rangle$ is at most $\sqrt{24H}$.
+
+Choose $s=\epsilon/q$ and the tent cutoff $\theta(u)$ equal to one
+on $|u|\le s$ and zero on $|u|\ge2s$, linear in between.
+The average $\nu_{v'}$-mass discarded is at most $6H/\epsilon$
+by \eqref{det}. On a neighbourhood of a pole or zero of $y'$ where
+$u$ is bounded, $W$ has a pole, hence $F$ vanishes. At the other
+punctures $\theta$ vanishes. Thus one can integrate
+$F\theta\,\dd\dc(v')^+$ by parts without a pole term, obtaining
+\begin{align*}
+ q'\nu_{v'}(F\theta)
+ &\le \frac{\delta q'}p\left(
+       \sqrt{4sp\,\mathcal E(F)}+
+       \frac1s\int_{|u|\le2s} F|\nabla u|^2\,\dd a\right)\\
+ &\le\delta q'\big(4\sqrt\epsilon+
+                    4\nu_u(F)+4\sqrt{8\epsilon}\big).
+\end{align*}
+The first line uses $|\nabla(v')^+|\le|\nabla v'|$.
+The second uses \eqref{coarea}. We conclude
+\[
+ (1-4\delta)m\le\sqrt{24H}+6H/\epsilon+
+            \delta(4\sqrt\epsilon+4\sqrt{8\epsilon}),\qquad
+                         m< 4\cdot10^{-6}.
+\]
+The $2M+1$ inner disks cover $|W|\le1,\ |\Im W|\le1/M$.
+Together with \eqref{imag} this gives
+$\langle\nu_u\{|W|\le1\}\rangle<1/4$.
+
+Interchange $x,y$ and use \eqref{balance} again. This gives
+$\langle\nu_v\{|1/W|\le1\}\rangle<1/4$. To compare on the same
+measure, one cannot apply \eqref{index} directly to an indicator.
+We give the comparison using the majorants just constructed.
+For $Z=1/W$ use the Lipschitz majorant
+\[
+ {\bf1}_{|Z|\le1}\le
+ M^2\chi(Z)(\Im Z)^2+\sum_{k=-M}^M F_k(Z),
+\]
+where the $F_k$ are the disk cutoffs. The right side has
+$\nu_v$-integral on average less than $1/4$, by the very bounds for
+the integrals in the two preceding steps, including the bound for
+$\chi(Z)(\Im Z)^2$ before using Markov. The first test without $M^2$
+has planar Lipschitz constant at most eight and support of radius
+two, hence energy on the curve at most $256pq$. Each disk costs
+at most $4pq$. By \eqref{index} the average of this majorant against
+$\nu_u$ increases by at most
+\[
+           M^2\sqrt{512H}+(2M+1)\sqrt{8H}<1/100 .
+\]
+This contradicts the fact that $|W|\le1$ and $|1/W|\le1$ cover
+the sphere. This proves Proposition~\ref{two}.
+\end{proof}
+
+\begin{cor}\label{pure}
+Every noncoset integral hypersurface in a split torus has normalized
+height at least $10^{-20}$.
+\end{cor}
+\begin{proof}
+For a Laurent equation of Newton dimension at least two choose
+two coordinates such that projection of the support to those
+coordinates still has affine dimension two. Localize in all other
+variables. The equation stays irreducible over the resulting
+function field by Gauss's lemma. If all its geometric factors were
+binomials up to units, their directions would agree, since they
+are conjugate and the exponent lattice is fixed. This contradicts
+the dimension of the projected support. The existence of a noncoset
+factor persists on an open set of specializations. Indeed preserve
+the indicated support, translate it into a fixed rectangular box
+with minimum exponents zero, and note that the locus of products of
+binomials is a finite union of images of products of projective
+coefficient spaces under multiplication, with the possible
+exponents bounded by the box. Intersect this closed locus with the
+fixed-support stratum. This argument also works in a local
+trivialization over an abelian base.
+
+For every general torsion specialization the plane height is thus
+at least $10^{-20}$ by Proposition~\ref{two} and nonnegativity for
+the other factors. The same is true for the original equation by
+the proof of Lemma~\ref{specialize} with the coordinate subtorus
+in place of $G_0$. In this case torsion translation preserves the
+standard torus metrics and the projected support ensures proper
+restriction without boundary factors.
+\end{proof}
+
+
+\section{Proof of Theorem~\ref{main}}
+If $X$ does not dominate the base, it is the inverse image of an
+integral divisor $T$ on $A$ by dimension and irreducibility of
+the fibres. Then $\Delta_\cL(X)=g(L^{g-1}\mid T)/V$ and
+$\mu_\cL(X)\ge\mu_L(T)$ by \eqref{height}. Use \eqref{ab} and
+the fundamental inequality, since $T$ cannot be a coset.
+
+Suppose $X$ dominates $A$. Write $Q=Q_X$, $P_*=\sum p_i/t_i>0$,
+and let $r$ be the affine dimension of the Newton polytope.
+It is positive since a single monomial has no zero on the generic
+torus. For $r\ge2$, general torus fibres contain a noncoset component since
+the geometric factor argument of Corollary~\ref{pure} applies
+over $\ol\Q(A)$ in local frames. The supports are preserved over a
+nonempty open. Hence
+\begin{equation}\label{tor-lower}
+                     \hh_G(X)\ge 10^{-20}
+\end{equation}
+by Corollary~\ref{pure} and Lemma~\ref{specialize} with $B_0=0$.
+For split $G$, \eqref{fund} now suffices in this case.
+
+\subsection{One independent character}
+For $r=1$ choose the primitive exponent direction $m\in\Z^b$.
+The character map on the fibres gives a surjective homomorphism
+$\psi:G\to G'$ over $A$ with connected kernel, where $G'$ is the
+extension specified by $M'=\sum m_i M_i$. On points it takes the
+tensor monomial in the given line fibres, with duals for negative
+exponents. The equation descends up to a monomial, so $X$ is the
+inverse image of a horizontal integral noncoset divisor $Y$. If its
+width is $p$, then $p_i=p|m_i|$ and $Q_Y=Q$. The latter follows
+because removing a common monomial only twists the coefficient
+bundle by a flat class. Hence
+\[
+       H=\hh_{G'}(Y)\ge\Kgap,\qquad
+       p^2 h^\vee(M')\le 4 Q H
+\]
+by Proposition~\ref{rankone} and the two extreme coefficients.
+For $g=0$ this case is excluded by the noncoset assumption.
+Take $\tau=p/(4(Q+P_*))$. Then $\tau|m_i|\le t_i$,
+so \eqref{height} dominates the pullback of the new height by the
+triangle inequality. In \eqref{fund} the relative loss in the
+numerator is at most $\tau Q/p+(\tau Q/p)^2/3$. Thus the loss is at most $1/4+1/48$ and the
+denominator is at most $5(Q+P_*)$. In the split case take
+$\tau=p/P_*$, giving no loss. A dense set maps to a dense set,
+which proves the rank-one assertions.
+
+\subsection{Several independent characters}
+For $r\ge2$, pass first to the quotient with character lattice the
+saturation of the group of exponent differences. This amounts to a
+unimodular change of coordinates followed by forgetting the unused
+coordinates. The descended prime divisor $X_0$ has the same coefficient
+divisors up to the natural identifications and has full Newton dimension
+$r$. We keep track of the height directly from the original coordinates.
+Choose $r$ differences of vertices $m_1,\ldots,m_r$ of largest absolute
+determinant $D$ in a basis of the saturated lattice. Regard them also
+as elements of $\Z^b$. They define a map to an extension $G'$ with
+flat classes $M'_j=\sum_i m_{ji} M_i$. On the intermediate quotient
+this map $\rho$ is a torus isogeny over $A$ of degree $D$. Put
+$Y=\rho_*X_0$, retaining generic multiplicity, and $H=\hh_{G'}(Y)$.
+
+Keeping the determinant on both sides gives
+\begin{equation}\label{lattice}
+   Q_Y=DQ,\qquad p'_j\le 2D,\qquad
+   H\ge D\,10^{-20},\qquad
+   D^2 h^\vee(M'_j)\le4 D Q H .
+\end{equation}
+Here $p'_j$ are the widths of the equation of the cycle $Y$.
+To check the relations, in local frames take the norm of the Laurent
+equation under the finite torus map. Its pullback is the product
+over the kernel, up to a monomial with invertible coefficient in
+the chosen frames. This follows by taking the norm in the finite
+free Laurent algebra. No common divisorial factor is introduced on
+the base since reduction at a base prime where the original polynomial
+is nonzero gives a nonzero product. Vertex coefficients are therefore
+the $D$-th powers of the original vertex coefficients up to units.
+The pulled-back Newton polytope is $D$ times the original one up
+to translation, by multiplication of initial forms. This proves
+the assertion on $Q_Y$. In the chosen basis of differences every
+vertex difference has coordinates of absolute value at most one
+by Cramer's rule and maximality. Thus even $p'_j\le D$ holds.
+Pairs realizing $m_j$ become vertex pairs differing by $D$ times
+the $j$-th coordinate vector. Apply \eqref{vertex-energy} and
+\eqref{vertex} to obtain the last inequality. For a point base it
+is automatic.
+
+For the height assertion in \eqref{lattice}, specialize to a general
+torsion base point, choosing a torsion lift before applying the
+monomial maps and its image afterwards. The norm identity specializes,
+and the height of the fibre cycle $Y_a$ is exactly $D$ times that of
+$(X_0)_a$ by multiplicativity and invariance of the toric measure.
+Any scalar discrepancy cancels by the product formula. The latter
+fibre has a noncoset component on an open set, by the same argument
+as for \eqref{tor-lower}. Apply Lemma~\ref{specialize} to $Y$.
+This proof avoids extending a rational map between the two
+compactifications to their boundary strata.
+
+Use equal weights $\tau=1/(8r^2(Q+P_*))$ on $G'$. Since
+$|m_{ji}|\le p_i$, one has $\sum_j\tau|m_{ji}|\le t_i$.
+Thus the new point height pulls back to at most the original one.
+By \eqref{lattice} the loss relative to $H$ in \eqref{fund} is at most
+\[
+              \frac r3\big((2r+4)\tau Q+(\tau Q)^2\big)
+                     \le\frac{2r+4}{24r}+\frac1{192r^3}< 1/2.
+\]
+The denominator is at most
+$D(Q+2r/\tau)\le17r^3D(Q+P_*)$.
+The image of a dense set of $X$ is dense in the support of $Y$.
+Now \eqref{fund} proves \eqref{bound}.\hfill$\square$
+
+\section{Checks on the range}
+For split groups the isogeny $([m],z\mapsto z^{m^2})$ multiplies
+all point heights by $m^2$. Its pullback on the compactification
+multiplies $\cL$ by $m^2$. Thus a component of an inverse image has
+minimum divided by $m^2$, while its normalized geometric divisor degree
+is at most $m^2$ times the original one. Components are still
+noncosets. This rules out a smaller exponent of $\Delta_\cL$ in a
+uniform bound.
+
+For a higher-codimensional subvariety contained in a divisor the
+inequality between essential minima does not transfer the divisor
+bound. The uses of normalization, adjunction, and a single Laurent
+equation in this argument are specific to divisors. No inference
+about the full higher-codimensional semiabelian conjecture follows
+from \eqref{bound} alone.
+
+\begin{thebibliography}{99}
+
+\bibitem{CT} A.~Chambert-Loir and A.~Thuillier,
+\href{https://arxiv.org/abs/math/0612556}{Mesures de Mahler et
+\'equidistribution logarithmique}, Ann. Inst. Fourier \textbf{59} (2009).
+
+\bibitem{Go} D.~Goel,
+\href{https://hexagonmath.org/2612.03327v2}{Effective Bogomolov Conjecture
+Proved for Every Abelian Variety, up to Logarithms}, preprint, v2 (2026).
+
+\bibitem{K} L.~K\"uhne,
+\href{https://arxiv.org/abs/1808.00855}{Points of small height on
+semiabelian varieties}, J. Eur. Math. Soc. \textbf{24} (2022), 2077--2131.
+
+\bibitem{div} \emph{A height gap for divisors on abelian varieties},
+unpublished draft, December 2026.
+
+\bibitem{rel} \emph{Relative heat flow and codimension in effective
+Bogomolov bounds}, companion draft,
+\paperlink{codimension-gap}.
+
+\bibitem{YZ} X.~Yuan and S.-W.~Zhang,
+\href{https://arxiv.org/abs/1304.3538}{The arithmetic Hodge index theorem
+for adelic line bundles I}, Theorem 1.3.
+
+\bibitem{YZ2} X.~Yuan and S.-W.~Zhang,
+\href{https://arxiv.org/abs/2105.13587}{Adelic line bundles on
+quasi-projective varieties}, Theorem 5.3.2.
+\end{thebibliography}
+\end{document}

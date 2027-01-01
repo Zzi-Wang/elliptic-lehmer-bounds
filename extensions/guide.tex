@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=24mm,headheight=16pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amssymb,xeCJK,booktabs,xcolor,fancyhdr}
+\IfFontExistsTF{SimSun}{
+ \setCJKmainfont{SimSun}[BoldFont=Microsoft YaHei Bold]
+ \setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+ \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{}
+\definecolor{ink}{HTML}{162E43}
+\definecolor{accent}{HTML}{006A67}
+\definecolor{slate}{HTML}{4C6071}
+\definecolor{rulecolor}{HTML}{BAD1D0}
+\definecolor{pale}{HTML}{EDF6F4}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.25}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\color{slate}\small 算术几何研究记录\quad / \quad 第二轮审核}
+\fancyhead[R]{\sffamily\color{accent}\small 2027.01.01}
+\fancyfoot[L]{\small\sffamily\color{slate}研究草稿\quad $\cdot$\quad 待独立复核}
+\fancyfoot[R]{\sffamily\color{accent}\small \thepage\quad / \quad 91}
+\newcommand{\ruleline}{\par\noindent{\color{rulecolor}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\head}[2]{{\sffamily\bfseries\color{accent}#1}\par\vspace{3pt}
+{\sffamily\bfseries\fontsize{22}{29}\selectfont #2\par}\ruleline}
+\newcommand{\sub}[1]{\par\vspace{6pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\small #1}}\par\endgroup}
+\newcommand{\entry}[4]{\noindent\begin{minipage}{.105\linewidth}
+{\sffamily\bfseries\Large\color{accent}#1}
+\end{minipage}\begin{minipage}{.76\linewidth}
+{\sffamily\bfseries #2}\\[-1pt]{\small\color{slate}#3}
+\end{minipage}\hfill{\sffamily\bfseries\color{accent}#4}\par\vspace{15pt}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\vspace*{12mm}
+{\sffamily\bfseries\color{accent} 有效高度下界\quad / \quad 研究与复核合订本}\par
+\vspace{9pt}
+{\sffamily\bfseries\fontsize{26}{35}\selectfont
+从阿贝尔簇到半阿贝尔簇\\[3pt]有效 Bogomolov 下界\par}
+\vspace{6pt}
+{\sffamily\large\color{slate} 单环面扩张、投影方程与小点计数}\par
+\vspace{10pt}
+\ruleline
+\sub{本轮最重要的推进}
+令 $0\to\Gm\to G\to A\to0$，$n=\dim G$。若阿贝尔底空间的几何
+Picard 数为一，单角稿提出对横截子簇 $X$ 的完整几何障碍下界
+\[
+ \mu_L(X)\ \ge\ (100n)^{-122}
+     \max_{X\subseteq Z\subsetneq G}
+           \left(\frac{\deg_L G}{\deg_L Z}\right)^{1/\operatorname{codim}_G Z}.
+\]
+猜想中的次数指数在这个范围内得以保留。即使扩张不分裂，右边也没有扩张类高度。
+一般底空间还有一个取决于阿贝尔像的特征值因子。
+
+\sub{另一条范围更广的结论}
+对任意环面秩，若采用整极化和单位环面权重，投影稿把任意不可约非陪集子簇的
+$1/\deg_L X$ 下界归结为纯阿贝尔界和半阿贝尔除子界。高余维时此指数较弱，
+但已可用于控制插值误差。
+
+\sub{两项限制}
+原稿的普通次数与除阶乘后的体积要分开使用。固定余维、与环境维数无关的估计
+采用后者。把原下界直接乘以环境的 Faltings 高度也有反例，见 E 第 7.3 节。
+即使仅考虑主极化曲面上的光滑丰沛曲线，仍须控制曲线次数等额外数据。
+
+\vfill
+\boxnote{本册收录四篇新稿和四篇第一轮依据，共八篇英文研究草稿。
+内部审核、数值试验和 Lean 引理检查均不等于主定理获得独立验证。
+第 2 页为可点击目录，第 3 至 5 页列出复核路线和限制。}
+\newpage
+
+\head{阅读导航}{八篇稿件与证明依赖}
+{\small\color{slate}点击条目可跳转。每篇沿用仓库排版与页码。点击英文页左下角的空白处可回到本页。}
+\sub{第二轮新稿}
+\entry{A}{单环面方向的完整障碍界}{先审引理 2、3、6 与命题 8。证明不调用 F 的高秩热估计。}{06--16}
+\entry{B}{投影方程与任意秩下界}{定理 1 取自 E、G。命题 3 估计顶点差，供 D 使用。}{17--26}
+\entry{C}{调整权重与恢复角尺度}{用 F 的热估计推向多个方向。末节给出秩二适用边界。}{27--38}
+\entry{D}{半阿贝尔簇的小点与挠点计数}{依赖 B 的投影与扩张高度估计，以及 H 的 theta 标架。}{39--45}
+\sub{第一轮依据}
+\entry{E}{阿贝尔簇的相对热流与余维常数}{在总空间上测量纤维。末节讨论两个原表述的反例。}{46--56}
+\entry{F}{分裂混合乘积与角方向的热估计}{实方向逼近、壳层测度、双重热流和非分裂修正项。}{57--72}
+\entry{G}{半阿贝尔簇的除子间隙}{检查边界负项、单角曲线、二维环面与范数推前。}{73--84}
+\entry{H}{显式插值与小点闭包}{四变量 theta 恒等式与非约化切片的秩下降。}{85--91}
+\vfill
+\boxnote{最快的审核顺序是先读 A，再读 B 第 1 节。若目标是小点计数，接读 B 的命题 3 和 D。
+C 中的多方向精细估计需要另审 F 第 5 至 6 节。}
+\newpage
+
+\head{复核路线一\quad / \quad A}{换权重之后，怎样保住原来的次数比}
+\sub{边界项的算术来源}
+写 $N$ 为带权零、极边界截面的半和，$M$ 为底空间极化，
+$r=\dim X$。先假定 $X$ 在阿贝尔像上泛有限，设
+\[
+ D_0=(M^r\mid X),\quad p=(NM^{r-1}\mid X)/D_0,\qquad
+ H=(\bar N\bar M^r\mid X)/D_0 .
+\]
+平均切投影的最小特征值记为 $\lambda$。Deligne 配对把平坦线丛的负自交转成
+底空间上的二次高度。再对两个边界截面分别平移一份 $M$，得到非负二次式，
+从而有
+\[
+       h^\vee(wP)\le 4r^2 pH/\lambda^2 .
+\]
+在 $p\le\lambda^2(100n)^{-3}$ 时，调整后的 nef 类使边界代价可以被吸收，
+推出 $H\le5\mu_L(X)$。这个步骤没有假设原来的边界度量在所有点上高度非负。
+
+\sub{关键的单角抵消}
+把环面权重乘以 $\tau$，对任意包含障碍 $Z$ 直接使用新极化的次数比可能损失
+任意大的因子。但等高线概率
+\[
+        \nu=\frac{c_1(\bar N)c_1(\bar M)^{r-1}}{pD_0}
+\]
+的分子与分母同乘 $\tau$，故 $\nu$ 不变。令 $y$ 为平坦范数的加权对数，
+$\theta$ 为角坐标。由于 $\dd\theta=2\pi\dd^c y$，角微分与径向微分正交。
+用两次分部积分，在阿贝尔方差 $2R$、角方差 $2b^2$ 下得到
+\[
+ \left|\int b^2\partial_\theta^2 f_b\,\dd\nu\right|
+          \le 2(100n)^2\sqrt{b/(pR)}.
+\]
+对 $\dd b/b$ 积分即可降低角平滑尺度。测试障碍时仍使用原来的 $L$。
+
+\sub{几何 Picard 数条件用在哪里}
+一般版本的系数为 $(100n)^{-114}\lambda^8$。当
+$\rk\NS(A_{\overline{\mathbb Q}})=1$ 时，平均切投影是标量矩阵，
+该标量等于阿贝尔像维数除以 $\dim A$。一般情况下最小特征值可以趋于零，
+例如乘积主极化的 $E^2$ 上双次数为 $(3,m)$ 的曲线。
+
+\vfill
+\boxnote{请特别检查 A 第 6 节中角向误差的积分上限。
+令 $K=100n$，粗角尺度为 $S/\tau$。需要降低尺度时，
+$(S/\tau)/(pR)=K^{-16}$，因此代价不随原始 $p$ 增长。}
+\newpage
+
+\head{复核路线二\quad / \quad B、C、D}{高秩时的已得范围与缺口}
+\sub{一页可检查的直接投影}
+在整极化、单位环面权重下，若第一轮 E、G 的对应输入成立，
+对任意环面秩、任意不可约非陪集 $X$ 有
+\[
+               \mu_L(X)\ge\frac{10^{-20}}{136\,n^9\deg_L X}.
+\]
+先平移到最小连通子群。若阿贝尔像是真子簇，直接对这个像使用 E。
+若阿贝尔像铺满底空间，保留一般环面纤维的一个超越基及另一个坐标，
+投影后的 $X$ 本身成为除子。像的次数和点高都不增加，可以使用 G。
+这与把 $X$ 放在一个环境除子内有本质区别。
+
+\sub{顶点差为何仍有必要}
+当连通环面稳定子平凡时，B 第 2 至 4 节还给出
+\[
+ \max_i h^\vee(P_i)\le (10^4(n+1)D)^{50n}\mu_L(X),\qquad D=\deg_L X.
+\]
+它把非分裂扩张的高度代价转化成同一子簇的本质极小值。D 中的扭曲 theta
+系数产生二次代价 $\tau^2\max_i h^\vee(P_i)$，换回原高度只损失一个
+$\tau$，因此可以吸收误差。得到的计数界对固定维数是次数与底空间
+Faltings 高度的显式多项式，但幂次很大，且依赖上述输入。
+
+\sub{不能直接跨过的秩二例子}
+在 $E:y^2=x^3-25x$ 上取 $Q=(25/4,-75/8)$，由 $Q$ 和 $[i]Q$
+给出两个独立扩张类。取两个亚纯截面的图，各有 $m$ 个零和 $m$ 个极，
+四组支撑互不相交。两个方向可以同时具有很大的次数，而曲线上不能楔入两份
+正的边界曲率。C 第 7 节证明，在这族例子上仅用换基把活跃方向压到一个，
+会失去统一的次数比。
+
+\vfill
+\boxnote{尚未建立一般非分裂扩张上、只依赖总维数的完整 $1/\delta$ 界。秩二例子表明
+当前证明中的一个中间比较不能成立，并没有否定目标定理。}
+\newpage
+
+\head{审核记录}{已经核验的内容与仍需核验的内容}
+\sub{第一轮四稿}
+E 的本原系数、谱尾归一化和删坐标估计已重新推算，统一了一处导数字体。
+F 的条件测度极限、快慢方向截断和时间积分已逐项复核，最需要独立审稿的
+仍是 F 的引理 5 至 7。G 已保留出现在不同边界方向的负交叉项。
+H 的插值标架和计数预算重新核过，不能在一般极化的原方程版本中直接
+删去极化次数的对数。
+
+\sub{机器检查覆盖 38 条引理}
+\begin{tabular}{@{}p{.28\linewidth}p{.62\linewidth}@{}}
+\toprule
+\textsf{第一轮 13 条} & 混合配对、删坐标、时间积分及除子修正项。\\[4pt]
+\textsf{单角与换权 14 条} & 边界代价、正交性、时间积分、多仿射系数提取与换权指数。\\[4pt]
+\textsf{投影与计数 11 条} & 顶点差的重数、投影下界、插值误差吸收和逐维次数递推。\\
+\bottomrule
+\end{tabular}
+
+检查使用 Lean 4.37.0。三份文件均以警告视作错误的方式通过。只有
+\texttt{propext}、\texttt{Classical.choice} 和 \texttt{Quot.sound}
+出现在公理输出中。算术几何输入仍然是这些引理的前提。
+
+\sub{独立数值检验}
+在方格椭圆曲线上，以两个具有非平凡酉单值性的 theta 商测试单角积分，其中一个
+取自前页的非挠有理点。对这个例子，$1536^2$ 网格上三个模式的两次积分
+分部最大残差分别为 $4.47\times10^{-7}$ 与 $1.82\times10^{-8}$。
+另以有限域计算 Laurent 范数，核对 864 个有理格基和 14\,190 个商次数比较。
+这些是符号、归一化和有限情形检查。
+
+\sub{复核时应区分的三个命题}
+即使只接受纯阿贝尔与除子界，也能检查 B 第 1 节的投影结论。
+C 第 6 节还需 F 的热估计。修订后将分母指数核至 $1451+3\cdot33+1=1551$。D 的计数还需 B 的顶点高度和 H 的标架。
+
+\vfill
+\boxnote{本册不作优先权声明。机器检验没有证明任何一篇的完整主定理。仓库同时提供全部论文的
+TeX 文件、Lean 源码、复跑程序与英文审核说明。}
+\end{document}
